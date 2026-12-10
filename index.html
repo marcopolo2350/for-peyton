@@ -32,6 +32,7 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 .lights i{position:absolute;top:calc(env(safe-area-inset-top) + 8px);width:7px;height:11px;margin-left:-3.5px;
   border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:#1d2f26;transition:background .6s,box-shadow .6s}
 .lights i:before{content:"";position:absolute;left:1.5px;top:-3px;width:4px;height:4px;background:#2c4a3a;border-radius:1px}
+.lights.flash i{animation:none!important;opacity:1!important;box-shadow:0 0 14px 4px var(--c),0 0 34px 8px var(--c)!important}
 .lights.on i{background:var(--c);box-shadow:0 0 10px 2px var(--c),0 0 22px 4px var(--c);animation:twinkle 2.6s ease-in-out infinite;animation-delay:var(--d)}
 @keyframes twinkle{0%,100%{opacity:1}50%{opacity:.35}}
 
@@ -104,7 +105,7 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 #lid{transform-origin:160px 245px;transition:transform 1s cubic-bezier(.2,.7,.3,1),opacity .45s .5s}
 .a3 #lid{transform:translate(-70px,-190px) rotate(-42deg);opacity:0}
 #beam{opacity:0;transition:opacity .6s}.a3 #beam{opacity:1}.a6 #beam{opacity:.45;transition:opacity 1.5s}
-#case{opacity:0;transition:transform 1.3s cubic-bezier(.2,.8,.2,1)}
+#case{opacity:0;transition:transform 1.8s cubic-bezier(.25,.7,.2,1)}
 .a4 #case{opacity:1;transform:translateY(-190px)}
 .a5 #bob{animation:bob 3.6s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
@@ -141,6 +142,7 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 .exit{margin-top:18px;font-size:11px;color:#4f6d5c}
 
 @media(max-width:360px){.out{font-size:11px}.paper p{font-size:16px}}
+@media(max-width:340px){.out{font-size:10px;padding-left:9px;padding-right:9px}.cap h2{font-size:30px;margin-bottom:14px}.cap{height:138px}}
 @media(min-width:700px){.out{font-size:13.5px}.paper{padding:44px 46px}.paper p{font-size:18px}}
 </style>
 </head>
@@ -268,7 +270,8 @@ var fast=reduce;
 function sleep(ms){return new Promise(function(r){setTimeout(r,fast?Math.min(ms,25):ms)})}
 
 /* ================= FX canvas: snow + sparkle burst ================= */
-var cv=$('fx'),cx=cv.getContext('2d'),W=0,H=0,flakes=[],sparks=[],snowing=false,snowAlpha=0;
+var cv=$('fx'),cx=cv.getContext('2d'),W=0,H=0,flakes=[],sparks=[],snowing=false,snowAlpha=0,gust=1;
+function intensify(){var n=Math.round(flakes.length*.8);for(var i=0;i<n;i++)flakes.push(mk(false));gust=2.6}
 function resize(){
   var d=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
   cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
@@ -284,9 +287,10 @@ function burst(x,y){
 function frame(){
   cx.clearRect(0,0,W,H);
   if(snowing&&snowAlpha<1)snowAlpha=Math.min(1,snowAlpha+.012);
+  if(gust>1.25)gust-=.004;
   if(snowAlpha>0){
     for(var i=0;i<flakes.length;i++){var f=flakes[i];
-      f.y+=f.v;f.p+=.01;f.x+=Math.sin(f.p)*.35*f.z;
+      f.y+=f.v*gust;f.p+=.01;f.x+=Math.sin(f.p)*.35*f.z;
       if(f.y>H+6){flakes[i]=mk(false);continue}
       cx.globalAlpha=f.a*snowAlpha;cx.fillStyle='#eaf6ee';cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);cx.fill();
     }
@@ -373,7 +377,7 @@ var CODE=[
 '    gift = main(to="Peyton")',
 '    gift.unwrap()'
 ];
-var TESTS=['test_fits_in_ears','test_blocks_road_noise','test_calls_while_driving','test_arrives_by_christmas'];
+var TESTS=['test_fits_in_ears','test_blocks_road_noise','test_calls_while_driving','test_battery_outlasts_commute','test_arrives_by_christmas'];
 var cursor=null;
 async function command(text){
   if(cursor){cursor.remove();cursor=null}
@@ -400,7 +404,7 @@ async function intro(){
     var pad=new Array(31-TESTS[j].length).join('.');
     line(TESTS[j]+' <span class="dim">'+pad+'</span> <span class="ok">PASSED</span>');await sleep(260);
   }
-  line('<span class="ok">4 passed</span> <span class="dim">in 0.25s</span>');line('');
+  line('<span class="ok">5 passed</span><span class="dim">, 0 warnings in 0.25s</span>');line('');
   await sleep(500);
   await command('python christmas.py --to peyton');
   fast=reduce;
@@ -473,8 +477,9 @@ async function run(){
   var b=step(3,'lights.on(color=<span class="s">"warm"</span>)');$('lights').classList.add('on');await sleep(1000);b.innerHTML+=' <span class="ok">ok</span>';
   await sleep(350);
   step(4,'scene.render()');await sleep(350);
-  var rows=buildScene();
-  for(var i=0;i<rows.length;i++){line(rows[i],'sc');await sleep(120)}
+  var rows=buildScene(),fs=parseFloat(getComputedStyle(out).fontSize),fit=(out.clientWidth-26)/(40*.602);
+  var scFs=Math.min(fs*1.08,fit).toFixed(2)+'px';
+  for(var i=0;i<rows.length;i++){line(rows[i],'sc').style.fontSize=scFs;await sleep(120)}
   line('');await sleep(1400);
   step(5,'classifier.predict(<span class="s">"Peyton"</span>)');await sleep(300);
   line('  <span class="dim">model</span>  naughty-or-nice-v25');await sleep(350);
@@ -494,7 +499,10 @@ async function run(){
     bar.innerHTML='  <span class="ok">'+new Array(p+1).join('█')+'</span><span class="dim">'+new Array(21-p).join('░')+'</span> '+(p*5)+'%';
     await sleep(55+(p>14?40:0));
   }
-  await sleep(500);
+  await sleep(350);
+  line('  <span class="ok">✓ delivered</span>  to=<span class="s">Peyton</span> from=<span class="s">Marco</span>');await sleep(450);
+  line('  <span class="dim">1 gift, 1 note, 0 errors</span>');
+  await sleep(1300);
   gift();
 }
 
@@ -503,20 +511,23 @@ function gift(){
   var s2=$('s2'),sc=$('scene'),T=fast?.05:1;
   $('s1').classList.remove('on');s2.classList.add('on');
   function at(ms,fn){setTimeout(fn,ms*T)}
-  at(500,function(){sc.classList.add('a1')});
-  at(1800,function(){sc.classList.add('a2')});
-  at(2600,function(){
+  $('lights').classList.add('flash');intensify();
+  at(1300,function(){$('lights').classList.remove('flash')});
+  at(1500,function(){sc.classList.add('a1')});
+  at(3000,function(){sc.classList.add('a2')});
+  at(3900,function(){
     sc.classList.add('a3');bells();
     var r=sc.getBoundingClientRect(),k=Math.min(r.width/320,r.height/400);
     burst(r.left+r.width/2,r.top+r.height/2+(258-200)*k);
   });
-  at(3200,function(){sc.classList.add('a4')});
-  at(4700,function(){sc.classList.add('a5')});
-  at(6100,function(){sc.classList.add('a6');$('cap').classList.add('show')});
+  at(5000,function(){sc.classList.add('a4')});
+  at(7000,function(){sc.classList.add('a5')});
+  at(8700,function(){sc.classList.add('a6')});
+  at(9900,function(){$('cap').classList.add('show')});
 }
 var opened=false;
 function openNote(){
-  if(opened||!$('scene').classList.contains('a6'))return;opened=true;
+  if(opened||!$('cap').classList.contains('show'))return;opened=true;
   $('scene').classList.add('a7');
   setTimeout(function(){
     $('s2').classList.remove('on');var s3=$('s3');s3.scrollTop=0;s3.classList.add('on');
