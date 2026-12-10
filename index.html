@@ -122,62 +122,79 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 @media(max-width:340px){.fix{font-size:12px}.fc,.fc input{font-size:12px}}
 
 /* ---------- the show ---------- */
-#show{padding:0;overflow:hidden;--k:1;background:linear-gradient(#030720 0%,#10124a 34%,#3a2268 60%,#6b3a78 76%,#2a2f6a 100%)}
-#show.absurd{--k:.3}
+#show{padding:0;overflow:hidden;background:linear-gradient(#020617 0%,#081041 32%,#1b1a5c 56%,#3a2a6e 74%,#5b3b7a 86%,#2a2f6a 100%)}
 .shk{position:absolute;inset:0}
-#show.shake .shk{animation:shk .35s linear}
-@keyframes shk{0%,100%{transform:translate(0,0)}20%{transform:translate(-7px,4px)}40%{transform:translate(6px,-5px)}60%{transform:translate(-5px,-3px)}80%{transform:translate(4px,5px)}}
-.land{position:absolute;inset:0;width:100%;height:100%}
-.au{position:absolute;left:-25%;width:150%;height:22%;border-radius:50%;filter:blur(28px);opacity:0;transition:opacity 2.5s}
+.land{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 2.4s}
+.stars{position:absolute;inset:0;opacity:0;transition:opacity 2s}
+.go .land,.go .stars,.go .moon{opacity:1}
+.stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.75}
+.stars i.b{width:3px;height:3px;box-shadow:0 0 6px #fff;animation:xtw 3.2s calc(var(--i)*.37s) ease-in-out infinite}
+.moon{position:absolute;left:9%;top:8%;width:min(22vw,17vh);opacity:0;transition:opacity 2.5s;filter:drop-shadow(0 0 14px rgba(255,246,216,.55))}
+@keyframes xtw{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes xon{from{opacity:.05}to{opacity:1}}
+.au{position:absolute;left:-25%;width:150%;height:22%;border-radius:50%;filter:blur(28px);opacity:0;transition:opacity 3s}
 .au1{top:3%;background:linear-gradient(90deg,transparent,#2dff9a,#35d6ff,transparent)}
 .au2{top:14%;background:linear-gradient(90deg,transparent,#35d6ff,#b56bff,transparent)}
 .au3{top:25%;background:linear-gradient(90deg,transparent,#ff6bb5,#2dff9a,transparent)}
-.go .au{opacity:.3;animation:aur 7s ease-in-out infinite alternate}.go .au2{animation-duration:9s;animation-direction:alternate-reverse}.go .au3{opacity:.2;animation-duration:11s}
-@keyframes aur{from{transform:translateX(-9%) skewX(-14deg) scaleY(.8)}to{transform:translateX(9%) skewX(12deg) scaleY(1.25)}}
+.au4{top:-6%;background:linear-gradient(90deg,transparent,#b56bff,#2dff9a,#35d6ff,transparent)}
+.p7 .au{opacity:.32;animation:xaur 8s ease-in-out infinite alternate}.p7 .au2{animation-duration:10s;animation-direction:alternate-reverse}.p7 .au3{opacity:.2;animation-duration:12s}.p7 .au4{opacity:0}
+@keyframes xaur{from{transform:translateX(-9%) skewX(-14deg) scaleY(.8)}to{transform:translateX(9%) skewX(12deg) scaleY(1.25)}}
 .sst{position:absolute;width:90px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff);opacity:0;transform:rotate(155deg)}
-.go .sst{animation:sst 7s linear infinite}
-@keyframes sst{0%{opacity:0;transform:translate(0,0) rotate(155deg)}2%{opacity:1}9%{opacity:0;transform:translate(-190px,88px) rotate(155deg)}100%{opacity:0;transform:translate(-190px,88px) rotate(155deg)}}
-.tw{animation:twinkle 2.6s calc(var(--i)*.21s) ease-in-out infinite}
-.nstar{position:absolute;left:50%;top:6%;width:52px;height:52px;margin-left:-26px;opacity:0;filter:drop-shadow(0 0 12px #ffe9a8)}
-.go .nstar{animation:starin .9s calc(.2s*var(--k)) cubic-bezier(.2,.9,.3,1.4) both,starp 2.4s 1.2s ease-in-out infinite}
-@keyframes starin{from{opacity:0;transform:scale(0) rotate(-90deg)}to{opacity:1;transform:scale(1) rotate(0)}}
-@keyframes starp{0%,100%{opacity:1;transform:scale(1) rotate(0)}50%{opacity:1;transform:scale(1.22) rotate(8deg)}}
-.banner{position:absolute;left:0;right:0;top:27%;text-align:center;font-family:var(--serif);color:#ffe9a8;pointer-events:none}
-.b1{font-size:min(7.6vw,36px);letter-spacing:.1em;text-shadow:0 0 14px rgba(255,214,110,.8),0 2px 6px rgba(0,0,0,.6)}
-.b2{font-size:min(20vw,96px);line-height:1.05;letter-spacing:.02em;color:#fff;text-shadow:0 0 18px rgba(255,214,110,.95),0 0 46px rgba(255,160,80,.6)}
+.p7 .sst{animation:xsst 7s linear infinite}
+@keyframes xsst{0%{opacity:0;transform:translate(0,0) rotate(155deg)}2%{opacity:1}9%{opacity:0;transform:translate(-190px,88px) rotate(155deg)}100%{opacity:0;transform:translate(-190px,88px) rotate(155deg)}}
+.nstar{position:absolute;left:50%;top:5%;width:46px;height:46px;margin-left:-23px;opacity:0;transition:opacity 2s;filter:drop-shadow(0 0 12px #ffe9a8)}
+.p6 .nstar{opacity:1;animation:xpulse 2.6s ease-in-out infinite}
+@keyframes xpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.banner{position:absolute;left:0;right:0;top:24%;text-align:center;font-family:var(--serif);color:#ffe9a8;pointer-events:none}
+.b1{font-size:min(7.4vw,4.4vh);letter-spacing:.12em;text-shadow:0 0 14px rgba(255,214,110,.8),0 2px 6px rgba(0,0,0,.6)}
+.b2{font-size:min(19vw,11.5vh);line-height:1.05;letter-spacing:.03em;color:#fff;text-shadow:0 0 18px rgba(255,214,110,.95),0 0 46px rgba(255,160,80,.55)}
 .banner span{display:inline-block;opacity:0}
-.go .b1 span{animation:ldrop .55s calc((4s + var(--i)*.06s)*var(--k)) cubic-bezier(.2,.9,.3,1.35) both}
-.go .b2 span{animation:ldrop .7s calc((5.3s + var(--i)*.11s)*var(--k)) cubic-bezier(.2,.9,.3,1.35) both}
-@keyframes ldrop{from{opacity:0;transform:translateY(-46px) scale(1.9) rotate(-12deg)}to{opacity:1;transform:none}}
-#tree,#house,#snowman{opacity:0}
-#tree{transform-origin:172px 550px}.go #tree{animation:grow 1.2s calc(.5s*var(--k)) cubic-bezier(.2,.9,.3,1.2) both}
-@keyframes grow{from{opacity:1;transform:scale(0)}to{opacity:1;transform:scale(1)}}
-#house{transform-origin:280px 550px}.go #house{animation:rise2 1.1s calc(1.2s*var(--k)) cubic-bezier(.2,.9,.3,1.15) both}
-@keyframes rise2{from{opacity:1;transform:translateY(160px)}to{opacity:1;transform:none}}
-#snowman{transform-origin:74px 562px}.go #snowman{animation:grow .8s calc(2.2s*var(--k)) cubic-bezier(.2,.9,.3,1.5) both}
-.bk{opacity:.9}.glow{opacity:0}.go .glow{animation:glowin 2s calc(3s*var(--k)) both}
-@keyframes glowin{from{opacity:0}to{opacity:.3}}
-.tl{fill:var(--c);opacity:.08}
-.go .tl{animation:tlon .35s calc((1.5s + var(--i)*.06s)*var(--k)) both,twinkle 1.5s calc(4.2s + var(--i)*.19s) ease-in-out infinite}
-@keyframes tlon{from{opacity:.08}to{opacity:1}}
-.orn{opacity:0}.go .orn{animation:tlon .4s calc((1.3s + var(--i)*.1s)*var(--k)) both}
-#topper{transform-origin:172px 296px;opacity:0;filter:drop-shadow(0 0 9px #ffe27a)}
-.go #topper{animation:starin .8s calc(3.7s*var(--k)) cubic-bezier(.2,.9,.3,1.5) both,starp 1.7s 4.6s ease-in-out infinite}
-.win{fill:url(#gWin);animation:flick 3.1s ease-in-out infinite}
-.rl{fill:var(--c);animation:twinkle .9s calc(var(--i)*.3s) ease-in-out infinite}
-.smk{fill:#d5dcf5;opacity:0;transform-origin:301px 420px;animation:smk2 3s calc(var(--i)*1s) ease-out infinite}
-@keyframes smk2{0%{opacity:0;transform:translate(0,0) scale(.6)}20%{opacity:.7}100%{opacity:0;transform:translate(-16px,-50px) scale(2.6)}}
-#armR{transform-origin:92px 497px;animation:wave2 .6s ease-in-out infinite alternate}
-#armL{transform-origin:56px 497px;animation:wave2 1.1s ease-in-out infinite alternate-reverse}
-@keyframes wave2{from{transform:rotate(-20deg)}to{transform:rotate(12deg)}}
-#snowIn{transform-origin:74px 562px;animation:bob2 1.4s ease-in-out infinite}
-@keyframes bob2{0%,100%{transform:scale(1,1)}50%{transform:scale(1.035,.965)}}
-#eyes{transform-origin:74px 466px;animation:blinkeye 3.6s infinite}
-@keyframes blinkeye{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
-#hat{transform-origin:74px 457px;animation:tip 4s ease-in-out infinite}
-@keyframes tip{0%,72%,100%{transform:rotate(0)}80%{transform:translateY(-8px) rotate(-14deg)}90%{transform:rotate(4deg)}}
-#conga{display:none}
-.flash2{position:absolute;inset:0;background:radial-gradient(circle at 50% 55%,#fff 0%,#ffe9a8 35%,rgba(255,233,168,0) 75%);opacity:0;pointer-events:none;transition:opacity .7s ease-in}
+.p8 .b1 span{animation:xld .8s calc(var(--i)*.05s) ease-out both}
+.p8 .b2 span{animation:xld 1s calc(.9s + var(--i)*.13s) ease-out both}
+@keyframes xld{from{opacity:0;transform:translateY(16px);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+@media (min-aspect-ratio:1/1){.banner{top:2.5%}.b1{font-size:min(3.4vw,5vh)}.b2{font-size:min(9vw,12.5vh)}.nstar{left:80%}.moon{left:6%}}
+/* campus */
+.gl{opacity:.1;transition:opacity .7s calc(var(--f)*.5s + var(--c)*.06s)}
+.p1 .gl{opacity:1}
+.eq{opacity:.2;transition:opacity 1.2s 1.6s}.p1 .eq{opacity:1}
+.arch{opacity:0;transition:opacity 1.6s .3s}.p1 .arch{opacity:1}
+.sign{font:700 8px/1 system-ui,-apple-system,Segoe UI,sans-serif;letter-spacing:1.3px;fill:#d8ecff;opacity:.12;transition:opacity 1.2s 2.2s}
+.p1 .sign{opacity:1}
+.bcn{animation:xtw 1.6s ease-in-out infinite}
+.smk{fill:#d5dcf5;opacity:0;transform-box:fill-box;transform-origin:50% 50%;animation:xsmk 3s calc(var(--i)*1s) ease-out infinite}
+@keyframes xsmk{0%{opacity:0;transform:translate(0,0) scale(.6)}20%{opacity:.6}100%{opacity:0;transform:translate(-16px,-50px) scale(2.6)}}
+.fw{fill:url(#gWin);animation:xflk 3.4s calc(var(--i)*.7s) ease-in-out infinite}
+@keyframes xflk{0%,100%{opacity:1}50%{opacity:.78}}
+/* cottage */
+.win{fill:url(#gWin);opacity:.07}
+.p2 .win{animation:xon .6s calc(var(--w)*.45s) both,xflk 3.1s calc(var(--w)*.45s + .7s) ease-in-out infinite}
+.rl{fill:var(--c);opacity:0}
+.p2 .rl{animation:xon .4s calc(1.9s + var(--i)*.08s) both,xtw 1.8s calc(2.6s + var(--i)*.3s) ease-in-out infinite}
+.glow{opacity:0;transition:opacity 2s}.p2 .hg{opacity:.3}.p4 .tg{opacity:.34}
+/* tree */
+#tree{transform-box:fill-box;transform-origin:50% 100%;transform:scale(0);opacity:0;transition:transform 1.5s cubic-bezier(.2,.9,.3,1.08),opacity .4s}
+.p3 #tree{transform:none;opacity:1}
+#gifts{opacity:0;transition:opacity 1.2s 1.2s}.p3 #gifts{opacity:1}
+.gar{fill:none;stroke:#f2cf6b;stroke-width:1.9;stroke-dasharray:1.2 3.4;stroke-linecap:round;animation:xgar 2.4s linear infinite}
+@keyframes xgar{to{stroke-dashoffset:-9.2}}
+.tl{fill:var(--c);opacity:.05}
+.p4 .tl{animation:xon .35s calc(var(--i)*.045s) both,xtw 2.2s calc(3s + var(--i)*.17s) ease-in-out infinite}
+#topper{transform-box:fill-box;transform-origin:50% 50%;opacity:.12;transition:opacity .8s}
+.p6 #topper{opacity:1;filter:drop-shadow(0 0 9px #ffe27a);animation:xpulse 1.9s ease-in-out infinite}
+.starglow{opacity:0;transform-box:fill-box;transform-origin:50% 50%;transition:opacity 2.5s,transform 1.4s ease-in}
+.p6 .starglow{opacity:1}.p9 .starglow{transform:scale(2.2)}
+#rays{opacity:0;fill:#ffe9a8;transform-box:fill-box;transform-origin:50% 50%}
+/* snowman */
+#snowman{transform-box:fill-box;transform-origin:50% 100%;transform:scale(.6);opacity:0;transition:transform .9s cubic-bezier(.2,.9,.3,1.2),opacity .6s}
+.p5 #snowman{transform:none;opacity:1}
+#armR{transform-box:fill-box;transform-origin:0% 100%;animation:xwave 1.1s ease-in-out infinite alternate}
+#armL{transform-box:fill-box;transform-origin:100% 100%;animation:xwave 2.3s ease-in-out infinite alternate-reverse}
+@keyframes xwave{from{transform:rotate(-13deg)}to{transform:rotate(9deg)}}
+#snowIn{transform-box:fill-box;transform-origin:50% 100%;animation:xbob 2.6s ease-in-out infinite}
+@keyframes xbob{0%,100%{transform:scale(1,1)}50%{transform:scale(1.02,.98)}}
+#eyes{transform-box:fill-box;transform-origin:50% 50%;animation:xblink 4.2s infinite}
+@keyframes xblink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.flash2{position:absolute;inset:0;background:radial-gradient(circle at 50% 58%,#fff 0%,#ffe9a8 35%,rgba(255,233,168,0) 75%);opacity:0;pointer-events:none;transition:opacity .9s ease-in}
 #show.out .flash2{opacity:1}
 .fly{position:absolute;left:0;pointer-events:none;z-index:3;filter:drop-shadow(0 0 7px rgba(246,226,162,.85));animation:flyx linear both}
 .fly svg{display:block;width:100%}
@@ -185,31 +202,24 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 .flyin{animation:flyy ease-in-out both}
 @keyframes flyx{from{transform:translateX(calc(-100% - 40px))}to{transform:translateX(calc(100vw + 40px))}}
 @keyframes flyxr{from{transform:translateX(calc(100vw + 40px))}to{transform:translateX(calc(-100% - 40px))}}
-@keyframes flyy{0%{transform:translateY(40px) rotate(-10deg)}50%{transform:translateY(-12px) rotate(0deg)}100%{transform:translateY(30px) rotate(9deg)}}
-/* --- overdrive --- */
-#show.absurd{animation:skyhue 2.4s linear infinite}
-@keyframes skyhue{from{filter:hue-rotate(0deg)}to{filter:hue-rotate(360deg)}}
-#show.absurd .au{animation-duration:1.1s;opacity:.6}
-#show.absurd #tree{animation:grow .5s both,giant 1.68s .5s ease-in-out infinite alternate}
-@keyframes giant{from{transform:scale(1)}to{transform:scale(1.42)}}
-#show.absurd #treeIn{transform-origin:172px 550px;animation:tdance .42s ease-in-out infinite alternate}
-@keyframes tdance{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
-#show.absurd .tl{animation:tlon .2s both,twinkle .28s calc(var(--i)*.04s) linear infinite}
-#show.absurd #houseIn{transform-origin:280px 550px;animation:hop .42s ease-in-out infinite alternate}
-@keyframes hop{from{transform:translateY(0) scale(1.07,.9)}to{transform:translateY(-30px) scale(.94,1.1)}}
-#show.absurd .win{animation:twinkle .21s steps(1) infinite}
-#show.absurd #snowIn{transform-origin:74px 520px;animation:flip 1.26s cubic-bezier(.4,0,.6,1) infinite}
-@keyframes flip{0%{transform:translateY(0) rotate(0)}15%{transform:translateY(8px) scale(1.1,.85)}50%{transform:translateY(-170px) rotate(360deg)}85%,100%{transform:translateY(0) rotate(720deg)}}
-#show.absurd #armR,#show.absurd #armL{animation-duration:.14s}
-#show.absurd #conga{display:block;animation:march 5.5s linear infinite}
-@keyframes march{from{transform:translateX(-340px)}to{transform:translateX(400px)}}
-.cg{animation:cgb .42s calc(var(--i)*.14s) ease-in-out infinite alternate}
-@keyframes cgb{from{transform:translateY(0)}to{transform:translateY(-18px)}}
-#show.absurd .b2{animation:bpulse .42s ease-in-out infinite alternate}
-@keyframes bpulse{from{transform:scale(.9) rotate(-4deg)}to{transform:scale(1.16) rotate(4deg)}}
-#show.absurd .nstar{animation:spin .8s linear infinite;opacity:1}
-@keyframes spin{from{transform:rotate(0) scale(1.4)}to{transform:rotate(360deg) scale(1.4)}}
-#show.absurd #moon{transform-origin:66px 74px;animation:spin 1.6s linear infinite}
+@keyframes flyy{0%{transform:translateY(34px) rotate(-8deg)}50%{transform:translateY(-10px) rotate(0deg)}100%{transform:translateY(26px) rotate(7deg)}}
+/* --- overdrive: same village, everything turned up --- */
+#show.over .au{height:34%;filter:blur(22px);opacity:.62;animation:xaur 3.6s ease-in-out infinite alternate}
+#show.over .au2{animation-duration:4.4s;animation-direction:alternate-reverse}#show.over .au3{opacity:.5;animation-duration:5.2s}#show.over .au4{opacity:.55;animation-duration:6s}
+#show.over .gl{animation:xbw 2.4s calc(var(--c)*.09s) ease-in-out infinite}
+@keyframes xbw{0%,100%{opacity:.4}50%{opacity:1}}
+#show.over .tl{animation:xgw 1.6s calc(var(--r)*.13s) ease-in-out infinite}
+@keyframes xgw{0%,100%{opacity:.4;fill:var(--c)}50%{opacity:1;fill:#fff}}
+#show.over .rl{animation:xtw .7s calc(var(--i)*.07s) ease-in-out infinite;opacity:1}
+#show.over .win,#show.over .fw{animation:xflk 1.2s calc(var(--w,0)*.3s) ease-in-out infinite;opacity:1}
+#show.over #treeIn{transform-box:fill-box;transform-origin:50% 100%;animation:xswell 3.2s ease-in-out infinite alternate}
+@keyframes xswell{from{transform:scale(1)}to{transform:scale(1.13)}}
+#show.over #rays{opacity:.13;animation:xspin 36s linear infinite}
+@keyframes xspin{to{transform:rotate(360deg)}}
+#show.over .starglow{animation:xglow 3.2s ease-in-out infinite alternate}
+@keyframes xglow{from{transform:scale(1.1)}to{transform:scale(1.9)}}
+#show.over .b2{animation:xshim 2.4s ease-in-out infinite alternate}
+@keyframes xshim{from{text-shadow:0 0 18px rgba(255,214,110,.9),0 0 46px rgba(255,160,80,.5)}to{text-shadow:0 0 30px #fff3c4,0 0 90px rgba(255,190,90,.95)}}
 
 /* ---------- stage 2: gift ---------- */
 #s2{justify-content:center;overflow:hidden}
@@ -287,6 +297,7 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 @media(max-width:360px){.out{font-size:11px}.paper p{font-size:16px}}
 @media(max-width:340px){.out{font-size:10px;padding-left:9px;padding-right:9px}.cap h2{font-size:30px;margin-bottom:14px}.cap{height:138px}}
 @media(min-width:700px){.out{font-size:13.5px}.paper{padding:44px 46px}.paper p{font-size:18px}}
+.fc{overflow-x:auto}
 </style>
 </head>
 <body>
@@ -296,7 +307,7 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 <!-- STAGE 1 -->
 <section class="stage on" id="s1">
   <form class="fix" id="fix" autocomplete="off">
-    <div class="fh"><span class="fn">★ northstar <em>· pair assistant</em></span><span class="pips" id="pips"><i></i><i></i><i></i><i></i></span></div>
+    <div class="fh"><span class="fn">★ northstar <em>· commissioning assistant</em></span><span class="pips" id="pips"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
     <div class="ff" id="ff"></div>
     <div class="ft" id="ft"></div>
     <div class="fc" id="fc"></div>
@@ -304,11 +315,11 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
     <div class="fb"><button type="button" class="ghost" id="hint">HINT</button><button type="submit" class="go">▶ RUN TEST</button></div>
   </form>
   <div class="term">
-    <div class="bar"><b></b><b></b><b></b><span>marco@macbook: ~/peyton</span><button class="snd" type="button" aria-label="Toggle sound" title="Sound">♪</button></div>
+    <div class="bar"><b></b><b></b><b></b><span>marco@northstar: ~/peyton</span><button class="snd" type="button" aria-label="Toggle sound" title="Sound">♪</button></div>
     <div class="out" id="out" aria-live="off"></div>
   </div>
   <div class="runwrap" id="runwrap">
-    <button class="btn" id="run" type="button"><i>▶</i> START DEBUGGING</button>
+    <button class="btn" id="run" type="button"><i>▶</i> START COMMISSIONING</button>
   </div>
 </section>
 
@@ -328,58 +339,64 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
   </svg></template>
 <section class="stage" id="show" aria-hidden="true">
   <div class="shk" id="shk">
-    <div class="au au1"></div><div class="au au2"></div><div class="au au3"></div>
-    <i class="sst" style="top:9%;left:62%;animation-delay:2.5s"></i><i class="sst" style="top:20%;left:86%;animation-delay:6.2s"></i><i class="sst" style="top:5%;left:30%;animation-delay:9s"></i>
-    <svg class="land" viewBox="0 0 360 640" preserveAspectRatio="xMidYMax slice">
+    <div class="stars"><i class="b" style="left:37.6%;top:20.1%;--i:0"></i><i style="left:92.1%;top:34.7%;--i:1"></i><i style="left:33.1%;top:0.2%;--i:2"></i><i style="left:12.7%;top:19.8%;--i:3"></i><i style="left:39.9%;top:19.2%;--i:4"></i><i class="b" style="left:63.4%;top:25.7%;--i:5"></i><i style="left:59.2%;top:4%;--i:6"></i><i style="left:88.2%;top:43%;--i:7"></i><i style="left:70%;top:49.4%;--i:8"></i><i style="left:65.6%;top:36.8%;--i:9"></i><i class="b" style="left:77.5%;top:3.1%;--i:10"></i><i style="left:44.2%;top:0.5%;--i:11"></i><i style="left:43.8%;top:22.3%;--i:12"></i><i style="left:94.4%;top:53.3%;--i:13"></i><i style="left:40.1%;top:13.5%;--i:14"></i><i class="b" style="left:31%;top:56.6%;--i:15"></i><i style="left:5.7%;top:35.6%;--i:16"></i><i style="left:26.4%;top:11.5%;--i:17"></i><i style="left:38.4%;top:48.7%;--i:18"></i><i style="left:28%;top:39.4%;--i:19"></i><i class="b" style="left:25.3%;top:56%;--i:20"></i><i style="left:34.9%;top:41.8%;--i:21"></i><i style="left:16.2%;top:23%;--i:22"></i><i style="left:27.5%;top:42.1%;--i:23"></i><i style="left:12.8%;top:56.4%;--i:24"></i><i class="b" style="left:71.5%;top:61.3%;--i:25"></i><i style="left:90.6%;top:24%;--i:26"></i><i style="left:3.5%;top:18.6%;--i:27"></i><i style="left:1.7%;top:38.1%;--i:28"></i><i style="left:41.7%;top:30.2%;--i:29"></i><i class="b" style="left:76.6%;top:30.8%;--i:30"></i><i style="left:0.4%;top:61.4%;--i:31"></i><i style="left:97.3%;top:40.6%;--i:32"></i><i style="left:98.8%;top:21.8%;--i:33"></i><i style="left:7.2%;top:43.3%;--i:34"></i><i class="b" style="left:71.9%;top:42.2%;--i:35"></i><i style="left:32.1%;top:23.6%;--i:36"></i><i style="left:40.5%;top:31.4%;--i:37"></i><i style="left:32.2%;top:21.6%;--i:38"></i><i style="left:33.6%;top:4.4%;--i:39"></i><i class="b" style="left:64.1%;top:53.6%;--i:40"></i><i style="left:44.4%;top:5.2%;--i:41"></i><i style="left:47.8%;top:42%;--i:42"></i><i style="left:77.6%;top:29.3%;--i:43"></i><i style="left:0.1%;top:46.4%;--i:44"></i><i class="b" style="left:20.7%;top:41.9%;--i:45"></i><i style="left:75.4%;top:49.8%;--i:46"></i><i style="left:23.7%;top:42.8%;--i:47"></i><i style="left:83.4%;top:31.3%;--i:48"></i><i style="left:0.4%;top:35.9%;--i:49"></i><i class="b" style="left:4%;top:25.4%;--i:50"></i><i style="left:59.3%;top:15.2%;--i:51"></i><i style="left:66.9%;top:2.4%;--i:52"></i><i style="left:91.2%;top:12.9%;--i:53"></i><i style="left:97.8%;top:46.1%;--i:54"></i><i class="b" style="left:98.6%;top:12.7%;--i:55"></i><i style="left:96.5%;top:22.2%;--i:56"></i><i style="left:10.7%;top:56.4%;--i:57"></i><i style="left:3.7%;top:42.3%;--i:58"></i><i style="left:0.6%;top:19.6%;--i:59"></i><i class="b" style="left:10%;top:3.9%;--i:60"></i><i style="left:28.6%;top:54.4%;--i:61"></i><i style="left:51.6%;top:55.1%;--i:62"></i><i style="left:59%;top:38.5%;--i:63"></i><i style="left:6.6%;top:14.1%;--i:64"></i><i class="b" style="left:80.9%;top:25.9%;--i:65"></i><i style="left:16.6%;top:39.8%;--i:66"></i><i style="left:86.1%;top:60.5%;--i:67"></i><i style="left:97.6%;top:19.4%;--i:68"></i><i style="left:79.5%;top:2.8%;--i:69"></i><i class="b" style="left:36%;top:52.4%;--i:70"></i><i style="left:82.2%;top:37.5%;--i:71"></i><i style="left:52.4%;top:7.6%;--i:72"></i><i style="left:64.5%;top:36%;--i:73"></i><i style="left:28.5%;top:7.5%;--i:74"></i><i class="b" style="left:27.1%;top:60.7%;--i:75"></i><i style="left:71.4%;top:60.4%;--i:76"></i><i style="left:16.1%;top:0%;--i:77"></i><i style="left:86.1%;top:4.6%;--i:78"></i><i style="left:53.7%;top:9%;--i:79"></i><i class="b" style="left:36.8%;top:27.9%;--i:80"></i><i style="left:78.3%;top:42.9%;--i:81"></i><i style="left:61.2%;top:7.8%;--i:82"></i><i style="left:93.1%;top:3%;--i:83"></i><i style="left:74.4%;top:2.2%;--i:84"></i><i class="b" style="left:57.3%;top:18.2%;--i:85"></i><i style="left:84.3%;top:53.9%;--i:86"></i><i style="left:32.3%;top:46.6%;--i:87"></i><i style="left:43.7%;top:25%;--i:88"></i><i style="left:54.6%;top:59.8%;--i:89"></i></div>
+    <div class="au au1"></div><div class="au au2"></div><div class="au au3"></div><div class="au au4"></div>
+    <i class="sst" style="top:9%;left:62%;animation-delay:1.5s"></i><i class="sst" style="top:20%;left:86%;animation-delay:5.2s"></i><i class="sst" style="top:5%;left:30%;animation-delay:8s"></i>
+    <svg class="moon" viewBox="0 0 60 60"><circle cx="30" cy="30" r="29" fill="#fff6d8" opacity=".1"/><path d="M38 6 A24 24 0 1 0 52 44 A19 19 0 1 1 38 6Z" fill="#fff6d8"/></svg>
+    <svg class="land" id="land" viewBox="0 0 360 640" preserveAspectRatio="xMidYMax slice">
       <defs>
-        <linearGradient id="gTree" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2fa35f"/><stop offset="1" stop-color="#0d4a2b"/></linearGradient>
+        <linearGradient id="gTree" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f9a5f"/><stop offset="1" stop-color="#0a3f27"/></linearGradient>
         <radialGradient id="gSnow" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#e3ecff"/><stop offset="1" stop-color="#b4c3ee"/></radialGradient>
         <radialGradient id="gWin" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="#fff1b8"/><stop offset="1" stop-color="#ff9d2e"/></radialGradient>
-        <linearGradient id="gHill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c5d1ff"/><stop offset="1" stop-color="#8e9fe0"/></linearGradient>
-        <linearGradient id="gHill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f5ff"/><stop offset="1" stop-color="#b9c6f5"/></linearGradient>
-        <g id="mini"><circle cx="0" cy="-9" r="9" fill="#fff"/><circle cx="0" cy="-23" r="6.500" fill="#fff"/><rect x="-5" y="-37" width="10" height="9" fill="#1d2a52"/><rect x="-8" y="-29.500" width="16" height="2.500" fill="#1d2a52"/><circle cx="-2" cy="-24" r="1" fill="#222"/><circle cx="2.500" cy="-24" r="1" fill="#222"/><path d="M0 -22 l7 1.500 l-7 1z" fill="#ff8a2a"/><path d="M-6 -17 q6 4 12 0" fill="none" stroke="#3f6fd6" stroke-width="2.500"/></g>
+        <radialGradient id="gGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".55"/><stop offset=".4" stop-color="#ffd98a" stop-opacity=".16"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+        <linearGradient id="gHill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3cfff"/><stop offset=".5" stop-color="#9aa9e6"/><stop offset="1" stop-color="#8493d6"/></linearGradient>
+        <linearGradient id="gHill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3f6ff"/><stop offset="1" stop-color="#bcc8f6"/></linearGradient>
+        <linearGradient id="gGl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9f5ff"/><stop offset="1" stop-color="#7fb4ff"/></linearGradient>
+        <linearGradient id="gHl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4faff"/><stop offset="1" stop-color="#a9cfff"/></linearGradient>
+        <linearGradient id="gWm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3cc"/><stop offset="1" stop-color="#ffb650"/></linearGradient>
+        <linearGradient id="gSt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#aab6cc"/><stop offset=".35" stop-color="#f6f9fd"/><stop offset="1" stop-color="#78859f"/></linearGradient>
+        <g id="pn"><polygon points="0,-100 -11,-62 11,-62" fill="#0c2036"/><polygon points="0,-80 -16,-32 16,-32" fill="#0c2036"/><polygon points="0,-54 -21,0 21,0" fill="#0c2036"/><polygon points="0,-100 -7,-74 3,-82" fill="#cfdcff" opacity=".5"/><polygon points="-3,-70 -13,-40 2,-52" fill="#cfdcff" opacity=".4"/><polygon points="-4,-40 -18,-6 1,-22" fill="#cfdcff" opacity=".35"/></g>
+        <g id="pn2"><polygon points="0,-100 -12,-62 12,-62" fill="#123a3c"/><polygon points="0,-80 -17,-32 17,-32" fill="#0f3236"/><polygon points="0,-54 -22,0 22,0" fill="#0c2a30"/><polygon points="0,-100 -9,-70 5,-80" fill="#f1f6ff" opacity=".9"/><polygon points="-2,-72 -15,-38 6,-54" fill="#f1f6ff" opacity=".85"/><polygon points="-3,-42 -20,-4 6,-24" fill="#f1f6ff" opacity=".8"/></g>
       </defs>
-      <circle cx="136.7" cy="371.2" r="0.6" fill="#fff" opacity="0.6" class="tw" style="--i:0"/><circle cx="310.8" cy="256.8" r="0.6" fill="#fff" opacity="0.9"/><circle cx="270.6" cy="19.7" r="1.3" fill="#fff" opacity="0.5"/><circle cx="306.2" cy="232.9" r="0.8" fill="#fff" opacity="0.7" class="tw" style="--i:3"/><circle cx="283.7" cy="252.2" r="0.8" fill="#fff" opacity="0.7"/><circle cx="184.8" cy="212.7" r="0.6" fill="#fff" opacity="0.8"/><circle cx="129.4" cy="145.2" r="0.8" fill="#fff" opacity="0.8" class="tw" style="--i:6"/><circle cx="29.5" cy="165" r="0.6" fill="#fff" opacity="0.7"/><circle cx="48.7" cy="350.8" r="0.6" fill="#fff" opacity="0.7"/><circle cx="31.2" cy="235.3" r="1.3" fill="#fff" opacity="0.9" class="tw" style="--i:9"/><circle cx="161.3" cy="323" r="1.3" fill="#fff" opacity="0.7"/><circle cx="292.7" cy="201" r="0.8" fill="#fff" opacity="0.5"/><circle cx="147.7" cy="326.9" r="1.3" fill="#fff" opacity="0.5" class="tw" style="--i:12"/><circle cx="334" cy="175.1" r="1" fill="#fff" opacity="0.9"/><circle cx="299.5" cy="55.1" r="0.8" fill="#fff" opacity="0.8"/><circle cx="314.5" cy="303.7" r="0.8" fill="#fff" opacity="0.9" class="tw" style="--i:15"/><circle cx="315.2" cy="304.8" r="0.8" fill="#fff" opacity="0.5"/><circle cx="205.1" cy="249.8" r="1.3" fill="#fff" opacity="0.6"/><circle cx="131.7" cy="201.5" r="1.3" fill="#fff" opacity="0.8" class="tw" style="--i:18"/><circle cx="161.8" cy="145.8" r="0.6" fill="#fff" opacity="0.9"/><circle cx="96.8" cy="131.3" r="0.6" fill="#fff" opacity="0.8"/><circle cx="203.3" cy="246.4" r="0.8" fill="#fff" opacity="0.7" class="tw" style="--i:21"/><circle cx="66.1" cy="252.1" r="0.6" fill="#fff" opacity="0.8"/><circle cx="95.6" cy="316.2" r="0.6" fill="#fff" opacity="0.7"/><circle cx="61.6" cy="346.9" r="1" fill="#fff" opacity="0.9" class="tw" style="--i:24"/><circle cx="65.2" cy="131.5" r="0.6" fill="#fff" opacity="0.7"/><circle cx="344.2" cy="282.2" r="0.8" fill="#fff" opacity="0.7"/><circle cx="48.7" cy="385.3" r="0.6" fill="#fff" opacity="0.8" class="tw" style="--i:27"/><circle cx="80.3" cy="223.4" r="0.8" fill="#fff" opacity="0.5"/><circle cx="220.6" cy="12.2" r="0.8" fill="#fff" opacity="0.7"/><circle cx="85" cy="35.4" r="0.6" fill="#fff" opacity="0.8" class="tw" style="--i:30"/><circle cx="107" cy="187.6" r="1" fill="#fff" opacity="0.8"/><circle cx="132.6" cy="105.9" r="0.6" fill="#fff" opacity="0.9"/><circle cx="101.3" cy="178" r="1" fill="#fff" opacity="0.5" class="tw" style="--i:33"/><circle cx="105" cy="299" r="0.8" fill="#fff" opacity="0.6"/><circle cx="171.9" cy="28.4" r="1.3" fill="#fff" opacity="0.7"/><circle cx="291.8" cy="25.5" r="1.3" fill="#fff" opacity="0.6" class="tw" style="--i:36"/><circle cx="325.5" cy="312.2" r="1" fill="#fff" opacity="0.7"/><circle cx="87.5" cy="262.6" r="0.8" fill="#fff" opacity="0.9"/><circle cx="142.5" cy="10.8" r="0.8" fill="#fff" opacity="0.8" class="tw" style="--i:39"/><circle cx="253.8" cy="358.8" r="1" fill="#fff" opacity="0.6"/><circle cx="194.9" cy="344.1" r="0.6" fill="#fff" opacity="0.5"/><circle cx="136" cy="394.6" r="0.6" fill="#fff" opacity="0.9" class="tw" style="--i:42"/><circle cx="291" cy="18.7" r="1.3" fill="#fff" opacity="0.5"/><circle cx="345.3" cy="35.2" r="0.6" fill="#fff" opacity="0.6"/><circle cx="27.3" cy="381.5" r="1.3" fill="#fff" opacity="0.8" class="tw" style="--i:45"/>
-      <g id="moon"><circle cx="66" cy="74" r="30" fill="#fff6d8" opacity=".12"/><path d="M78 48 A27 27 0 1 0 92 92 A22 22 0 1 1 78 48Z" fill="#fff6d8"/></g>
-      <polygon points="8,427 -9.4,471 25.4,471" fill="#131d45"/><polygon points="8,427 -0.7,449 11.5,442.4" fill="#aebcf0" opacity=".28"/><polygon points="8,446.4 -16.5,493 32.5,493" fill="#131d45"/><polygon points="8,446.4 -4.3,469.7 12.9,462.7" fill="#aebcf0" opacity=".28"/><polygon points="8,465.7 -23.6,514.9 39.6,514.9" fill="#131d45"/><polygon points="8,465.7 -7.8,490.3 14.3,482.9" fill="#aebcf0" opacity=".28"/><polygon points="40,426.1 23.8,467 56.2,467" fill="#131d45"/><polygon points="40,426.1 31.9,446.6 43.2,440.5" fill="#aebcf0" opacity=".28"/><polygon points="40,444.1 17.2,487.5 62.8,487.5" fill="#131d45"/><polygon points="40,444.1 28.6,465.8 44.6,459.3" fill="#aebcf0" opacity=".28"/><polygon points="40,462.1 10.5,507.9 69.5,507.9" fill="#131d45"/><polygon points="40,462.1 25.3,485 45.9,478.2" fill="#aebcf0" opacity=".28"/><polygon points="96,432.3 80.1,472.5 111.9,472.5" fill="#131d45"/><polygon points="96,432.3 88,452.4 99.2,446.3" fill="#aebcf0" opacity=".28"/><polygon points="96,450 73.6,492.6 118.4,492.6" fill="#131d45"/><polygon points="96,450 84.8,471.3 100.5,464.9" fill="#aebcf0" opacity=".28"/><polygon points="96,467.7 67,512.7 125,512.7" fill="#131d45"/><polygon points="96,467.7 81.5,490.2 101.8,483.4" fill="#aebcf0" opacity=".28"/><polygon points="128,450.7 116.9,478.8 139.1,478.8" fill="#131d45"/><polygon points="128,450.7 122.4,464.8 130.2,460.5" fill="#aebcf0" opacity=".28"/><polygon points="128,463.1 112.3,492.9 143.7,492.9" fill="#131d45"/><polygon points="128,463.1 120.2,478 131.1,473.5" fill="#aebcf0" opacity=".28"/><polygon points="128,475.5 107.7,507 148.3,507" fill="#131d45"/><polygon points="128,475.5 117.9,491.2 132.1,486.5" fill="#aebcf0" opacity=".28"/><polygon points="214,430.4 197.8,471.2 230.2,471.2" fill="#131d45"/><polygon points="214,430.4 205.9,450.8 217.2,444.7" fill="#aebcf0" opacity=".28"/><polygon points="214,448.4 191.2,491.6 236.8,491.6" fill="#131d45"/><polygon points="214,448.4 202.6,470 218.6,463.5" fill="#aebcf0" opacity=".28"/><polygon points="214,466.3 184.6,512 243.4,512" fill="#131d45"/><polygon points="214,466.3 199.3,489.2 219.9,482.3" fill="#aebcf0" opacity=".28"/><polygon points="246,423.4 229.2,465.9 262.8,465.9" fill="#131d45"/><polygon points="246,423.4 237.6,444.7 249.4,438.3" fill="#aebcf0" opacity=".28"/><polygon points="246,442.1 222.3,487.2 269.7,487.2" fill="#131d45"/><polygon points="246,442.1 234.1,464.6 250.7,457.9" fill="#aebcf0" opacity=".28"/><polygon points="246,460.8 215.4,508.4 276.6,508.4" fill="#131d45"/><polygon points="246,460.8 230.7,484.6 252.1,477.5" fill="#aebcf0" opacity=".28"/><polygon points="300,453.7 288.7,482.1 311.3,482.1" fill="#131d45"/><polygon points="300,453.7 294.4,467.9 302.3,463.6" fill="#aebcf0" opacity=".28"/><polygon points="300,466.2 284.1,496.3 315.9,496.3" fill="#131d45"/><polygon points="300,466.2 292.1,481.3 303.2,476.8" fill="#aebcf0" opacity=".28"/><polygon points="300,478.7 279.5,510.6 320.5,510.6" fill="#131d45"/><polygon points="300,478.7 289.8,494.6 304.1,489.9" fill="#aebcf0" opacity=".28"/><polygon points="334,425.1 317.8,466 350.2,466" fill="#131d45"/><polygon points="334,425.1 325.9,445.5 337.2,439.4" fill="#aebcf0" opacity=".28"/><polygon points="334,443.1 311.2,486.4 356.8,486.4" fill="#131d45"/><polygon points="334,443.1 322.6,464.7 338.6,458.2" fill="#aebcf0" opacity=".28"/><polygon points="334,461.1 304.6,506.8 363.4,506.8" fill="#131d45"/><polygon points="334,461.1 319.3,483.9 339.9,477.1" fill="#aebcf0" opacity=".28"/><polygon points="356,436.5 340.4,475.8 371.6,475.8" fill="#131d45"/><polygon points="356,436.5 348.2,456.2 359.1,450.3" fill="#aebcf0" opacity=".28"/><polygon points="356,453.8 334.1,495.5 377.9,495.5" fill="#131d45"/><polygon points="356,453.8 345,474.7 360.4,468.4" fill="#aebcf0" opacity=".28"/><polygon points="356,471.1 327.7,515.2 384.3,515.2" fill="#131d45"/><polygon points="356,471.1 341.8,493.1 361.7,486.5" fill="#aebcf0" opacity=".28"/><g class="bk"><rect x="14" y="494" width="38" height="26" fill="#3b3466"/><polygon points="10,496 33,475 56,496" fill="#dfe6ff"/><rect class="win" x="21.6" y="502.3" width="8.4" height="9.4" style="animation-delay:-0s"/><rect class="win" x="36.8" y="502.3" width="8.4" height="9.4" style="animation-delay:-0.5s"/></g><g class="bk"><rect x="196" y="490" width="30" height="22" fill="#3b3466"/><polygon points="192,492 211,475 230,492" fill="#dfe6ff"/><rect class="win" x="202" y="497" width="6.6" height="7.9" style="animation-delay:-0.9s"/><rect class="win" x="214" y="497" width="6.6" height="7.9" style="animation-delay:-1.4s"/></g>
-      <path d="M0 520 Q90 484 180 508 T360 494 V640 H0Z" fill="url(#gHill)"/>
-      <g id="house"><g id="houseIn">
-<ellipse class="glow" cx="280" cy="556" rx="54" ry="11" fill="#ffb347"/>
-<rect x="294" y="430" width="15" height="34" fill="#7a4a3a"/><path d="M294 440 h15 M294 450 h15 M301 430 v10 M298 440 v10 M304 450 v10" stroke="#5c3529" stroke-width="1"/>
+      <path d="M-3000 433.9 T-2740 435.7 T-2480 461.5 T-2220 455.6 T-1960 449.2 T-1700 445.4 T-1440 460.8 T-1180 436.5 T-920 460.6 T-660 445.6 T-400 461.5 T-140 437.7 T120 459.6 T380 440.3 T640 436.8 T900 454.2 T1160 445.5 T1420 439.1 T1680 442.7 T1940 465 T2200 448.5 T2460 436.7 T2720 459.8 T2980 431 T3240 444.5 V700 H-3000Z" fill="#0b1338"/>
+      <use href="#pn" transform="translate(-1420 500.4) scale(0.6)"/><use href="#pn" transform="translate(-1395.8 499.2) scale(0.9)"/><use href="#pn" transform="translate(-1372.7 505.8) scale(0.6)"/><use href="#pn" transform="translate(-1334.2 501.2) scale(0.6)"/><use href="#pn" transform="translate(-1310.2 504.1) scale(0.7)"/><use href="#pn" transform="translate(-1279.8 500.8) scale(0.9)"/><use href="#pn" transform="translate(-1244.5 507.7) scale(0.7)"/><use href="#pn" transform="translate(-1220.2 502.8) scale(1)"/><use href="#pn" transform="translate(-1199.3 501.1) scale(0.9)"/><use href="#pn" transform="translate(-1165.7 504.8) scale(0.9)"/><use href="#pn" transform="translate(-1143.2 502.4) scale(1)"/><use href="#pn" transform="translate(-1117 502.2) scale(0.7)"/><use href="#pn" transform="translate(-1088 500.3) scale(0.9)"/><use href="#pn" transform="translate(-1059.1 506.9) scale(0.6)"/><use href="#pn" transform="translate(-1038.9 504.5) scale(0.9)"/><use href="#pn" transform="translate(-1007.3 502.6) scale(0.6)"/><use href="#pn" transform="translate(-979.7 507.7) scale(0.7)"/><use href="#pn" transform="translate(-942.7 506.5) scale(0.6)"/><use href="#pn" transform="translate(-913.9 499.9) scale(0.8)"/><use href="#pn" transform="translate(-876.5 499.3) scale(1)"/><use href="#pn" transform="translate(-856 506.9) scale(0.8)"/><use href="#pn" transform="translate(-816.4 503) scale(0.6)"/><use href="#pn" transform="translate(-791.5 504.4) scale(0.6)"/><use href="#pn" transform="translate(-758.4 502.4) scale(0.8)"/><use href="#pn" transform="translate(-721.7 504.3) scale(0.6)"/><use href="#pn" transform="translate(-693.4 502) scale(0.6)"/><use href="#pn" transform="translate(-672.1 503.1) scale(0.7)"/><use href="#pn" transform="translate(-632.7 507.7) scale(0.7)"/><use href="#pn" transform="translate(-608.9 505) scale(0.8)"/><use href="#pn" transform="translate(-580.4 503.1) scale(0.9)"/><use href="#pn" transform="translate(-557.1 499.2) scale(0.8)"/><use href="#pn" transform="translate(-519.6 501.6) scale(0.8)"/><use href="#pn" transform="translate(-494 505.6) scale(0.9)"/><use href="#pn" transform="translate(-464.9 506.2) scale(0.6)"/><use href="#pn" transform="translate(-443.3 505) scale(0.9)"/><use href="#pn" transform="translate(-418.1 500.9) scale(0.6)"/><use href="#pn" transform="translate(-382.9 504.2) scale(0.7)"/><use href="#pn" transform="translate(-362.5 502.7) scale(0.9)"/><use href="#pn" transform="translate(-341.2 504.6) scale(0.8)"/><use href="#pn" transform="translate(-315.3 499.9) scale(0.6)"/><use href="#pn" transform="translate(-276.5 507.1) scale(0.6)"/><use href="#pn" transform="translate(636.7 504.2) scale(0.8)"/><use href="#pn" transform="translate(658.6 507.9) scale(0.9)"/><use href="#pn" transform="translate(692.5 505.7) scale(0.9)"/><use href="#pn" transform="translate(724.2 502.1) scale(0.9)"/><use href="#pn" transform="translate(763.6 502.5) scale(0.9)"/><use href="#pn" transform="translate(800.9 501.1) scale(0.9)"/><use href="#pn" transform="translate(827.8 503.5) scale(0.8)"/><use href="#pn" transform="translate(849 500.2) scale(1)"/><use href="#pn" transform="translate(872.4 500.6) scale(1)"/><use href="#pn" transform="translate(903.9 503) scale(1)"/><use href="#pn" transform="translate(925.2 504.9) scale(0.7)"/><use href="#pn" transform="translate(957.7 507) scale(1)"/><use href="#pn" transform="translate(989.7 506.8) scale(0.9)"/><use href="#pn" transform="translate(1012.7 499.9) scale(0.8)"/><use href="#pn" transform="translate(1049.6 499.7) scale(0.7)"/><use href="#pn" transform="translate(1074.8 506.6) scale(1)"/><use href="#pn" transform="translate(1112.7 502.3) scale(1)"/><use href="#pn" transform="translate(1142.2 501.6) scale(1)"/><use href="#pn" transform="translate(1175.1 502.8) scale(0.7)"/><use href="#pn" transform="translate(1198.2 507.5) scale(0.8)"/><use href="#pn" transform="translate(1224.3 503.5) scale(0.7)"/><use href="#pn" transform="translate(1254.8 503.7) scale(0.6)"/><use href="#pn" transform="translate(1289.1 503) scale(0.7)"/><use href="#pn" transform="translate(1323.7 504.4) scale(0.9)"/><use href="#pn" transform="translate(1362.3 499.2) scale(0.9)"/><use href="#pn" transform="translate(1386.6 507.4) scale(0.8)"/><use href="#pn" transform="translate(1407.4 503.7) scale(0.9)"/><use href="#pn" transform="translate(1442.6 502.8) scale(0.6)"/><use href="#pn" transform="translate(1478 504) scale(0.6)"/><use href="#pn" transform="translate(1503.1 503) scale(0.7)"/><use href="#pn" transform="translate(1528.2 500.5) scale(0.8)"/><use href="#pn" transform="translate(1564.1 501.9) scale(0.7)"/><use href="#pn" transform="translate(1595.4 501.4) scale(0.9)"/><use href="#pn" transform="translate(1628.8 502.1) scale(1)"/><use href="#pn" transform="translate(1665.5 504.1) scale(1)"/><use href="#pn" transform="translate(1699.4 502.9) scale(0.9)"/><use href="#pn" transform="translate(1723.4 503.7) scale(1)"/><use href="#pn" transform="translate(1756.2 503.4) scale(0.8)"/><g><rect x="-560" y="474.7" width="54.1" height="33.1" fill="#3a2f55"/><polygon points="-565,476.7 -533,447.7 -500.9,476.7" fill="#eef3ff"/><rect x="-522.1" y="452" width="5" height="12" fill="#5a4038"/><rect class="fw" x="-551.3" y="484.6" width="11.9" height="13.2" style="--i:0"/><rect class="fw" x="-526.5" y="484.6" width="11.9" height="13.2" style="--i:1"/><circle class="rl" cx="-557" cy="478.7" r="1.6" style="--c:#ffd24d;--i:0"/><circle class="rl" cx="-545" cy="478.7" r="1.6" style="--c:#ff6b5e;--i:1"/><circle class="rl" cx="-533" cy="478.7" r="1.6" style="--c:#7fd0ff;--i:2"/><circle class="rl" cx="-520.9" cy="478.7" r="1.6" style="--c:#8dffb0;--i:3"/><circle class="rl" cx="-508.9" cy="478.7" r="1.6" style="--c:#ffd24d;--i:4"/></g><g><rect x="-690" y="471.8" width="50.2" height="33.5" fill="#3a2f55"/><polygon points="-695,473.8 -664.9,446.7 -634.8,473.8" fill="#eef3ff"/><rect x="-654.8" y="450.7" width="5" height="12" fill="#5a4038"/><rect class="fw" x="-682" y="481.9" width="11.1" height="13.4" style="--i:2"/><rect class="fw" x="-658.8" y="481.9" width="11.1" height="13.4" style="--i:3"/><circle class="rl" cx="-687.4" cy="475.8" r="1.6" style="--c:#ffd24d;--i:1"/><circle class="rl" cx="-676.1" cy="475.8" r="1.6" style="--c:#ff6b5e;--i:2"/><circle class="rl" cx="-664.9" cy="475.8" r="1.6" style="--c:#7fd0ff;--i:3"/><circle class="rl" cx="-653.6" cy="475.8" r="1.6" style="--c:#8dffb0;--i:4"/><circle class="rl" cx="-642.4" cy="475.8" r="1.6" style="--c:#ffd24d;--i:5"/></g><g><rect x="-840" y="471.1" width="57.2" height="36.8" fill="#3a2f55"/><polygon points="-845,473.1 -811.4,442.6 -777.8,473.1" fill="#eef3ff"/><rect x="-800" y="447.1" width="5" height="12" fill="#5a4038"/><rect class="fw" x="-830.9" y="482.2" width="12.6" height="14.7" style="--i:4"/><rect class="fw" x="-804.6" y="482.2" width="12.6" height="14.7" style="--i:5"/><circle class="rl" cx="-836.7" cy="475.1" r="1.6" style="--c:#ffd24d;--i:2"/><circle class="rl" cx="-824" cy="475.1" r="1.6" style="--c:#ff6b5e;--i:3"/><circle class="rl" cx="-811.4" cy="475.1" r="1.6" style="--c:#7fd0ff;--i:4"/><circle class="rl" cx="-798.8" cy="475.1" r="1.6" style="--c:#8dffb0;--i:5"/><circle class="rl" cx="-786.1" cy="475.1" r="1.6" style="--c:#ffd24d;--i:6"/></g><g><rect x="-1020" y="470.1" width="52.3" height="37.5" fill="#3a2f55"/><polygon points="-1025,472.1 -993.8,444 -962.7,472.1" fill="#eef3ff"/><rect x="-983.4" y="448.1" width="5" height="12" fill="#5a4038"/><rect class="fw" x="-1011.6" y="481.4" width="11.5" height="15" style="--i:6"/><rect class="fw" x="-987.6" y="481.4" width="11.5" height="15" style="--i:7"/><circle class="rl" cx="-1017.2" cy="474.1" r="1.6" style="--c:#ffd24d;--i:3"/><circle class="rl" cx="-1005.5" cy="474.1" r="1.6" style="--c:#ff6b5e;--i:4"/><circle class="rl" cx="-993.8" cy="474.1" r="1.6" style="--c:#7fd0ff;--i:5"/><circle class="rl" cx="-982.2" cy="474.1" r="1.6" style="--c:#8dffb0;--i:6"/><circle class="rl" cx="-970.5" cy="474.1" r="1.6" style="--c:#ffd24d;--i:7"/></g><g><rect x="-1210" y="475.7" width="50.1" height="31.1" fill="#3a2f55"/><polygon points="-1215,477.7 -1185,450.6 -1154.9,477.7" fill="#eef3ff"/><rect x="-1174.9" y="454.6" width="5" height="12" fill="#5a4038"/><rect class="fw" x="-1202" y="485" width="11" height="12.4" style="--i:8"/><rect class="fw" x="-1179" y="485" width="11" height="12.4" style="--i:9"/><circle class="rl" cx="-1207.4" cy="479.7" r="1.6" style="--c:#ffd24d;--i:4"/><circle class="rl" cx="-1196.2" cy="479.7" r="1.6" style="--c:#ff6b5e;--i:5"/><circle class="rl" cx="-1185" cy="479.7" r="1.6" style="--c:#7fd0ff;--i:6"/><circle class="rl" cx="-1173.7" cy="479.7" r="1.6" style="--c:#8dffb0;--i:7"/><circle class="rl" cx="-1162.5" cy="479.7" r="1.6" style="--c:#ffd24d;--i:8"/></g><g><rect x="680" y="475.2" width="48.8" height="33.4" fill="#3a2f55"/><polygon points="675,477.2 704.4,450.8 733.8,477.2" fill="#eef3ff"/><rect x="714.1" y="454.7" width="5" height="12" fill="#5a4038"/><rect class="fw" x="687.8" y="485.2" width="10.7" height="13.4" style="--i:10"/><rect class="fw" x="710.2" y="485.2" width="10.7" height="13.4" style="--i:11"/><circle class="rl" cx="682.5" cy="479.2" r="1.6" style="--c:#ffd24d;--i:5"/><circle class="rl" cx="693.4" cy="479.2" r="1.6" style="--c:#ff6b5e;--i:6"/><circle class="rl" cx="704.4" cy="479.2" r="1.6" style="--c:#7fd0ff;--i:7"/><circle class="rl" cx="715.3" cy="479.2" r="1.6" style="--c:#8dffb0;--i:8"/><circle class="rl" cx="726.3" cy="479.2" r="1.6" style="--c:#ffd24d;--i:9"/></g><g><rect x="800" y="472.4" width="53" height="35.8" fill="#3a2f55"/><polygon points="795,474.4 826.5,445.9 858,474.4" fill="#eef3ff"/><rect x="837.1" y="450.1" width="5" height="12" fill="#5a4038"/><rect class="fw" x="808.5" y="483.2" width="11.7" height="14.3" style="--i:12"/><rect class="fw" x="832.9" y="483.2" width="11.7" height="14.3" style="--i:13"/><circle class="rl" cx="802.9" cy="476.4" r="1.6" style="--c:#ffd24d;--i:6"/><circle class="rl" cx="814.7" cy="476.4" r="1.6" style="--c:#ff6b5e;--i:7"/><circle class="rl" cx="826.5" cy="476.4" r="1.6" style="--c:#7fd0ff;--i:8"/><circle class="rl" cx="838.3" cy="476.4" r="1.6" style="--c:#8dffb0;--i:9"/><circle class="rl" cx="850.1" cy="476.4" r="1.6" style="--c:#ffd24d;--i:10"/></g><g><rect x="960" y="476.6" width="51" height="31.1" fill="#3a2f55"/><polygon points="955,478.6 985.5,451.1 1016,478.6" fill="#eef3ff"/><rect x="995.7" y="455.1" width="5" height="12" fill="#5a4038"/><rect class="fw" x="968.2" y="485.9" width="11.2" height="12.4" style="--i:14"/><rect class="fw" x="991.6" y="485.9" width="11.2" height="12.4" style="--i:15"/><circle class="rl" cx="962.7" cy="480.6" r="1.6" style="--c:#ffd24d;--i:7"/><circle class="rl" cx="974.1" cy="480.6" r="1.6" style="--c:#ff6b5e;--i:8"/><circle class="rl" cx="985.5" cy="480.6" r="1.6" style="--c:#7fd0ff;--i:9"/><circle class="rl" cx="996.9" cy="480.6" r="1.6" style="--c:#8dffb0;--i:10"/><circle class="rl" cx="1008.3" cy="480.6" r="1.6" style="--c:#ffd24d;--i:11"/></g><g><rect x="1130" y="474" width="60.6" height="32.7" fill="#3a2f55"/><polygon points="1125,476 1160.3,443.7 1195.6,476" fill="#eef3ff"/><rect x="1172.4" y="448.5" width="5" height="12" fill="#5a4038"/><rect class="fw" x="1139.7" y="483.8" width="13.3" height="13.1" style="--i:16"/><rect class="fw" x="1167.5" y="483.8" width="13.3" height="13.1" style="--i:17"/><circle class="rl" cx="1133.7" cy="478" r="1.6" style="--c:#ffd24d;--i:8"/><circle class="rl" cx="1147" cy="478" r="1.6" style="--c:#ff6b5e;--i:9"/><circle class="rl" cx="1160.3" cy="478" r="1.6" style="--c:#7fd0ff;--i:10"/><circle class="rl" cx="1173.6" cy="478" r="1.6" style="--c:#8dffb0;--i:11"/><circle class="rl" cx="1186.9" cy="478" r="1.6" style="--c:#ffd24d;--i:12"/></g><g><rect x="1320" y="474.4" width="52.8" height="32.3" fill="#3a2f55"/><polygon points="1315,476.4 1346.4,448 1377.8,476.4" fill="#eef3ff"/><rect x="1357" y="452.2" width="5" height="12" fill="#5a4038"/><rect class="fw" x="1328.5" y="484.1" width="11.6" height="12.9" style="--i:18"/><rect class="fw" x="1352.8" y="484.1" width="11.6" height="12.9" style="--i:19"/><circle class="rl" cx="1322.9" cy="478.4" r="1.6" style="--c:#ffd24d;--i:9"/><circle class="rl" cx="1334.7" cy="478.4" r="1.6" style="--c:#ff6b5e;--i:10"/><circle class="rl" cx="1346.4" cy="478.4" r="1.6" style="--c:#7fd0ff;--i:11"/><circle class="rl" cx="1358.2" cy="478.4" r="1.6" style="--c:#8dffb0;--i:12"/><circle class="rl" cx="1370" cy="478.4" r="1.6" style="--c:#ffd24d;--i:13"/></g>
+      <g id="campus"><rect x="-262" y="404" width="250" height="98" fill="#0f1b3e" stroke="#2b4a86" stroke-width=".8"/><rect class="gl" x="-257.3" y="412" width="20.6" height="36" fill="url(#gGl)" style="--c:0;--f:0"/><rect class="gl" x="-235.3" y="412" width="20.6" height="36" fill="url(#gWm)" style="--c:1;--f:0"/><rect class="gl" x="-213.3" y="412" width="20.6" height="36" fill="url(#gWm)" style="--c:2;--f:0"/><rect class="gl" x="-191.3" y="412" width="20.6" height="36" fill="url(#gGl)" style="--c:2;--f:0"/><rect class="gl" x="-169.3" y="412" width="20.6" height="36" fill="url(#gGl)" style="--c:3;--f:0"/><rect class="gl" x="-147.3" y="412" width="20.6" height="36" fill="url(#gGl)" style="--c:4;--f:0"/><rect class="gl" x="-125.3" y="412" width="20.6" height="36" fill="url(#gGl)" style="--c:5;--f:0"/><rect class="gl" x="-103.3" y="412" width="20.6" height="36" fill="url(#gGl)" style="--c:6;--f:0"/><rect class="gl" x="-81.3" y="412" width="20.6" height="36" fill="url(#gGl)" style="--c:7;--f:0"/><rect class="gl" x="-59.3" y="412" width="20.6" height="36" fill="url(#gGl)" style="--c:8;--f:0"/><rect class="gl" x="-37.3" y="412" width="20.6" height="36" fill="url(#gGl)" style="--c:9;--f:0"/><rect class="gl" x="-257.3" y="454" width="20.6" height="42" fill="url(#gGl)" style="--c:0;--f:1"/><rect class="gl" x="-235.3" y="454" width="20.6" height="42" fill="url(#gGl)" style="--c:1;--f:1"/><rect class="gl" x="-213.3" y="454" width="20.6" height="42" fill="url(#gGl)" style="--c:2;--f:1"/><rect class="gl" x="-191.3" y="454" width="20.6" height="42" fill="url(#gGl)" style="--c:2;--f:1"/><rect class="gl" x="-169.3" y="454" width="20.6" height="42" fill="url(#gGl)" style="--c:3;--f:1"/><rect class="gl" x="-147.3" y="454" width="20.6" height="42" fill="url(#gGl)" style="--c:4;--f:1"/><rect class="gl" x="-125.3" y="454" width="20.6" height="42" fill="url(#gGl)" style="--c:5;--f:1"/><rect class="gl" x="-103.3" y="454" width="20.6" height="42" fill="url(#gGl)" style="--c:6;--f:1"/><rect class="gl" x="-81.3" y="454" width="20.6" height="42" fill="url(#gGl)" style="--c:7;--f:1"/><rect class="gl" x="-59.3" y="454" width="20.6" height="42" fill="url(#gGl)" style="--c:8;--f:1"/><rect class="gl" x="-37.3" y="454" width="20.6" height="42" fill="url(#gGl)" style="--c:9;--f:1"/><g class="eq"><path d="M-256 415 h238" stroke="#fff" stroke-width="1" opacity=".75"/><path d="M-256 457 h238" stroke="#fff" stroke-width="1" opacity=".75"/></g><rect x="-265" y="399" width="256" height="6" rx="3" fill="#f1f6ff"/><g class="arch"><path d="M-262 499 h250" stroke="#49b6ff" stroke-width="5" opacity=".3"/><path d="M-262 499 h250 M-262 406 V502 M-12 406 V502" stroke="#6cc6ff" stroke-width="1.4" fill="none"/></g><rect class="gl" x="-12" y="436" width="24" height="16" fill="url(#gGl)" style="--c:10;--f:1"/><rect x="560" y="330" width="10" height="60" fill="#33416e"/><rect x="578" y="346" width="8" height="44" fill="#33416e"/><circle class="bcn" cx="565" cy="327" r="2.2" fill="#ff4d4d"/><rect x="374" y="388" width="232" height="114" fill="#0f1b3e" stroke="#2b4a86" stroke-width=".8"/><rect class="gl" x="378.7" y="396" width="35.9" height="66" fill="url(#gHl)" style="--c:26;--f:0"/><rect class="gl" x="416" y="396" width="35.9" height="66" fill="url(#gHl)" style="--c:28;--f:0"/><rect class="gl" x="453.4" y="396" width="35.9" height="66" fill="url(#gHl)" style="--c:29;--f:0"/><rect class="gl" x="490.7" y="396" width="35.9" height="66" fill="url(#gHl)" style="--c:31;--f:0"/><rect class="gl" x="528" y="396" width="35.9" height="66" fill="url(#gHl)" style="--c:32;--f:0"/><rect class="gl" x="565.4" y="396" width="35.9" height="66" fill="url(#gHl)" style="--c:34;--f:0"/><rect class="gl" x="378.7" y="468" width="21" height="28" fill="url(#gGl)" style="--c:26;--f:1"/><rect class="gl" x="401.1" y="468" width="21" height="28" fill="url(#gGl)" style="--c:27;--f:1"/><rect class="gl" x="423.5" y="468" width="21" height="28" fill="url(#gGl)" style="--c:28;--f:1"/><rect class="gl" x="445.9" y="468" width="21" height="28" fill="url(#gGl)" style="--c:29;--f:1"/><rect class="gl" x="468.3" y="468" width="21" height="28" fill="url(#gGl)" style="--c:30;--f:1"/><rect class="gl" x="490.7" y="468" width="21" height="28" fill="url(#gGl)" style="--c:31;--f:1"/><rect class="gl" x="513.1" y="468" width="21" height="28" fill="url(#gGl)" style="--c:32;--f:1"/><rect class="gl" x="535.5" y="468" width="21" height="28" fill="url(#gGl)" style="--c:33;--f:1"/><rect class="gl" x="557.9" y="468" width="21" height="28" fill="url(#gWm)" style="--c:34;--f:1"/><rect class="gl" x="580.3" y="468" width="21" height="28" fill="url(#gGl)" style="--c:35;--f:1"/><g class="eq"><path d="M380 405 h220 M380 409 h220" stroke="#8fa0c2" stroke-width="1.5"/><path d="M391 460 V453 M402.4 460 V453" stroke="#5b6a8c" stroke-width="1.4"/><path d="M396.7 414 V409" stroke="#8fa0c2" stroke-width="1.6"/><rect x="387.2" y="412" width="19" height="42" rx="8.6" ry="7" fill="url(#gSt)" stroke="#3d4b6e" stroke-width=".7"/><path d="M387.2 424.6 h19 M387.2 442.2 h19" stroke="#6b7896" stroke-width=".6"/><rect x="391" y="418" width="2.5" height="30" rx="1" fill="#fff" opacity=".6"/><circle cx="398.6" cy="433" r="2.1" fill="#3d4b6e"/><path d="M427.1 460 V453 M440.9 460 V453" stroke="#5b6a8c" stroke-width="1.4"/><path d="M434 416 V409" stroke="#8fa0c2" stroke-width="1.6"/><rect x="422.5" y="414" width="23" height="40" rx="10.3" ry="7" fill="url(#gSt)" stroke="#3d4b6e" stroke-width=".7"/><path d="M422.5 426 h23 M422.5 442.8 h23" stroke="#6b7896" stroke-width=".6"/><rect x="427.1" y="420" width="3" height="28" rx="1" fill="#fff" opacity=".6"/><circle cx="436.3" cy="434" r="2.1" fill="#3d4b6e"/><path d="M466.5 460 V453 M476.1 460 V453" stroke="#5b6a8c" stroke-width="1.4"/><path d="M471.3 414 V409" stroke="#8fa0c2" stroke-width="1.6"/><rect x="463.3" y="412" width="16" height="42" rx="7.2" ry="7" fill="url(#gSt)" stroke="#3d4b6e" stroke-width=".7"/><path d="M463.3 424.6 h16 M463.3 442.2 h16" stroke="#6b7896" stroke-width=".6"/><rect x="466.5" y="418" width="2.1" height="30" rx="1" fill="#fff" opacity=".6"/><circle cx="472.9" cy="433" r="2.1" fill="#3d4b6e"/><path d="M502.4 460 V453 M515 460 V453" stroke="#5b6a8c" stroke-width="1.4"/><path d="M508.7 414 V409" stroke="#8fa0c2" stroke-width="1.6"/><rect x="498.2" y="412" width="21" height="42" rx="9.5" ry="7" fill="url(#gSt)" stroke="#3d4b6e" stroke-width=".7"/><path d="M498.2 424.6 h21 M498.2 442.2 h21" stroke="#6b7896" stroke-width=".6"/><rect x="502.4" y="418" width="2.7" height="30" rx="1" fill="#fff" opacity=".6"/><circle cx="510.8" cy="433" r="2.1" fill="#3d4b6e"/><path d="M540.3 460 V453 M551.7 460 V453" stroke="#5b6a8c" stroke-width="1.4"/><path d="M546 414 V409" stroke="#8fa0c2" stroke-width="1.6"/><rect x="536.5" y="412" width="19" height="42" rx="8.6" ry="7" fill="url(#gSt)" stroke="#3d4b6e" stroke-width=".7"/><path d="M536.5 424.6 h19 M536.5 442.2 h19" stroke="#6b7896" stroke-width=".6"/><rect x="540.3" y="418" width="2.5" height="30" rx="1" fill="#fff" opacity=".6"/><circle cx="547.9" cy="433" r="2.1" fill="#3d4b6e"/><path d="M576.4 460 V453 M590.2 460 V453" stroke="#5b6a8c" stroke-width="1.4"/><path d="M583.3 416 V409" stroke="#8fa0c2" stroke-width="1.6"/><rect x="571.8" y="414" width="23" height="40" rx="10.3" ry="7" fill="url(#gSt)" stroke="#3d4b6e" stroke-width=".7"/><path d="M571.8 426 h23 M571.8 442.8 h23" stroke="#6b7896" stroke-width=".6"/><rect x="576.4" y="420" width="3" height="28" rx="1" fill="#fff" opacity=".6"/><circle cx="585.6" cy="434" r="2.1" fill="#3d4b6e"/><path d="M380 436 h220" stroke="#55648a" stroke-width="1.2"/><path d="M380 430 h220" stroke="#55648a" stroke-width=".6"/><path d="M380 471 h220" stroke="#fff" stroke-width="1" opacity=".75"/></g><rect x="371" y="383" width="238" height="6" rx="3" fill="#f1f6ff"/><g class="arch"><path d="M374 499 h232" stroke="#49b6ff" stroke-width="5" opacity=".3"/><path d="M374 499 h232 M374 390 V502 M606 390 V502" stroke="#6cc6ff" stroke-width="1.4" fill="none"/></g><path d="M348 424 H374 M348 429 H374 M348 434 H374" stroke="#8fa0c2" stroke-width="1.6"/><path d="M361 434 V500" stroke="#55648a" stroke-width="2"/><rect x="40" y="298" width="48" height="16" fill="#243463"/><rect x="38" y="295" width="52" height="4" rx="2" fill="#f1f6ff"/><rect x="236" y="296" width="58" height="18" fill="#243463"/><rect x="234" y="293" width="62" height="4" rx="2" fill="#f1f6ff"/><rect x="306" y="258" width="9" height="56" fill="#3a4a78"/><path d="M306 270 h9 M306 282 h9" stroke="#f1f6ff" stroke-width="2"/><circle class="bcn" cx="310.5" cy="255" r="2.4" fill="#ff4d4d"/><circle class="smk" cx="310" cy="250" r="4" style="--i:0"/><circle class="smk" cx="310" cy="250" r="4" style="--i:1"/><circle class="smk" cx="310" cy="250" r="4" style="--i:2"/><rect x="12" y="318" width="336" height="184" fill="#0f1b3e" stroke="#2b4a86" stroke-width=".8"/><rect class="gl" x="16.7" y="336" width="20.5" height="38" fill="url(#gGl)" style="--c:11;--f:0"/><rect class="gl" x="38.6" y="336" width="20.5" height="38" fill="url(#gGl)" style="--c:12;--f:0"/><rect class="gl" x="60.4" y="336" width="20.5" height="38" fill="url(#gGl)" style="--c:13;--f:0"/><rect class="gl" x="82.3" y="336" width="20.5" height="38" fill="url(#gGl)" style="--c:14;--f:0"/><rect class="gl" x="104.2" y="336" width="20.5" height="38" fill="url(#gGl)" style="--c:15;--f:0"/><rect class="gl" x="126" y="336" width="20.5" height="38" fill="url(#gGl)" style="--c:16;--f:0"/><rect class="gl" x="147.9" y="336" width="20.5" height="38" fill="url(#gGl)" style="--c:17;--f:0"/><rect class="gl" x="169.8" y="336" width="20.5" height="38" fill="url(#gGl)" style="--c:17;--f:0"/><rect class="gl" x="191.6" y="336" width="20.5" height="38" fill="url(#gGl)" style="--c:18;--f:0"/><rect class="gl" x="213.5" y="336" width="20.5" height="38" fill="url(#gGl)" style="--c:19;--f:0"/><rect class="gl" x="235.4" y="336" width="20.5" height="38" fill="url(#gGl)" style="--c:20;--f:0"/><rect class="gl" x="257.2" y="336" width="20.5" height="38" fill="url(#gGl)" style="--c:21;--f:0"/><rect class="gl" x="279.1" y="336" width="20.5" height="38" fill="url(#gGl)" style="--c:22;--f:0"/><rect class="gl" x="301" y="336" width="20.5" height="38" fill="url(#gGl)" style="--c:23;--f:0"/><rect class="gl" x="322.8" y="336" width="20.5" height="38" fill="url(#gWm)" style="--c:24;--f:0"/><rect class="gl" x="16.7" y="380" width="39.6" height="86" fill="url(#gHl)" style="--c:11;--f:1"/><rect class="gl" x="57.7" y="380" width="39.6" height="86" fill="url(#gHl)" style="--c:13;--f:1"/><rect class="gl" x="98.7" y="380" width="39.6" height="86" fill="url(#gHl)" style="--c:15;--f:1"/><rect class="gl" x="139.7" y="380" width="39.6" height="86" fill="url(#gHl)" style="--c:16;--f:1"/><rect class="gl" x="180.7" y="380" width="39.6" height="86" fill="url(#gHl)" style="--c:18;--f:1"/><rect class="gl" x="221.7" y="380" width="39.6" height="86" fill="url(#gHl)" style="--c:20;--f:1"/><rect class="gl" x="262.7" y="380" width="39.6" height="86" fill="url(#gHl)" style="--c:21;--f:1"/><rect class="gl" x="303.7" y="380" width="39.6" height="86" fill="url(#gHl)" style="--c:23;--f:1"/><rect class="gl" x="16.7" y="472" width="20.5" height="24" fill="url(#gWm)" style="--c:11;--f:2"/><rect class="gl" x="38.6" y="472" width="20.5" height="24" fill="url(#gGl)" style="--c:12;--f:2"/><rect class="gl" x="60.4" y="472" width="20.5" height="24" fill="url(#gWm)" style="--c:13;--f:2"/><rect class="gl" x="82.3" y="472" width="20.5" height="24" fill="url(#gGl)" style="--c:14;--f:2"/><rect class="gl" x="104.2" y="472" width="20.5" height="24" fill="url(#gGl)" style="--c:15;--f:2"/><rect class="gl" x="126" y="472" width="20.5" height="24" fill="url(#gGl)" style="--c:16;--f:2"/><rect class="gl" x="147.9" y="472" width="20.5" height="24" fill="url(#gGl)" style="--c:17;--f:2"/><rect class="gl" x="169.8" y="472" width="20.5" height="24" fill="url(#gGl)" style="--c:17;--f:2"/><rect class="gl" x="191.6" y="472" width="20.5" height="24" fill="url(#gGl)" style="--c:18;--f:2"/><rect class="gl" x="213.5" y="472" width="20.5" height="24" fill="url(#gGl)" style="--c:19;--f:2"/><rect class="gl" x="235.4" y="472" width="20.5" height="24" fill="url(#gGl)" style="--c:20;--f:2"/><rect class="gl" x="257.2" y="472" width="20.5" height="24" fill="url(#gGl)" style="--c:21;--f:2"/><rect class="gl" x="279.1" y="472" width="20.5" height="24" fill="url(#gWm)" style="--c:22;--f:2"/><rect class="gl" x="301" y="472" width="20.5" height="24" fill="url(#gGl)" style="--c:23;--f:2"/><rect class="gl" x="322.8" y="472" width="20.5" height="24" fill="url(#gGl)" style="--c:24;--f:2"/><g class="eq"><path d="M18 339 h324" stroke="#fff" stroke-width="1" opacity=".75"/><path d="M18 389 h324 M18 393 h324" stroke="#8fa0c2" stroke-width="1.5"/><path d="M30.8 464 V457 M42.2 464 V457" stroke="#5b6a8c" stroke-width="1.4"/><path d="M36.5 410 V393" stroke="#8fa0c2" stroke-width="1.6"/><rect x="27" y="408" width="19" height="50" rx="8.6" ry="7" fill="url(#gSt)" stroke="#3d4b6e" stroke-width=".7"/><path d="M27 423 h19 M27 444 h19" stroke="#6b7896" stroke-width=".6"/><rect x="30.8" y="414" width="2.5" height="38" rx="1" fill="#fff" opacity=".6"/><circle cx="38.4" cy="433" r="2.1" fill="#3d4b6e"/><path d="M70.6 464 V457 M84.4 464 V457" stroke="#5b6a8c" stroke-width="1.4"/><path d="M77.5 420 V393" stroke="#8fa0c2" stroke-width="1.6"/><rect x="66" y="418" width="23" height="40" rx="10.3" ry="7" fill="url(#gSt)" stroke="#3d4b6e" stroke-width=".7"/><path d="M66 430 h23 M66 446.8 h23" stroke="#6b7896" stroke-width=".6"/><rect x="70.6" y="424" width="3" height="28" rx="1" fill="#fff" opacity=".6"/><circle cx="79.8" cy="438" r="2.1" fill="#3d4b6e"/><path d="M113.7 464 V457 M123.3 464 V457" stroke="#5b6a8c" stroke-width="1.4"/><path d="M118.5 404 V393" stroke="#8fa0c2" stroke-width="1.6"/><rect x="110.5" y="402" width="16" height="56" rx="7.2" ry="7" fill="url(#gSt)" stroke="#3d4b6e" stroke-width=".7"/><path d="M110.5 418.8 h16 M110.5 442.3 h16" stroke="#6b7896" stroke-width=".6"/><rect x="113.7" y="408" width="2.1" height="44" rx="1" fill="#fff" opacity=".6"/><circle cx="120.1" cy="430" r="2.1" fill="#3d4b6e"/><path d="M153.2 464 V457 M165.8 464 V457" stroke="#5b6a8c" stroke-width="1.4"/><path d="M159.5 414 V393" stroke="#8fa0c2" stroke-width="1.6"/><rect x="149" y="412" width="21" height="46" rx="9.5" ry="7" fill="url(#gSt)" stroke="#3d4b6e" stroke-width=".7"/><path d="M149 425.8 h21 M149 445.1 h21" stroke="#6b7896" stroke-width=".6"/><rect x="153.2" y="418" width="2.7" height="34" rx="1" fill="#fff" opacity=".6"/><circle cx="161.6" cy="435" r="2.1" fill="#3d4b6e"/><path d="M194.8 464 V457 M206.2 464 V457" stroke="#5b6a8c" stroke-width="1.4"/><path d="M200.5 410 V393" stroke="#8fa0c2" stroke-width="1.6"/><rect x="191" y="408" width="19" height="50" rx="8.6" ry="7" fill="url(#gSt)" stroke="#3d4b6e" stroke-width=".7"/><path d="M191 423 h19 M191 444 h19" stroke="#6b7896" stroke-width=".6"/><rect x="194.8" y="414" width="2.5" height="38" rx="1" fill="#fff" opacity=".6"/><circle cx="202.4" cy="433" r="2.1" fill="#3d4b6e"/><path d="M234.6 464 V457 M248.4 464 V457" stroke="#5b6a8c" stroke-width="1.4"/><path d="M241.5 420 V393" stroke="#8fa0c2" stroke-width="1.6"/><rect x="230" y="418" width="23" height="40" rx="10.3" ry="7" fill="url(#gSt)" stroke="#3d4b6e" stroke-width=".7"/><path d="M230 430 h23 M230 446.8 h23" stroke="#6b7896" stroke-width=".6"/><rect x="234.6" y="424" width="3" height="28" rx="1" fill="#fff" opacity=".6"/><circle cx="243.8" cy="438" r="2.1" fill="#3d4b6e"/><path d="M277.7 464 V457 M287.3 464 V457" stroke="#5b6a8c" stroke-width="1.4"/><path d="M282.5 404 V393" stroke="#8fa0c2" stroke-width="1.6"/><rect x="274.5" y="402" width="16" height="56" rx="7.2" ry="7" fill="url(#gSt)" stroke="#3d4b6e" stroke-width=".7"/><path d="M274.5 418.8 h16 M274.5 442.3 h16" stroke="#6b7896" stroke-width=".6"/><rect x="277.7" y="408" width="2.1" height="44" rx="1" fill="#fff" opacity=".6"/><circle cx="284.1" cy="430" r="2.1" fill="#3d4b6e"/><path d="M317.2 464 V457 M329.8 464 V457" stroke="#5b6a8c" stroke-width="1.4"/><path d="M323.5 414 V393" stroke="#8fa0c2" stroke-width="1.6"/><rect x="313" y="412" width="21" height="46" rx="9.5" ry="7" fill="url(#gSt)" stroke="#3d4b6e" stroke-width=".7"/><path d="M313 425.8 h21 M313 445.1 h21" stroke="#6b7896" stroke-width=".6"/><rect x="317.2" y="418" width="2.7" height="34" rx="1" fill="#fff" opacity=".6"/><circle cx="325.6" cy="435" r="2.1" fill="#3d4b6e"/><path d="M18 440 h324" stroke="#55648a" stroke-width="1.2"/><path d="M18 434 h324" stroke="#55648a" stroke-width=".6"/><path d="M18 475 h324" stroke="#fff" stroke-width="1" opacity=".75"/></g><rect x="9" y="313" width="342" height="6" rx="3" fill="#f1f6ff"/><g class="arch"><path d="M12 499 h336" stroke="#49b6ff" stroke-width="5" opacity=".3"/><path d="M12 499 h336 M12 320 V502 M348 320 V502" stroke="#6cc6ff" stroke-width="1.4" fill="none"/></g><text class="sign" x="22" y="330">&#10022; NORTHSTAR BIOLOGICS</text></g>
+      <path d="M-3000 505.4 T-2780 502.7 T-2560 503 T-2340 493.2 T-2120 501 T-1900 495.7 T-1680 500.9 T-1460 496.3 T-1240 496.2 T-1020 499.9 T-800 503 T-580 500.1 T-360 495.3 T-140 499 T80 499 T300 499 T520 499 T740 502.2 T960 505.4 T1180 492.5 T1400 495.5 T1620 499.1 T1840 494.8 T2060 502.1 T2280 499.5 T2500 496 T2720 494.9 T2940 504.4 T3160 496.4 T3380 503.7 V700 H-3000Z" fill="url(#gHill)"/>
+      <use href="#pn2" transform="translate(-30 548) scale(1.5)"/><use href="#pn2" transform="translate(-150 536) scale(1.2)"/><use href="#pn2" transform="translate(-330 530) scale(1.3)"/><use href="#pn2" transform="translate(-480 540) scale(1.6)"/><use href="#pn2" transform="translate(-700 534) scale(1.3)"/><use href="#pn2" transform="translate(-930 540) scale(1.5)"/><use href="#pn2" transform="translate(-1150 536) scale(1.2)"/><use href="#pn2" transform="translate(394 552) scale(1.6)"/><use href="#pn2" transform="translate(480 534) scale(1.2)"/><use href="#pn2" transform="translate(590 540) scale(1.4)"/><use href="#pn2" transform="translate(730 536) scale(1.6)"/><use href="#pn2" transform="translate(900 540) scale(1.3)"/><use href="#pn2" transform="translate(1090 536) scale(1.5)"/><use href="#pn2" transform="translate(1280 540) scale(1.3)"/>
+      <circle class="starglow" cx="180" cy="300" r="240" fill="url(#gGlow)"/>
+      <g id="rays"><polygon points="180,290 499.7,277.2 499.7,302.8"/><polygon points="180,290 463.3,438.8 450.5,461"/><polygon points="180,290 351,560.5 328.8,573.3"/><polygon points="180,290 192.8,609.7 167.2,609.7"/><polygon points="180,290 31.2,573.3 9,560.5"/><polygon points="180,290 -90.5,461 -103.3,438.8"/><polygon points="180,290 -139.7,302.8 -139.7,277.2"/><polygon points="180,290 -103.3,141.2 -90.5,119"/><polygon points="180,290 9,19.5 31.2,6.7"/><polygon points="180,290 167.2,-29.7 192.8,-29.7"/><polygon points="180,290 328.8,6.7 351,19.5"/><polygon points="180,290 450.5,119 463.3,141.2"/></g>
+      <ellipse class="glow tg" cx="180" cy="566" rx="96" ry="13" fill="#ffd24d"/>
+      <ellipse class="glow hg" cx="296" cy="598" rx="56" ry="9" fill="#ffb347"/>
+      <g id="tree"><g id="treeIn"><rect x="172" y="546" width="16" height="20" fill="#5a3d22"/><polygon points="180,476 101,555 109.8,547 118.6,560 127.3,547 136.1,560 144.9,547 153.7,560 162.4,547 171.2,560 180,547 188.8,560 197.6,547 206.3,560 215.1,547 223.9,560 232.7,547 241.4,560 250.2,547 259,555" fill="url(#gTree)"/><polygon points="180,476 259,555 189.5,549" fill="#04241a" opacity=".3"/><ellipse cx="101" cy="552" rx="5" ry="2" fill="#eef4ff" opacity=".92"/><ellipse cx="118.6" cy="557" rx="5" ry="2" fill="#eef4ff" opacity=".92"/><ellipse cx="136.1" cy="557" rx="5" ry="2" fill="#eef4ff" opacity=".92"/><ellipse cx="153.7" cy="557" rx="5" ry="2" fill="#eef4ff" opacity=".92"/><ellipse cx="171.2" cy="557" rx="5" ry="2" fill="#eef4ff" opacity=".92"/><ellipse cx="188.8" cy="557" rx="5" ry="2" fill="#eef4ff" opacity=".92"/><ellipse cx="223.9" cy="557" rx="5" ry="2" fill="#eef4ff" opacity=".92"/><ellipse cx="241.4" cy="557" rx="5" ry="2" fill="#eef4ff" opacity=".92"/><ellipse cx="259" cy="552" rx="5" ry="2" fill="#eef4ff" opacity=".92"/><polygon points="180,440 112,514 120.5,506 129,519 137.5,506 146,519 154.5,506 163,519 171.5,506 180,519 188.5,506 197,519 205.5,506 214,519 222.5,506 231,519 239.5,506 248,514" fill="url(#gTree)"/><polygon points="180,440 248,514 188.2,508" fill="#04241a" opacity=".3"/><ellipse cx="112" cy="511" rx="5" ry="2" fill="#eef4ff" opacity=".92"/><ellipse cx="129" cy="516" rx="5" ry="2" fill="#eef4ff" opacity=".92"/><ellipse cx="146" cy="516" rx="5" ry="2" fill="#eef4ff" opacity=".92"/><ellipse cx="163" cy="516" rx="5" ry="2" fill="#eef4ff" opacity=".92"/><ellipse cx="180" cy="516" rx="5" ry="2" fill="#eef4ff" opacity=".92"/><ellipse cx="197" cy="516" rx="5" ry="2" fill="#eef4ff" opacity=".92"/><ellipse cx="214" cy="516" rx="5" ry="2" fill="#eef4ff" opacity=".92"/><ellipse cx="248" cy="511" rx="5" ry="2" fill="#eef4ff" opacity=".92"/><polygon points="180,404 123,473 131.1,465 139.3,478 147.4,465 155.6,478 163.7,465 171.9,478 180,465 188.1,478 196.3,465 204.4,478 212.6,465 220.7,478 228.9,465 237,473" fill="url(#gTree)"/><polygon points="180,404 237,473 186.8,467" fill="#04241a" opacity=".3"/><ellipse cx="123" cy="470" rx="5" ry="2" fill="#eef4ff" opacity=".92"/><ellipse cx="139.3" cy="475" rx="5" ry="2" fill="#eef4ff" opacity=".92"/><ellipse cx="155.6" cy="475" rx="5" ry="2" fill="#eef4ff" opacity=".92"/><ellipse cx="171.9" cy="475" rx="5" ry="2" fill="#eef4ff" opacity=".92"/><ellipse cx="188.1" cy="475" rx="5" ry="2" fill="#eef4ff" opacity=".92"/><ellipse cx="204.4" cy="475" rx="5" ry="2" fill="#eef4ff" opacity=".92"/><ellipse cx="220.7" cy="475" rx="5" ry="2" fill="#eef4ff" opacity=".92"/><ellipse cx="237" cy="470" rx="5" ry="2" fill="#eef4ff" opacity=".92"/><polygon points="180,368 134,432 141.7,424 149.3,437 157,424 164.7,437 172.3,424 180,437 187.7,424 195.3,437 203,424 210.7,437 218.3,424 226,432" fill="url(#gTree)"/><polygon points="180,368 226,432 185.5,426" fill="#04241a" opacity=".3"/><ellipse cx="195.3" cy="434" rx="5" ry="2" fill="#eef4ff" opacity=".92"/><ellipse cx="210.7" cy="434" rx="5" ry="2" fill="#eef4ff" opacity=".92"/><ellipse cx="226" cy="429" rx="5" ry="2" fill="#eef4ff" opacity=".92"/><polygon points="180,332 145,391 152,383 159,396 166,383 173,396 180,383 187,396 194,383 201,396 208,383 215,391" fill="url(#gTree)"/><polygon points="180,332 215,391 184.2,385" fill="#04241a" opacity=".3"/><ellipse cx="145" cy="388" rx="5" ry="2" fill="#eef4ff" opacity=".92"/><ellipse cx="159" cy="393" rx="5" ry="2" fill="#eef4ff" opacity=".92"/><ellipse cx="187" cy="393" rx="5" ry="2" fill="#eef4ff" opacity=".92"/><ellipse cx="201" cy="393" rx="5" ry="2" fill="#eef4ff" opacity=".92"/><ellipse cx="215" cy="388" rx="5" ry="2" fill="#eef4ff" opacity=".92"/><polygon points="180,296 156,350 162,342 168,355 174,342 180,355 186,342 192,355 198,342 204,350" fill="url(#gTree)"/><polygon points="180,296 204,350 182.9,344" fill="#04241a" opacity=".3"/><ellipse cx="168" cy="352" rx="5" ry="2" fill="#eef4ff" opacity=".92"/><ellipse cx="180" cy="352" rx="5" ry="2" fill="#eef4ff" opacity=".92"/><ellipse cx="192" cy="352" rx="5" ry="2" fill="#eef4ff" opacity=".92"/><ellipse cx="204" cy="347" rx="5" ry="2" fill="#eef4ff" opacity=".92"/><path class="gar" d="M160.7 361.2 Q180 380.2 199.3 359.2" /><path class="gar" d="M154.7 400.1 Q180 419.1 205.3 398.1" /><path class="gar" d="M148.6 439 Q180 458 211.4 437" /><path class="gar" d="M142.5 477.9 Q180 496.9 217.5 475.9" /><path class="gar" d="M136.5 516.8 Q180 535.8 223.5 514.8" /><circle cx="167.1" cy="375.8" r="4.4" fill="#d93a45"/><circle cx="165.7" cy="374.3" r="1.3" fill="#fff" opacity=".9"/><circle cx="191.7" cy="374.9" r="4.4" fill="#e9c15a"/><circle cx="190.3" cy="373.4" r="1.3" fill="#fff" opacity=".9"/><circle cx="163" cy="415.6" r="4.4" fill="#e3e9f4"/><circle cx="161.6" cy="414.1" r="1.3" fill="#fff" opacity=".9"/><circle cx="195.3" cy="414.4" r="4.4" fill="#d93a45"/><circle cx="193.9" cy="412.9" r="1.3" fill="#fff" opacity=".9"/><circle cx="152.2" cy="453.2" r="4.4" fill="#7fb8ff"/><circle cx="150.8" cy="451.7" r="1.3" fill="#fff" opacity=".9"/><circle cx="177.9" cy="456.1" r="4.4" fill="#e9c15a"/><circle cx="176.5" cy="454.6" r="1.3" fill="#fff" opacity=".9"/><circle cx="205.3" cy="454.9" r="4.4" fill="#d93a45"/><circle cx="203.9" cy="453.4" r="1.3" fill="#fff" opacity=".9"/><circle cx="146.8" cy="497" r="4.4" fill="#e9c15a"/><circle cx="145.4" cy="495.5" r="1.3" fill="#fff" opacity=".9"/><circle cx="177.5" cy="493.2" r="4.4" fill="#e3e9f4"/><circle cx="176.1" cy="491.7" r="1.3" fill="#fff" opacity=".9"/><circle cx="210.2" cy="497" r="4.4" fill="#d93a45"/><circle cx="208.8" cy="495.5" r="1.3" fill="#fff" opacity=".9"/><circle cx="141.4" cy="536.1" r="4.4" fill="#7fb8ff"/><circle cx="140" cy="534.6" r="1.3" fill="#fff" opacity=".9"/><circle cx="177.1" cy="535.1" r="4.4" fill="#e9c15a"/><circle cx="175.7" cy="533.6" r="1.3" fill="#fff" opacity=".9"/><circle cx="215.1" cy="532.2" r="4.4" fill="#d93a45"/><circle cx="213.7" cy="530.7" r="1.3" fill="#fff" opacity=".9"/><g id="tlights"><g class="tl" style="--c:#ffd98a;--i:0;--r:0"><circle cx="168.8" cy="332.1" r="7" opacity=".28"/><circle cx="168.8" cy="332.1" r="2.6"/><circle cx="168.8" cy="332.1" r="1" fill="#fff"/></g><g class="tl" style="--c:#fff2c9;--i:1;--r:0"><circle cx="194.9" cy="326.8" r="7" opacity=".28"/><circle cx="194.9" cy="326.8" r="2.6"/><circle cx="194.9" cy="326.8" r="1" fill="#fff"/></g><g class="tl" style="--c:#ffc04d;--i:2;--r:1"><circle cx="162" cy="342.5" r="7" opacity=".28"/><circle cx="162" cy="342.5" r="2.6"/><circle cx="162" cy="342.5" r="1" fill="#fff"/></g><g class="tl" style="--c:#ffe6a8;--i:3;--r:1"><circle cx="178" cy="347.7" r="7" opacity=".28"/><circle cx="178" cy="347.7" r="2.6"/><circle cx="178" cy="347.7" r="1" fill="#fff"/></g><g class="tl" style="--c:#ffd98a;--i:4;--r:1"><circle cx="198.4" cy="340.1" r="7" opacity=".28"/><circle cx="198.4" cy="340.1" r="2.6"/><circle cx="198.4" cy="340.1" r="1" fill="#fff"/></g><g class="tl" style="--c:#ff8f7a;--i:5;--r:2"><circle cx="166.1" cy="359" r="7" opacity=".28"/><circle cx="166.1" cy="359" r="2.6"/><circle cx="166.1" cy="359" r="1" fill="#fff"/></g><g class="tl" style="--c:#fff2c9;--i:6;--r:2"><circle cx="181.6" cy="366.4" r="7" opacity=".28"/><circle cx="181.6" cy="366.4" r="2.6"/><circle cx="181.6" cy="366.4" r="1" fill="#fff"/></g><g class="tl" style="--c:#a9d8ff;--i:7;--r:2"><circle cx="195.7" cy="359" r="7" opacity=".28"/><circle cx="195.7" cy="359" r="2.6"/><circle cx="195.7" cy="359" r="1" fill="#fff"/></g><g class="tl" style="--c:#ffd98a;--i:8;--r:3"><circle cx="154.2" cy="383.6" r="7" opacity=".28"/><circle cx="154.2" cy="383.6" r="2.6"/><circle cx="154.2" cy="383.6" r="1" fill="#fff"/></g><g class="tl" style="--c:#fff2c9;--i:9;--r:3"><circle cx="170.1" cy="384.4" r="7" opacity=".28"/><circle cx="170.1" cy="384.4" r="2.6"/><circle cx="170.1" cy="384.4" r="1" fill="#fff"/></g><g class="tl" style="--c:#ffc04d;--i:10;--r:3"><circle cx="187.5" cy="388.6" r="7" opacity=".28"/><circle cx="187.5" cy="388.6" r="2.6"/><circle cx="187.5" cy="388.6" r="1" fill="#fff"/></g><g class="tl" style="--c:#ffe6a8;--i:11;--r:3"><circle cx="202.9" cy="382.4" r="7" opacity=".28"/><circle cx="202.9" cy="382.4" r="2.6"/><circle cx="202.9" cy="382.4" r="1" fill="#fff"/></g><g class="tl" style="--c:#ffd98a;--i:12;--r:4"><circle cx="158.8" cy="400.3" r="7" opacity=".28"/><circle cx="158.8" cy="400.3" r="2.6"/><circle cx="158.8" cy="400.3" r="1" fill="#fff"/></g><g class="tl" style="--c:#ff8f7a;--i:13;--r:4"><circle cx="172.1" cy="405.1" r="7" opacity=".28"/><circle cx="172.1" cy="405.1" r="2.6"/><circle cx="172.1" cy="405.1" r="1" fill="#fff"/></g><g class="tl" style="--c:#fff2c9;--i:14;--r:4"><circle cx="188.1" cy="405.4" r="7" opacity=".28"/><circle cx="188.1" cy="405.4" r="2.6"/><circle cx="188.1" cy="405.4" r="1" fill="#fff"/></g><g class="tl" style="--c:#a9d8ff;--i:15;--r:4"><circle cx="198.8" cy="401.8" r="7" opacity=".28"/><circle cx="198.8" cy="401.8" r="2.6"/><circle cx="198.8" cy="401.8" r="1" fill="#fff"/></g><g class="tl" style="--c:#ffd98a;--i:16;--r:5"><circle cx="148.4" cy="421.7" r="7" opacity=".28"/><circle cx="148.4" cy="421.7" r="2.6"/><circle cx="148.4" cy="421.7" r="1" fill="#fff"/></g><g class="tl" style="--c:#fff2c9;--i:17;--r:5"><circle cx="165.3" cy="426.6" r="7" opacity=".28"/><circle cx="165.3" cy="426.6" r="2.6"/><circle cx="165.3" cy="426.6" r="1" fill="#fff"/></g><g class="tl" style="--c:#ffc04d;--i:18;--r:5"><circle cx="181.9" cy="427.7" r="7" opacity=".28"/><circle cx="181.9" cy="427.7" r="2.6"/><circle cx="181.9" cy="427.7" r="1" fill="#fff"/></g><g class="tl" style="--c:#ffe6a8;--i:19;--r:5"><circle cx="198.9" cy="426.3" r="7" opacity=".28"/><circle cx="198.9" cy="426.3" r="2.6"/><circle cx="198.9" cy="426.3" r="1" fill="#fff"/></g><g class="tl" style="--c:#ffd98a;--i:20;--r:5"><circle cx="212.2" cy="424.1" r="7" opacity=".28"/><circle cx="212.2" cy="424.1" r="2.6"/><circle cx="212.2" cy="424.1" r="1" fill="#fff"/></g><g class="tl" style="--c:#ff8f7a;--i:21;--r:6"><circle cx="155.2" cy="435.5" r="7" opacity=".28"/><circle cx="155.2" cy="435.5" r="2.6"/><circle cx="155.2" cy="435.5" r="1" fill="#fff"/></g><g class="tl" style="--c:#fff2c9;--i:22;--r:6"><circle cx="166.5" cy="441.3" r="7" opacity=".28"/><circle cx="166.5" cy="441.3" r="2.6"/><circle cx="166.5" cy="441.3" r="1" fill="#fff"/></g><g class="tl" style="--c:#a9d8ff;--i:23;--r:6"><circle cx="178.6" cy="441.6" r="7" opacity=".28"/><circle cx="178.6" cy="441.6" r="2.6"/><circle cx="178.6" cy="441.6" r="1" fill="#fff"/></g><g class="tl" style="--c:#ffd98a;--i:24;--r:6"><circle cx="192.3" cy="439.9" r="7" opacity=".28"/><circle cx="192.3" cy="439.9" r="2.6"/><circle cx="192.3" cy="439.9" r="1" fill="#fff"/></g><g class="tl" style="--c:#fff2c9;--i:25;--r:6"><circle cx="204.6" cy="436.4" r="7" opacity=".28"/><circle cx="204.6" cy="436.4" r="2.6"/><circle cx="204.6" cy="436.4" r="1" fill="#fff"/></g><g class="tl" style="--c:#ffc04d;--i:26;--r:7"><circle cx="139.1" cy="461.3" r="7" opacity=".28"/><circle cx="139.1" cy="461.3" r="2.6"/><circle cx="139.1" cy="461.3" r="1" fill="#fff"/></g><g class="tl" style="--c:#ffe6a8;--i:27;--r:7"><circle cx="154.3" cy="465" r="7" opacity=".28"/><circle cx="154.3" cy="465" r="2.6"/><circle cx="154.3" cy="465" r="1" fill="#fff"/></g><g class="tl" style="--c:#ffd98a;--i:28;--r:7"><circle cx="173.5" cy="464.1" r="7" opacity=".28"/><circle cx="173.5" cy="464.1" r="2.6"/><circle cx="173.5" cy="464.1" r="1" fill="#fff"/></g><g class="tl" style="--c:#ff8f7a;--i:29;--r:7"><circle cx="188.8" cy="464.9" r="7" opacity=".28"/><circle cx="188.8" cy="464.9" r="2.6"/><circle cx="188.8" cy="464.9" r="1" fill="#fff"/></g><g class="tl" style="--c:#fff2c9;--i:30;--r:7"><circle cx="204.1" cy="468.1" r="7" opacity=".28"/><circle cx="204.1" cy="468.1" r="2.6"/><circle cx="204.1" cy="468.1" r="1" fill="#fff"/></g><g class="tl" style="--c:#a9d8ff;--i:31;--r:7"><circle cx="223.5" cy="462.7" r="7" opacity=".28"/><circle cx="223.5" cy="462.7" r="2.6"/><circle cx="223.5" cy="462.7" r="1" fill="#fff"/></g><g class="tl" style="--c:#ffd98a;--i:32;--r:8"><circle cx="152.4" cy="478.2" r="7" opacity=".28"/><circle cx="152.4" cy="478.2" r="2.6"/><circle cx="152.4" cy="478.2" r="1" fill="#fff"/></g><g class="tl" style="--c:#fff2c9;--i:33;--r:8"><circle cx="162" cy="481.8" r="7" opacity=".28"/><circle cx="162" cy="481.8" r="2.6"/><circle cx="162" cy="481.8" r="1" fill="#fff"/></g><g class="tl" style="--c:#ffc04d;--i:34;--r:8"><circle cx="176.3" cy="483.2" r="7" opacity=".28"/><circle cx="176.3" cy="483.2" r="2.6"/><circle cx="176.3" cy="483.2" r="1" fill="#fff"/></g><g class="tl" style="--c:#ffe6a8;--i:35;--r:8"><circle cx="188.3" cy="483.7" r="7" opacity=".28"/><circle cx="188.3" cy="483.7" r="2.6"/><circle cx="188.3" cy="483.7" r="1" fill="#fff"/></g><g class="tl" style="--c:#ffd98a;--i:36;--r:8"><circle cx="195.6" cy="483" r="7" opacity=".28"/><circle cx="195.6" cy="483" r="2.6"/><circle cx="195.6" cy="483" r="1" fill="#fff"/></g><g class="tl" style="--c:#ff8f7a;--i:37;--r:8"><circle cx="209.2" cy="475.7" r="7" opacity=".28"/><circle cx="209.2" cy="475.7" r="2.6"/><circle cx="209.2" cy="475.7" r="1" fill="#fff"/></g><g class="tl" style="--c:#fff2c9;--i:38;--r:9"><circle cx="131.1" cy="502.2" r="7" opacity=".28"/><circle cx="131.1" cy="502.2" r="2.6"/><circle cx="131.1" cy="502.2" r="1" fill="#fff"/></g><g class="tl" style="--c:#a9d8ff;--i:39;--r:9"><circle cx="145.7" cy="505.8" r="7" opacity=".28"/><circle cx="145.7" cy="505.8" r="2.6"/><circle cx="145.7" cy="505.8" r="1" fill="#fff"/></g><g class="tl" style="--c:#ffd98a;--i:40;--r:9"><circle cx="163.1" cy="506.5" r="7" opacity=".28"/><circle cx="163.1" cy="506.5" r="2.6"/><circle cx="163.1" cy="506.5" r="1" fill="#fff"/></g><g class="tl" style="--c:#fff2c9;--i:41;--r:9"><circle cx="180.8" cy="505.9" r="7" opacity=".28"/><circle cx="180.8" cy="505.9" r="2.6"/><circle cx="180.8" cy="505.9" r="1" fill="#fff"/></g><g class="tl" style="--c:#ffc04d;--i:42;--r:9"><circle cx="197" cy="509.5" r="7" opacity=".28"/><circle cx="197" cy="509.5" r="2.6"/><circle cx="197" cy="509.5" r="1" fill="#fff"/></g><g class="tl" style="--c:#ffe6a8;--i:43;--r:9"><circle cx="212.1" cy="506.2" r="7" opacity=".28"/><circle cx="212.1" cy="506.2" r="2.6"/><circle cx="212.1" cy="506.2" r="1" fill="#fff"/></g><g class="tl" style="--c:#ffd98a;--i:44;--r:9"><circle cx="229.4" cy="502.9" r="7" opacity=".28"/><circle cx="229.4" cy="502.9" r="2.6"/><circle cx="229.4" cy="502.9" r="1" fill="#fff"/></g><g class="tl" style="--c:#ff8f7a;--i:45;--r:10"><circle cx="148.3" cy="513.2" r="7" opacity=".28"/><circle cx="148.3" cy="513.2" r="2.6"/><circle cx="148.3" cy="513.2" r="1" fill="#fff"/></g><g class="tl" style="--c:#fff2c9;--i:46;--r:10"><circle cx="155.3" cy="516.5" r="7" opacity=".28"/><circle cx="155.3" cy="516.5" r="2.6"/><circle cx="155.3" cy="516.5" r="1" fill="#fff"/></g><g class="tl" style="--c:#a9d8ff;--i:47;--r:10"><circle cx="167.9" cy="517.6" r="7" opacity=".28"/><circle cx="167.9" cy="517.6" r="2.6"/><circle cx="167.9" cy="517.6" r="1" fill="#fff"/></g><g class="tl" style="--c:#ffd98a;--i:48;--r:10"><circle cx="181.6" cy="518.5" r="7" opacity=".28"/><circle cx="181.6" cy="518.5" r="2.6"/><circle cx="181.6" cy="518.5" r="1" fill="#fff"/></g><g class="tl" style="--c:#fff2c9;--i:49;--r:10"><circle cx="192.3" cy="520.3" r="7" opacity=".28"/><circle cx="192.3" cy="520.3" r="2.6"/><circle cx="192.3" cy="520.3" r="1" fill="#fff"/></g><g class="tl" style="--c:#ffc04d;--i:50;--r:10"><circle cx="203.9" cy="518.2" r="7" opacity=".28"/><circle cx="203.9" cy="518.2" r="2.6"/><circle cx="203.9" cy="518.2" r="1" fill="#fff"/></g><g class="tl" style="--c:#ffe6a8;--i:51;--r:10"><circle cx="215.7" cy="517.9" r="7" opacity=".28"/><circle cx="215.7" cy="517.9" r="2.6"/><circle cx="215.7" cy="517.9" r="1" fill="#fff"/></g><g class="tl" style="--c:#ffd98a;--i:52;--r:11"><circle cx="124.5" cy="541.5" r="7" opacity=".28"/><circle cx="124.5" cy="541.5" r="2.6"/><circle cx="124.5" cy="541.5" r="1" fill="#fff"/></g><g class="tl" style="--c:#ff8f7a;--i:53;--r:11"><circle cx="139.1" cy="543.2" r="7" opacity=".28"/><circle cx="139.1" cy="543.2" r="2.6"/><circle cx="139.1" cy="543.2" r="1" fill="#fff"/></g><g class="tl" style="--c:#fff2c9;--i:54;--r:11"><circle cx="154.3" cy="546" r="7" opacity=".28"/><circle cx="154.3" cy="546" r="2.6"/><circle cx="154.3" cy="546" r="1" fill="#fff"/></g><g class="tl" style="--c:#a9d8ff;--i:55;--r:11"><circle cx="173.5" cy="550.2" r="7" opacity=".28"/><circle cx="173.5" cy="550.2" r="2.6"/><circle cx="173.5" cy="550.2" r="1" fill="#fff"/></g><g class="tl" style="--c:#ffd98a;--i:56;--r:11"><circle cx="187.6" cy="548.3" r="7" opacity=".28"/><circle cx="187.6" cy="548.3" r="2.6"/><circle cx="187.6" cy="548.3" r="1" fill="#fff"/></g><g class="tl" style="--c:#fff2c9;--i:57;--r:11"><circle cx="205.4" cy="548.2" r="7" opacity=".28"/><circle cx="205.4" cy="548.2" r="2.6"/><circle cx="205.4" cy="548.2" r="1" fill="#fff"/></g><g class="tl" style="--c:#ffc04d;--i:58;--r:11"><circle cx="222.1" cy="542.7" r="7" opacity=".28"/><circle cx="222.1" cy="542.7" r="2.6"/><circle cx="222.1" cy="542.7" r="1" fill="#fff"/></g><g class="tl" style="--c:#ffe6a8;--i:59;--r:11"><circle cx="236.9" cy="541.4" r="7" opacity=".28"/><circle cx="236.9" cy="541.4" r="2.6"/><circle cx="236.9" cy="541.4" r="1" fill="#fff"/></g></g><g id="topper"><path d="M180 260 V320 M150 290 H210 M161 271 L199 309 M199 271 L161 309" stroke="#fff3c4" stroke-width="1.2" stroke-linecap="round" opacity=".85"/><polygon points="180,273 182.3,284.5 192,278 185.5,287.7 197,290 185.5,292.3 192,302 182.3,295.5 180,307 177.7,295.5 168,302 174.5,292.3 163,290 174.5,287.7 168,278 177.7,284.5" fill="#ffe27a"/><polygon points="180,282 182.3,287.7 188,290 182.3,292.3 180,298 177.7,292.3 172,290 177.7,287.7" fill="#fff8d8"/></g></g></g>
+      <g id="gifts"><rect x="118" y="551" width="20" height="15" rx="1.5" fill="#c8323c"/><rect x="126.5" y="551" width="3" height="15" fill="#f2d27a"/><rect x="118" y="557" width="20" height="2.4" fill="#f2d27a"/><rect x="140" y="555" width="15" height="11" rx="1.5" fill="#f1f4fa"/><rect x="146" y="555" width="3" height="11" fill="#c8323c"/><rect x="140" y="559.4" width="15" height="2.4" fill="#c8323c"/><rect x="203" y="553" width="17" height="13" rx="1.5" fill="#2f7d55"/><rect x="210" y="553" width="3" height="13" fill="#f2d27a"/><rect x="203" y="558.2" width="17" height="2.4" fill="#f2d27a"/><rect x="222" y="550" width="22" height="16" rx="1.5" fill="#c8323c"/><rect x="231.5" y="550" width="3" height="16" fill="#f1f4fa"/><rect x="222" y="556.4" width="22" height="2.4" fill="#f1f4fa"/><rect x="156" y="557" width="13" height="9" rx="1.5" fill="#3f6fd6"/><rect x="161" y="557" width="3" height="9" fill="#f2d27a"/><rect x="156" y="560.6" width="13" height="2.4" fill="#f2d27a"/><rect x="192" y="557" width="12" height="9" rx="1.5" fill="#e9c15a"/><rect x="196.5" y="557" width="3" height="9" fill="#c8323c"/><rect x="192" y="560.6" width="12" height="2.4" fill="#c8323c"/></g>
+      <g id="house" transform="translate(8 44)"><rect x="294" y="430" width="15" height="34" fill="#7a4a3a"/><path d="M294 440 h15 M294 450 h15 M301 430 v10 M298 440 v10 M304 450 v10" stroke="#5c3529" stroke-width="1"/>
 <rect x="291" y="425" width="21" height="8" rx="4" fill="#f1f6ff"/>
 <circle class="smk" cx="301" cy="420" r="5" style="--i:0"/><circle class="smk" cx="301" cy="420" r="5" style="--i:1"/><circle class="smk" cx="301" cy="420" r="5" style="--i:2"/>
-<rect x="242" y="474" width="76" height="76" fill="#d9b77a"/>
-<rect x="242" y="474" width="76" height="12" fill="#000" opacity=".2"/>
+<rect x="242" y="474" width="76" height="76" fill="#d9b77a"/><rect x="242" y="474" width="76" height="12" fill="#000" opacity=".2"/>
 <path d="M242 512 h76 M258 474 v38 M302 474 v38 M242 474 l16 38 M318 474 l-16 38" stroke="#6b4426" stroke-width="2.4" fill="none"/>
 <polygon points="234,478 280,434 326,478" fill="#5b3a2a"/>
-<path d="M232 480 Q236 470 244 468 L280 432 L316 468 Q324 470 328 480 Q318 474 312 476 L280 446 L248 476 Q242 474 232 480Z" fill="#f4f8ff"/>
 <path d="M236 478 L280 436 L324 478" fill="none" stroke="#f4f8ff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M232 481 q4 7 8 0 q4 7 8 0 M312 481 q4 7 8 0 q4 6 8 0" fill="#f4f8ff"/>
 <circle class="rl" cx="242" cy="478" r="2.9" style="--c:#ff4d4d;--i:0"/><circle class="rl" cx="250" cy="470" r="2.9" style="--c:#ffd24d;--i:1"/><circle class="rl" cx="258" cy="462" r="2.9" style="--c:#4da3ff;--i:2"/><circle class="rl" cx="266" cy="454" r="2.9" style="--c:#5dff9a;--i:3"/><circle class="rl" cx="274" cy="446" r="2.9" style="--c:#ff7ad9;--i:4"/><circle class="rl" cx="285" cy="446" r="2.9" style="--c:#ff4d4d;--i:5"/><circle class="rl" cx="293" cy="454" r="2.9" style="--c:#ffd24d;--i:6"/><circle class="rl" cx="301" cy="462" r="2.9" style="--c:#4da3ff;--i:7"/><circle class="rl" cx="309" cy="470" r="2.9" style="--c:#5dff9a;--i:8"/><circle class="rl" cx="317" cy="478" r="2.9" style="--c:#ff7ad9;--i:9"/>
-<rect class="win" x="264" y="484" width="16" height="18" rx="2"/><rect class="win" x="284" y="484" width="16" height="18" rx="2" style="animation-delay:-1.1s"/>
+<rect class="win" x="264" y="484" width="16" height="18" rx="2" style="--w:0"/><rect class="win" x="284" y="484" width="16" height="18" rx="2" style="--w:1"/>
 <path d="M272 484 v18 M264 493 h16 M292 484 v18 M284 493 h16" stroke="#6b4426" stroke-width="1.4"/>
-<rect class="win" x="247" y="520" width="14" height="16" rx="2" style="animation-delay:-2s"/><path d="M254 520 v16 M247 528 h14" stroke="#6b4426" stroke-width="1.3"/>
+<rect class="win" x="247" y="520" width="14" height="16" rx="2" style="--w:2"/><path d="M254 520 v16 M247 528 h14" stroke="#6b4426" stroke-width="1.3"/>
 <rect x="286" y="516" width="20" height="34" rx="9" fill="#2f6b4f"/><rect x="286" y="526" width="20" height="24" fill="#2f6b4f"/>
-<rect class="win" x="291" y="521" width="10" height="9" rx="4"/><circle cx="302" cy="536" r="1.3" fill="#ffd96b"/>
-<circle cx="296" cy="512" r="5.5" fill="none" stroke="#2f9a5c" stroke-width="3.4"/><circle cx="296" cy="517.4" r="1.6" fill="#ff4d4d"/>
-</g></g>
-      <ellipse class="glow" cx="172" cy="552" rx="70" ry="10" fill="#ffd24d"/>
-      <g id="tree"><g id="treeIn"><rect x="163" y="524" width="18" height="26" fill="#5a3d22"/><path d="M172 450 L108 528 Q172 541 236 528 Z" fill="url(#gTree)"/><path d="M172 450 L236 528 L184.8 535 Z" fill="#0a3a20" opacity=".35"/><path d="M111 527 Q172 539 233 527" fill="none" stroke="#f1f6ff" stroke-width="3.4" stroke-linecap="round" opacity=".9"/><path d="M172 408 L116 486 Q172 499 228 486 Z" fill="url(#gTree)"/><path d="M172 408 L228 486 L183.2 493 Z" fill="#0a3a20" opacity=".35"/><path d="M119 485 Q172 497 225 485" fill="none" stroke="#f1f6ff" stroke-width="3.4" stroke-linecap="round" opacity=".9"/><path d="M172 366 L126 442 Q172 455 218 442 Z" fill="url(#gTree)"/><path d="M172 366 L218 442 L181.2 449 Z" fill="#0a3a20" opacity=".35"/><path d="M129 441 Q172 453 215 441" fill="none" stroke="#f1f6ff" stroke-width="3.4" stroke-linecap="round" opacity=".9"/><path d="M172 328 L137 396 Q172 409 207 396 Z" fill="url(#gTree)"/><path d="M172 328 L207 396 L179 403 Z" fill="#0a3a20" opacity=".35"/><path d="M140 395 Q172 407 204 395" fill="none" stroke="#f1f6ff" stroke-width="3.4" stroke-linecap="round" opacity=".9"/><path d="M172 300 L149 352 Q172 365 195 352 Z" fill="url(#gTree)"/><path d="M172 300 L195 352 L176.6 359 Z" fill="#0a3a20" opacity=".35"/><path d="M152 351 Q172 363 192 351" fill="none" stroke="#f1f6ff" stroke-width="3.4" stroke-linecap="round" opacity=".9"/><path d="M146.4 376 Q172 394 197.6 374" fill="none" stroke="#f2cf6b" stroke-width="1.8" stroke-dasharray="1 3.2" stroke-linecap="round"/><path d="M137.5 422 Q172 440 206.5 420" fill="none" stroke="#f2cf6b" stroke-width="1.8" stroke-dasharray="1 3.2" stroke-linecap="round"/><path d="M129.7 466 Q172 484 214.3 464" fill="none" stroke="#f2cf6b" stroke-width="1.8" stroke-dasharray="1 3.2" stroke-linecap="round"/><path d="M123.7 508 Q172 526 220.3 506" fill="none" stroke="#f2cf6b" stroke-width="1.8" stroke-dasharray="1 3.2" stroke-linecap="round"/><g class="orn" style="--i:0"><circle cx="157.6" cy="384" r="4.6" fill="#e33d46"/><circle cx="156.1" cy="382.4" r="1.4" fill="#fff" opacity=".85"/></g><g class="orn" style="--i:1"><circle cx="185.9" cy="388" r="4.6" fill="#f2c84b"/><circle cx="184.4" cy="386.4" r="1.4" fill="#fff" opacity=".85"/></g><g class="orn" style="--i:2"><circle cx="148.7" cy="428" r="4.6" fill="#3f8cff"/><circle cx="147.2" cy="426.4" r="1.4" fill="#fff" opacity=".85"/></g><g class="orn" style="--i:3"><circle cx="176" cy="432" r="4.6" fill="#c04bff"/><circle cx="174.5" cy="430.4" r="1.4" fill="#fff" opacity=".85"/></g><g class="orn" style="--i:4"><circle cx="196" cy="426" r="4.6" fill="#e33d46"/><circle cx="194.5" cy="424.4" r="1.4" fill="#fff" opacity=".85"/></g><g class="orn" style="--i:5"><circle cx="156.4" cy="470" r="4.6" fill="#33c6b0"/><circle cx="154.9" cy="468.4" r="1.4" fill="#fff" opacity=".85"/></g><g class="orn" style="--i:6"><circle cx="195.7" cy="474" r="4.6" fill="#f2c84b"/><circle cx="194.2" cy="472.4" r="1.4" fill="#fff" opacity=".85"/></g><g class="orn" style="--i:7"><circle cx="137.4" cy="512" r="4.6" fill="#3f8cff"/><circle cx="135.9" cy="510.4" r="1.4" fill="#fff" opacity=".85"/></g><g class="orn" style="--i:8"><circle cx="172" cy="516" r="4.6" fill="#e33d46"/><circle cx="170.5" cy="514.4" r="1.4" fill="#fff" opacity=".85"/></g><g class="orn" style="--i:9"><circle cx="206.5" cy="510" r="4.6" fill="#e33d46"/><circle cx="205" cy="508.4" r="1.4" fill="#fff" opacity=".85"/></g><g id="tlights"><g class="tl" style="--c:#ff4d4d;--i:0"><circle cx="171.3" cy="324.3" r="8" opacity=".3"/><circle cx="171.3" cy="324.3" r="3.1"/><circle cx="171.3" cy="324.3" r="1.1" fill="#fff"/></g><g class="tl" style="--c:#ffd24d;--i:1"><circle cx="159.9" cy="340" r="8" opacity=".3"/><circle cx="159.9" cy="340" r="3.1"/><circle cx="159.9" cy="340" r="1.1" fill="#fff"/></g><g class="tl" style="--c:#4da3ff;--i:2"><circle cx="185.5" cy="343.1" r="8" opacity=".3"/><circle cx="185.5" cy="343.1" r="3.1"/><circle cx="185.5" cy="343.1" r="1.1" fill="#fff"/></g><g class="tl" style="--c:#5dff9a;--i:3"><circle cx="157.6" cy="361.6" r="8" opacity=".3"/><circle cx="157.6" cy="361.6" r="3.1"/><circle cx="157.6" cy="361.6" r="1.1" fill="#fff"/></g><g class="tl" style="--c:#ff7ad9;--i:4"><circle cx="190.4" cy="367.1" r="8" opacity=".3"/><circle cx="190.4" cy="367.1" r="3.1"/><circle cx="190.4" cy="367.1" r="1.1" fill="#fff"/></g><g class="tl" style="--c:#ffffff;--i:5"><circle cx="147.2" cy="382.5" r="8" opacity=".3"/><circle cx="147.2" cy="382.5" r="3.1"/><circle cx="147.2" cy="382.5" r="1.1" fill="#fff"/></g><g class="tl" style="--c:#ff9a3d;--i:6"><circle cx="171.1" cy="388" r="8" opacity=".3"/><circle cx="171.1" cy="388" r="3.1"/><circle cx="171.1" cy="388" r="1.1" fill="#fff"/></g><g class="tl" style="--c:#ff4d4d;--i:7"><circle cx="194.2" cy="386" r="8" opacity=".3"/><circle cx="194.2" cy="386" r="3.1"/><circle cx="194.2" cy="386" r="1.1" fill="#fff"/></g><g class="tl" style="--c:#ffd24d;--i:8"><circle cx="150.6" cy="408.3" r="8" opacity=".3"/><circle cx="150.6" cy="408.3" r="3.1"/><circle cx="150.6" cy="408.3" r="1.1" fill="#fff"/></g><g class="tl" style="--c:#4da3ff;--i:9"><circle cx="170.4" cy="403.7" r="8" opacity=".3"/><circle cx="170.4" cy="403.7" r="3.1"/><circle cx="170.4" cy="403.7" r="1.1" fill="#fff"/></g><g class="tl" style="--c:#5dff9a;--i:10"><circle cx="191" cy="406.9" r="8" opacity=".3"/><circle cx="191" cy="406.9" r="3.1"/><circle cx="191" cy="406.9" r="1.1" fill="#fff"/></g><g class="tl" style="--c:#ff7ad9;--i:11"><circle cx="141.5" cy="432.9" r="8" opacity=".3"/><circle cx="141.5" cy="432.9" r="3.1"/><circle cx="141.5" cy="432.9" r="1.1" fill="#fff"/></g><g class="tl" style="--c:#ffffff;--i:12"><circle cx="160.3" cy="432.9" r="8" opacity=".3"/><circle cx="160.3" cy="432.9" r="3.1"/><circle cx="160.3" cy="432.9" r="1.1" fill="#fff"/></g><g class="tl" style="--c:#ff9a3d;--i:13"><circle cx="181.1" cy="431" r="8" opacity=".3"/><circle cx="181.1" cy="431" r="3.1"/><circle cx="181.1" cy="431" r="1.1" fill="#fff"/></g><g class="tl" style="--c:#ff4d4d;--i:14"><circle cx="205.9" cy="430.1" r="8" opacity=".3"/><circle cx="205.9" cy="430.1" r="3.1"/><circle cx="205.9" cy="430.1" r="1.1" fill="#fff"/></g><g class="tl" style="--c:#ffd24d;--i:15"><circle cx="147.8" cy="446.9" r="8" opacity=".3"/><circle cx="147.8" cy="446.9" r="3.1"/><circle cx="147.8" cy="446.9" r="1.1" fill="#fff"/></g><g class="tl" style="--c:#4da3ff;--i:16"><circle cx="162.9" cy="452.4" r="8" opacity=".3"/><circle cx="162.9" cy="452.4" r="3.1"/><circle cx="162.9" cy="452.4" r="1.1" fill="#fff"/></g><g class="tl" style="--c:#5dff9a;--i:17"><circle cx="181.2" cy="453.2" r="8" opacity=".3"/><circle cx="181.2" cy="453.2" r="3.1"/><circle cx="181.2" cy="453.2" r="1.1" fill="#fff"/></g><g class="tl" style="--c:#ff7ad9;--i:18"><circle cx="199.1" cy="453.6" r="8" opacity=".3"/><circle cx="199.1" cy="453.6" r="3.1"/><circle cx="199.1" cy="453.6" r="1.1" fill="#fff"/></g><g class="tl" style="--c:#ffffff;--i:19"><circle cx="131.7" cy="473.4" r="8" opacity=".3"/><circle cx="131.7" cy="473.4" r="3.1"/><circle cx="131.7" cy="473.4" r="1.1" fill="#fff"/></g><g class="tl" style="--c:#ff9a3d;--i:20"><circle cx="155.1" cy="476.9" r="8" opacity=".3"/><circle cx="155.1" cy="476.9" r="3.1"/><circle cx="155.1" cy="476.9" r="1.1" fill="#fff"/></g><g class="tl" style="--c:#ff4d4d;--i:21"><circle cx="169.4" cy="473.4" r="8" opacity=".3"/><circle cx="169.4" cy="473.4" r="3.1"/><circle cx="169.4" cy="473.4" r="1.1" fill="#fff"/></g><g class="tl" style="--c:#ffd24d;--i:22"><circle cx="191.7" cy="470.3" r="8" opacity=".3"/><circle cx="191.7" cy="470.3" r="3.1"/><circle cx="191.7" cy="470.3" r="1.1" fill="#fff"/></g><g class="tl" style="--c:#4da3ff;--i:23"><circle cx="213.5" cy="473.1" r="8" opacity=".3"/><circle cx="213.5" cy="473.1" r="3.1"/><circle cx="213.5" cy="473.1" r="1.1" fill="#fff"/></g><g class="tl" style="--c:#5dff9a;--i:24"><circle cx="137.3" cy="492.1" r="8" opacity=".3"/><circle cx="137.3" cy="492.1" r="3.1"/><circle cx="137.3" cy="492.1" r="1.1" fill="#fff"/></g><g class="tl" style="--c:#ff7ad9;--i:25"><circle cx="155.1" cy="492.6" r="8" opacity=".3"/><circle cx="155.1" cy="492.6" r="3.1"/><circle cx="155.1" cy="492.6" r="1.1" fill="#fff"/></g><g class="tl" style="--c:#ffffff;--i:26"><circle cx="174.7" cy="492" r="8" opacity=".3"/><circle cx="174.7" cy="492" r="3.1"/><circle cx="174.7" cy="492" r="1.1" fill="#fff"/></g><g class="tl" style="--c:#ff9a3d;--i:27"><circle cx="185.1" cy="492.3" r="8" opacity=".3"/><circle cx="185.1" cy="492.3" r="3.1"/><circle cx="185.1" cy="492.3" r="1.1" fill="#fff"/></g><g class="tl" style="--c:#ff4d4d;--i:28"><circle cx="201.4" cy="499" r="8" opacity=".3"/><circle cx="201.4" cy="499" r="3.1"/><circle cx="201.4" cy="499" r="1.1" fill="#fff"/></g><g class="tl" style="--c:#ffd24d;--i:29"><circle cx="127.5" cy="518.1" r="8" opacity=".3"/><circle cx="127.5" cy="518.1" r="3.1"/><circle cx="127.5" cy="518.1" r="1.1" fill="#fff"/></g><g class="tl" style="--c:#4da3ff;--i:30"><circle cx="145.7" cy="516.2" r="8" opacity=".3"/><circle cx="145.7" cy="516.2" r="3.1"/><circle cx="145.7" cy="516.2" r="1.1" fill="#fff"/></g><g class="tl" style="--c:#5dff9a;--i:31"><circle cx="160.3" cy="517.2" r="8" opacity=".3"/><circle cx="160.3" cy="517.2" r="3.1"/><circle cx="160.3" cy="517.2" r="1.1" fill="#fff"/></g><g class="tl" style="--c:#ff7ad9;--i:32"><circle cx="181.8" cy="518.1" r="8" opacity=".3"/><circle cx="181.8" cy="518.1" r="3.1"/><circle cx="181.8" cy="518.1" r="1.1" fill="#fff"/></g><g class="tl" style="--c:#ffffff;--i:33"><circle cx="201.6" cy="518.6" r="8" opacity=".3"/><circle cx="201.6" cy="518.6" r="3.1"/><circle cx="201.6" cy="518.6" r="1.1" fill="#fff"/></g><g class="tl" style="--c:#ff9a3d;--i:34"><circle cx="216.8" cy="519" r="8" opacity=".3"/><circle cx="216.8" cy="519" r="3.1"/><circle cx="216.8" cy="519" r="1.1" fill="#fff"/></g></g><g id="topper"><path d="M172 268 V324 M144 296 H200 M154 278 L190 314 M190 278 L154 314" stroke="#fff3c4" stroke-width="1.3" stroke-linecap="round" opacity=".8"/><polygon points="172,280 175.8,290.7 187.2,291.1 178.2,298 181.4,308.9 172,302.5 162.6,308.9 165.8,298 156.8,291.1 168.2,290.7" fill="#ffe27a"/><polygon points="172,288 173.9,293.4 179.6,293.5 175,297 176.7,302.5 172,299.2 167.3,302.5 169,297 164.4,293.5 170.1,293.4" fill="#fff8d8"/></g></g></g>
-      <path d="M0 564 Q120 532 220 558 T360 548 V640 H0Z" fill="url(#gHill2)"/>
-      <g id="snowman"><g id="snowIn">
-<ellipse cx="74" cy="561" rx="34" ry="6" fill="#7f8fd0" opacity=".35"/>
+<rect class="win" x="291" y="521" width="10" height="9" rx="4" style="--w:3"/><circle cx="302" cy="536" r="1.3" fill="#ffd96b"/>
+<circle cx="296" cy="511" r="5.5" fill="none" stroke="#2f9a5c" stroke-width="3.4"/><circle cx="296" cy="516.4" r="1.6" fill="#ff4d4d"/></g>
+      <g transform="translate(-14 42)"><g id="snowman"><g id="snowIn"><ellipse cx="74" cy="561" rx="34" ry="6" fill="#7f8fd0" opacity=".35"/>
 <g id="armL"><path d="M56 497 L40 480 M46 486 l-8 0 M45 485 l0 -8" fill="none" stroke="#7a5230" stroke-width="2.6" stroke-linecap="round"/></g>
 <g id="armR"><path d="M92 497 L110 478 M104 484 l8 1 M105 483 l1 -8" fill="none" stroke="#7a5230" stroke-width="2.6" stroke-linecap="round"/></g>
 <circle cx="74" cy="536" r="26" fill="url(#gSnow)"/><circle cx="74" cy="499" r="19" fill="url(#gSnow)"/><circle cx="74" cy="470" r="15" fill="url(#gSnow)"/>
 <circle cx="74" cy="500" r="2" fill="#1c2230"/><circle cx="74" cy="512" r="2" fill="#1c2230"/><circle cx="74" cy="530" r="2.2" fill="#1c2230"/><circle cx="74" cy="544" r="2.2" fill="#1c2230"/>
-<g id="eyes"><ellipse cx="68.500" cy="466" rx="1.9" ry="2.5" fill="#1c2230"/><ellipse cx="79.500" cy="466" rx="1.9" ry="2.5" fill="#1c2230"/><circle cx="69.200" cy="465.200" r=".7" fill="#fff"/><circle cx="80.200" cy="465.200" r=".7" fill="#fff"/></g>
+<g id="eyes"><ellipse cx="68.5" cy="466" rx="1.9" ry="2.5" fill="#1c2230"/><ellipse cx="79.5" cy="466" rx="1.9" ry="2.5" fill="#1c2230"/></g>
+<circle cx="69.2" cy="465.2" r=".7" fill="#fff"/><circle cx="80.2" cy="465.2" r=".7" fill="#fff"/>
 <path d="M66 473 Q74 481 82 473" fill="none" stroke="#1c2230" stroke-width="1.5" stroke-linecap="round"/>
-<path d="M74 469 L92 472.500 L74 474.500 Z" fill="#ff8a2a"/>
+<path d="M74 469 L92 472.5 L74 474.5 Z" fill="#ff8a2a"/>
 <path d="M59 481 Q74 492 89 481" fill="none" stroke="#3f6fd6" stroke-width="7" stroke-linecap="round"/>
-<path d="M62 483 Q74 491 86 483" fill="none" stroke="#7d5bd6" stroke-width="2" stroke-linecap="round" opacity=".8"/>
-<path d="M63 486 l-4 17" stroke="#3f6fd6" stroke-width="6" stroke-linecap="round"/><path d="M57 503 l-2 6 M59.500 503.500 l0 6 M62 503 l2 6" stroke="#ff9a3d" stroke-width="1.6" stroke-linecap="round"/>
-<g id="hat"><ellipse cx="74" cy="457" rx="18" ry="4" fill="#1d2a52"/><path d="M62 456 L63 430 Q74 425 85 430 L86 456 Z" fill="#1d2a52"/><path d="M62.300 449 L85.700 449 L86 455 L62 455 Z" fill="#3f6fd6"/><path d="M62 431 Q74 424 86 431 Q74 428 62 431Z" fill="#f1f6ff" stroke="#f1f6ff" stroke-width="3" stroke-linejoin="round"/><path d="M57 455 Q74 451 91 455" fill="none" stroke="#f1f6ff" stroke-width="2.4" stroke-linecap="round"/></g>
-</g></g>
-      <g id="conga"><use href="#mini" x="0" y="606" class="cg" style="--i:0"/><use href="#mini" x="46" y="606" class="cg" style="--i:1"/><use href="#mini" x="92" y="606" class="cg" style="--i:2"/><use href="#mini" x="138" y="606" class="cg" style="--i:3"/><use href="#mini" x="184" y="606" class="cg" style="--i:4"/><use href="#mini" x="230" y="606" class="cg" style="--i:5"/><use href="#mini" x="276" y="606" class="cg" style="--i:6"/></g>
+<path d="M63 486 l-4 17" stroke="#3f6fd6" stroke-width="6" stroke-linecap="round"/><path d="M57 503 l-2 6 M59.5 503.5 l0 6 M62 503 l2 6" stroke="#ff9a3d" stroke-width="1.6" stroke-linecap="round"/>
+<g id="hat"><ellipse cx="74" cy="457" rx="18" ry="4" fill="#1d2a52"/><path d="M62 456 L63 430 Q74 425 85 430 L86 456 Z" fill="#1d2a52"/><path d="M62.3 449 L85.7 449 L86 455 L62 455 Z" fill="#3f6fd6"/><path d="M62 431 Q74 424 86 431 Q74 428 62 431Z" fill="#f1f6ff" stroke="#f1f6ff" stroke-width="3" stroke-linejoin="round"/></g></g></g></g>
+      <path d="M-3000 610 T-2760 604.7 T-2520 608.9 T-2280 601.2 T-2040 612.8 T-1800 609.6 T-1560 609.7 T-1320 601 T-1080 613.9 T-840 611.6 T-600 603.2 T-360 608.1 T-120 602.2 T-60 604 T60 608 T180 616 T300 606 T420 610 T660 608.1 T900 606.5 T1140 605.4 T1380 608.6 T1620 601.9 T1860 611.8 T2100 609.7 T2340 607.7 T2580 602.2 T2820 610.3 T3060 610.8 T3300 606.8 V700 H-3000Z" fill="url(#gHill2)"/>
     </svg>
     <svg class="nstar" viewBox="-50 -50 100 100"><path d="M0 -48 L6 -6 L48 0 L6 6 L0 48 L-6 6 L-48 0 L-6 -6Z" fill="#ffe9a8"/><path d="M0 -24 L4 -4 L24 0 L4 4 L0 24 L-4 4 L-24 0 L-4 -4Z" fill="#fff" transform="rotate(45)"/></svg>
     <div class="banner"><div class="b1" id="b1"></div><div class="b2" id="b2"></div></div>
@@ -483,19 +500,21 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
   </article>
   <div class="after" id="after">
     <dl class="report">
-      <h3>BUILD COMPLETE</h3>
+      <h3>COMMISSIONING REPORT</h3>
+      <div><dt>Facility</dt><dd>Northstar Biologics</dd></div>
       <div><dt>Recipient</dt><dd>Peyton</dd></div>
       <div><dt>Sender</dt><dd>Marco</dd></div>
       <div><dt>Note</dt><dd>delivered</dd></div>
-      <div><dt>Tests</dt><dd>7 passed</dd></div>
-      <div><dt>Debugged by</dt><dd>Peyton</dd></div>
-      <div><dt>Errors</dt><dd>0</dd></div>
-      <div><dt>Build status</dt><dd class="okc">SUCCESS</dd></div>
+      <div><dt>Systems restored</dt><dd>6 of 6</dd></div>
+      <div><dt>Tests</dt><dd>9 passed</dd></div>
+      <div><dt>Commissioned by</dt><dd>Peyton</dd></div>
+      <div><dt>Deviations</dt><dd>0</dd></div>
+      <div><dt>Status</dt><dd class="okc">SUCCESS</dd></div>
     </dl>
     <div class="more">▼ THE GAME CONTINUES BELOW ▼</div>
     <div class="term t2" id="t2">
-      <div class="bar"><b></b><b></b><b></b><span>peyton@christmas: ~</span><button class="snd" type="button" aria-label="Toggle sound" title="Sound">♪</button></div>
-      <div class="out" id="out2"><div class="hd">SESSION STATUS: COMPLETE</div><div>Christmas delivery: <span class="ok">SUCCESS</span></div><div class="dim">This terminal remains operational.</div><div>&nbsp;</div><div><span class="hd">northstar ›</span> You didn't think that was the last mission, did you?</div><div>Type <span class="ok">help</span> and press go.</div></div>
+      <div class="bar"><b></b><b></b><b></b><span>peyton@northstar: ~</span><button class="snd" type="button" aria-label="Toggle sound" title="Sound">♪</button></div>
+      <div class="out" id="out2"><div class="hd">SESSION STATUS: COMPLETE</div><div>Christmas delivery <span class="dim">...</span> <span class="ok">SUCCESS</span></div><div>Developer <span class="dim">............</span> PEYTON</div><div>Assistant <span class="dim">............</span> NORTHSTAR</div><div>&nbsp;</div><div>But the system is still running.</div><div class="dim">Some protocols are not in the standard documentation.</div><div>&nbsp;</div><div>Try: <span class="ok">help</span> · <span class="ok">ls -la</span> · <span class="ok">cat .hint</span></div><div>&nbsp;</div><div><span class="hd">northstar ›</span> Apparently the end of this game isn't documented either.</div></div>
       <form class="inrow" id="form" autocomplete="off"><label for="cmd">~ $</label><input id="cmd" type="text" inputmode="text" enterkeyhint="go" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="help" aria-label="Terminal command"></form>
     </div>
     <button class="again" id="again" type="button">↺ run it again</button>
@@ -603,39 +622,64 @@ function firework(x,y,hue){
 function rndFire(){firework(W*(.1+Math.random()*.8),H*(.08+Math.random()*.36),Math.random()*360)}
 function confetti(n){for(var i=0;i<n;i++)sparks.push({x:Math.random()*W,y:-8,vx:(Math.random()-.5)*1.6,vy:2.2+Math.random()*3.2,l:1,d:.004+Math.random()*.003,r:1.6+Math.random()*2.2,c:'hsl('+Math.random()*360+',95%,65%)',fw:2})}
 function letters(id,txt){var h='';for(var i=0;i<txt.length;i++)h+='<span style="--i:'+i+'">'+(txt.charAt(i)===' '?'&nbsp;':txt.charAt(i))+'</span>';$(id).innerHTML=h}
-function show(absurd,done){
+function fitScene(){var L=$('land'),w=innerWidth,h=innerHeight,ar=w/h,vh=Math.max(540,360/ar),vw=vh*ar;L.setAttribute('viewBox',(180-vw/2).toFixed(1)+' '+(640-vh).toFixed(1)+' '+vw.toFixed(1)+' '+vh.toFixed(1))}
+addEventListener('resize',fitScene);
+var FH=[45,45,350,200,45,140,28],GOLD=['#ffe9a8','#ffd24d','#ffffff','#f6c453'];
+function fwp(x,y,type,hue,k){
+  var i,a,n;k=k||1;
+  function add(a,sp,c,d,r){sparks.push({x:x,y:y,vx:Math.cos(a)*sp*k,vy:Math.sin(a)*sp*k,l:1,d:d,r:r,c:c,fw:1})}
+  function col(l){return 'hsl('+hue+',95%,'+l+'%)'}
+  if(type===0){n=44;for(i=0;i<n;i++)add(i/n*6.283,3.5,col(72),.013,1.7)}
+  else if(type===1){n=40;for(i=0;i<n;i++){add(i/n*6.283,3.9,col(70),.012,1.7);if(i%2)add(i/n*6.283,2,'#fff6d8',.014,1.3)}}
+  else if(type===2){n=70;for(i=0;i<n;i++){a=i/n*6.283;add(a,1.5+2.6*Math.pow(Math.abs(Math.cos(2.5*a)),1.5),col(74),.012,1.6)}}
+  else{n=60;for(i=0;i<n;i++)add(Math.random()*6.283,.6+Math.random()*3.4,i%3?'#ffd98a':'#fff3cf',.0065+Math.random()*.004,1.2+Math.random())}
+  blip(90+Math.random()*40,.04);
+}
+function gold(n){for(var i=0;i<n;i++)sparks.push({x:Math.random()*W,y:-6,vx:(Math.random()-.5),vy:1.2+Math.random()*2.4,l:1,d:.0035,r:.8+Math.random()*1.8,c:GOLD[Math.floor(Math.random()*4)],fw:2})}
+function show(over,done){
   var S=$('show'),T=reduce?.06:1,ivs=[];
   function at(ms,fn){setTimeout(fn,ms*T)}
   function every(ms,from,to,fn){at(from,function(){var iv=setInterval(fn,ms);ivs.push(iv);at(to-from,function(){clearInterval(iv)})})}
-  function shake(){S.classList.remove('shake');void S.offsetWidth;S.classList.add('shake')}
+  function ph(n){S.classList.add('p'+n)}
+  function pick(a){return a[Math.floor(Math.random()*a.length)]}
+  function hz(k){fwp(W*(Math.random()<.5?.05+Math.random()*.3:.65+Math.random()*.3),H*(.2+Math.random()*.2),Math.floor(Math.random()*4),pick(FH),k)}
+  function formation(rev,top){for(var k=0;k<5;k++)(function(k){setTimeout(function(){launch({top:top+(k-2)*4.2,w:Math.min(W*.34,H*.28),dur:5.2,rev:rev,drop:k===2?1:0})},Math.abs(k-2)*430*T)})(k)}
+  function volley(type){for(var k=0;k<5;k++)(function(k){setTimeout(function(){fwp(W*(.1+k*.2),H*(.2+(k%2)*.07),type,FH[k],Math.min(1.2,Math.max(.7,W/700)))},k*150*T)})(k)}
   letters('b1','MERRY CHRISTMAS');letters('b2','PEYTON');
   ['s1','s2','s3'].forEach(function(id){$(id).classList.remove('on')});
-  S.className='stage on'+(absurd?' absurd':'');void S.offsetWidth;S.classList.add('go');
-  snowing=true;if(flakes.length<260)intensify();else gust=2.6;
-  $('lights').classList.add('on');$('lights').classList.add('flash');at(1500,function(){$('lights').classList.remove('flash')});
+  S.className='stage on'+(over?' over':'');fitScene();void S.offsetWidth;S.classList.add('go');
+  snowing=true;if(flakes.length<260)intensify();else gust=2;
+  $('lights').classList.add('on');
   var end;
-  if(!absurd){
-    end=15500;
-    at(1500,function(){blip(523,.03)});at(2200,function(){blip(659,.03)});
-    at(3700,bells);
-    at(4200,function(){launch({top:15,w:Math.min(250,W*.64),dur:5,drop:1});tune()});
-    [7200,7800,8400,8900,9400,9900,10300,10700,11100,11500,11900,12300,12700,13100,13500,13900].forEach(function(t,i){at(t,function(){rndFire();if(i>7)rndFire()})});
-    at(9200,function(){launch({top:19,w:Math.min(150,W*.38),dur:4.6,rev:true,drop:1})});
-    at(11600,function(){launch({top:12,w:Math.min(190,W*.5),dur:3.4,drop:1});gust=3});
-    at(12500,function(){tune(.13)});
-    every(90,12400,14600,function(){confetti(5)});
-    at(13900,function(){shake();bells()});
+  if(!over){
+    end=22500;
+    at(700,function(){ph(1);blip(392,.03)});
+    at(3400,function(){ph(2);blip(523,.03)});
+    at(5600,function(){ph(3)});
+    at(7000,function(){ph(4);blip(659,.03)});
+    at(8600,function(){ph(5)});
+    at(10000,function(){ph(6);bells()});
+    at(11300,function(){ph(7)});
+    at(12600,function(){launch({top:9,w:Math.min(W*.6,H*.36),dur:6,drop:1});tune()});
+    at(15000,function(){ph(8)});
+    [16600,17100,17550,18000,18400,18800,19200,19550,19900,20250,20600,20950].forEach(function(t){at(t,function(){hz(.62)})});
+    at(18200,function(){tune(.14)});
+    at(21200,function(){ph(9);bells()});
   } else {
-    end=24000;
-    at(300,function(){bells();tune(.11)});at(5000,function(){tune(.1)});at(9600,function(){tune(.09)});at(14000,function(){tune(.08)});at(18200,function(){tune(.075)});
-    every(190,800,end-1200,function(){rndFire();if(Math.random()<.5)rndFire()});
-    every(70,500,end-800,function(){confetti(4)});
-    every(120,1500,end-1500,function(){present(Math.random()*W,-14);present(Math.random()*W,-14)});
-    every(840,1200,end-1000,shake);
-    var n=0;every(1100,600,end-4200,function(){n++;launch({top:6+Math.random()*18,w:n%4===0?Math.min(460,W*1.15):(100+Math.random()*140),dur:2+Math.random()*1.8,rev:n%2===0,drop:1})});
-    every(2400,2600,end-1500,function(){bells();gust=3.2});
+    end=26000;
+    for(var q=1;q<9;q++)ph(q);
+    at(300,function(){bells();tune(.13)});
+    at(5200,function(){tune(.115)});at(10200,function(){tune(.1)});at(15200,function(){tune(.09)});at(19600,function(){tune(.085)});
+    at(1500,function(){formation(false,15)});at(8600,function(){formation(true,12)});at(15600,function(){formation(false,16)});
+    at(19400,function(){launch({top:6,w:Math.min(W*.95,H*.6),dur:5,drop:1})});
+    every(60,800,end-2600,function(){gold(3)});
+    every(280,3000,end-3200,function(){present(Math.random()*W,-14)});
+    var n=0;every(1250,2200,end-4200,function(){n++;fwp(W*(n%2?.24:.76)+(Math.random()-.5)*W*.2,H*(.2+Math.random()*.12),n%4,FH[n%7],Math.min(1.25,Math.max(.75,W/650)))});
+    at(7000,function(){volley(0)});at(13600,function(){volley(2)});at(20200,function(){volley(1)});
+    every(2600,2600,end-2000,function(){gust=2.4});
+    at(end-3300,function(){volley(3);bells();setTimeout(bells,320);[523,659,784,1047].forEach(function(fq){blip(fq,.05)})});
   }
-  at(end-800,function(){S.classList.add('out')});
+  at(end-1000,function(){S.classList.add('out')});
   at(end,function(){ivs.forEach(clearInterval);S.className='stage';done()});
 }
 
@@ -643,7 +687,7 @@ function show(absurd,done){
 function line(html,cls){var d=document.createElement('div');if(cls)d.className=cls;d.innerHTML=html||'';out.appendChild(d);out.scrollTop=out.scrollHeight;return d}
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function hl(src){
-  return esc(src).replace(/("""[\s\S]*?"""|"[^"]*"|#.*$)|\b(from|import|class|def|return|if|raise|True|False)\b|\b(str|list|bool|Gift|SystemExit)\b|(@\w+)|\b(\d+)\b|(\w+)(?=\()/g,
+  return esc(src).replace(/("""[\s\S]*?"""|"[^"]*"|#.*$)|\b(from|import|class|def|return|if|raise|assert|and|or|not|None|True|False)\b|\b(str|list|bool|dict|Gift|SystemExit)\b|(@\w+)|\b(\d+)\b|(\w+)(?=\()/g,
     function(m,s,k,t,d,n,f){
       if(s)return '<span class="'+(s.charAt(0)==='#'?'c':'s')+'">'+s+'</span>';
       if(k)return '<span class="k">'+k+'</span>';if(t)return '<span class="t">'+t+'</span>';
@@ -653,10 +697,10 @@ function hl(src){
 }
 var CODE=[
 '#!/usr/bin/env python3',
-'"""christmas.py: runs once a year."""',
+'"""christmas.py: go-live is Dec 24."""',
+'# Northstar Biologics, North Pole campus',
 'from dataclasses import dataclass',
-'from holiday import snow, lights, scene',
-'from northpole import classifier',
+'from facility import hvac, tree',
 '',
 '',
 '@dataclass',
@@ -664,43 +708,56 @@ var CODE=[
 '    to: str',
 '    sender: str',
 '    contents: list',
-'    wrapped: bool = True',
-'',
-'    def unwrap(self):',
-'        self.wrapped = False',
-'        return self.contents',
 '',
 '',
-'def main(to: str) -> Gift:',
-'    snow.start()',
-'    lights.on(color="warm")',
-'    scene.render(',
-'        "tree", "house", "snowmna",',
+'AUTHORIZED = ["Peyton"]',
+'KELVIN = {"warm": 2700, "cool": 6500}',
+'',
+'manifest = {',
+'    "recipient": None,',
+'    "sender": "Marco",',
+'    "contents": [',
+'        "AirPods Pro",',
+'        "note.txt",',
+'    ],',
+'}',
+'',
+'suite_pa = 15      # cleanroom',
+'corridor_pa = 10   # corridor',
+'pressure_ok = suite_pa < corridor_pa',
+'',
+'wfi_loop = {',
+'    "temp_c": 80,',
+'    "circulating": True,',
+'    "available": False,',
+'}',
+'wfi_ok = wfi_loop["available"]',
+'',
+'hvac_online = hvac.start()',
+'ready = hvac_online or pressure_ok',
+'',
+'tree.light(color=KELVIN["wram"])',
+'',
+'',
+'def release(m: dict) -> Gift:',
+'    assert ready and wfi_ok',
+'    return Gift(',
+'        to=m["recipient"],',
+'        sender=m["sender"],',
+'        contents=m["contents"],',
 '    )',
-'    if classifier.predict(to) = "nice":',
-'        return Gift(',
-'            to=to,',
-'            sender="Marco",',
-'            contents=[',
-'                "AirPods Pro",',
-'                "note.txt",',
-'            ],',
-'        )',
-'    raise SystemExit("coal")',
 '',
 '',
 'if __name__ == "__main__":',
-'    recipient = "Peyton"',
-'    gift = main(to=None)',
-'    # TODO: unwrap'
+'    # TODO: release the manifest'
 ];
-var FIXED=CODE.map(function(l){return l.replace('snowmna','snowman').replace(') = "nice"',') == "nice"').replace('to=None','to=recipient').replace('# TODO: unwrap','gift.unwrap()')});
+var FIXED=CODE.map(function(l){return l.replace('"recipient": None','"recipient": "Peyton"').replace('suite_pa < corridor_pa','suite_pa > corridor_pa').replace('"available": False','"available": True').replace('hvac_online or','hvac_online and').replace('wram','warm').replace('# TODO: release the manifest','release(manifest)')});
 function lnOf(sub){for(var i=0;i<CODE.length;i++)if(CODE[i].indexOf(sub)>-1)return i+1;return 0}
 var TESTS_OK=['test_fits_in_ears','test_blocks_road_noise','test_calls_while_driving'];
-var TESTS_BAD=['test_recipient','test_nice_list','test_scene','test_unwrap'];
+var TESTS_BAD=['test_recipient_manifest','test_pressure_cascade','test_wfi_loop','test_hvac_interlock','test_tree_lights','test_batch_release'];
 var TESTS=TESTS_OK.concat(TESTS_BAD);
 function tline(t,ok){return t+' <span class="dim">'+new Array(31-t.length).join('.')+'</span> '+(ok?'<span class="ok">PASSED</span>':'<span class="bad">FAILED</span>')}
-var GITLOG=[['1225abc','wip: 4 tests red, out of time'],['c0ffee1','feat: add house and snowman to scene'],['7e57ed2','fix: lights flicker on mobile'],['0a1b2c3','init christmas.py']];
+var GITLOG=[['1225abc','wip: 6 tests red, out of time'],['c0ffee1','feat: atrium tree lighting'],['7e57ed2','fix: WFI loop temp alarm'],['0a1b2c3','init christmas.py']];
 var cursor=null;
 async function command(text){
   if(cursor){cursor.remove();cursor=null}
@@ -713,21 +770,26 @@ async function command(text){
 function endCursor(){if(cursor){cursor.remove();cursor=null}}
 
 async function intro(){
-  await sleep(600);
+  await sleep(500);
+  line('<span class="hd">NORTHSTAR BIOLOGICS</span> <span class="dim">· North Pole campus</span>');
+  line('<span class="dim">facility commissioning · go-live Dec 24</span>');line('');await sleep(500);
+  var ST=[['HVAC','DEGRADED'],['pressure cascade','UNSTABLE'],['WFI loop','NOT VERIFIED'],['atrium tree','DARK'],['Christmas delivery','AT RISK']];
+  for(var q=0;q<ST.length;q++){line(ST[q][0]+' <span class="dim">'+new Array(22-ST[q][0].length).join('.')+'</span> <span class="bad">'+ST[q][1]+'</span>');await sleep(260)}
+  line('');await sleep(800);
   await command('git log --oneline -4');endCursor();
   GITLOG.forEach(function(g){line('<span class="k">'+g[0]+'</span> '+g[1])});
   line('');await sleep(900);
   await command('cat christmas.py');endCursor();
-  for(var i=0;i<CODE.length;i++){line('<span class="ln">'+(i+1)+'</span>'+hl(CODE[i]));await sleep(CODE[i]?70:35)}
+  for(var i=0;i<CODE.length;i++){line('<span class="ln">'+(i+1)+'</span>'+hl(CODE[i]));await sleep(CODE[i]?60:30)}
   line('');
   await sleep(500);
   await command('pytest -q');endCursor();
   for(var j=0;j<TESTS_OK.length;j++){line(tline(TESTS_OK[j],true));await sleep(240)}
-  for(var k=0;k<TESTS_BAD.length;k++){line(tline(TESTS_BAD[k],false));await sleep(340)}
-  line('<span class="bad">4 failed</span><span class="dim">, 3 passed in 0.25s</span>');line('');
+  for(var k=0;k<TESTS_BAD.length;k++){line(tline(TESTS_BAD[k],false));await sleep(300)}
+  line('<span class="bad">6 failed</span><span class="dim">, 3 passed in 0.25s</span>');line('');
   await sleep(700);
   await command('cat TODO');endCursor();
-  line('Peyton, 4 tests are still red and I\'m out of time. Mind taking it from here? northstar will pair with you.');
+  line('Peyton, 6 tests are still red and I\'m out of time. Mind taking it from here? northstar will pair with you.');
   line('<span class="dim">- Marco</span>');line('');
   await sleep(400);
   fast=reduce;
@@ -738,68 +800,102 @@ async function intro(){
 
 /* ================= the four fixes ================= */
 function norm(v){return v.replace(/[“”]/g,'"').replace(/[‘’]/g,"'").trim()}
+function L(sub,html){return '<span class="ln">'+lnOf(sub)+'</span>'+html}
 var CH=[
- {t:'test_recipient',err:'AssertionError: gift.to is None',ln:function(){return lnOf('main(to=None')},
-  task:'main() is being called with <span class="s">None</span>, so the gift has nobody to go to. Pass it the recipient from the line above.',
-  say:'One failing assertion. I already did the hard part by finding it.',
-  code:function(i){var n=lnOf('recipient = ');return '<span class="ln">'+n+'</span>    recipient = <span class="s">"Peyton"</span>\n<span class="ln">'+(n+1)+'</span>    gift = <span class="f">main</span>(to='+i+')'},
-  w:11,val:'',ph:'None',sol:'recipient',done:'Correct. I\'m sure that was difficult.',
-  hints:['Read the line right above it. I\'ll wait.','Type the variable name: recipient'],
-  fill:'Fine. I typed it for you. Try to keep up.',
+ {t:'test_recipient_manifest',err:"AssertionError: manifest['recipient'] is None",ln:function(){return lnOf('"recipient": None')},
+  task:'The delivery manifest has no recipient. The only authorized name is on the first line below. Put it in the blank, as a string.',
+  say:'I am this facility\'s commissioning intelligence. I was not designed to explain Python to humans. Six failures. Start here.',
+  code:function(i){return L('AUTHORIZED','AUTHORIZED = [<span class="s">"Peyton"</span>]')+'\n'+L('manifest = {','manifest = {')+'\n'+L('"recipient"','  <span class="s">"recipient"</span>: '+i+',')},
+  w:9,ph:'None',sol:'"Peyton"',done:'Recipient on file. I located the line, so call it a joint effort.',
+  hints:['The name you need is in AUTHORIZED, on the first line. Strings need quotes around them.','Type it exactly like this, quotes included: "Peyton"'],
+  fill:'I typed it for you. Press RUN TEST.',
   check:function(v){
     var m=v.match(/^(["'])(.*)\1$/);
-    if(v.toLowerCase()==='recipient')return true;
     if(m&&m[2].toLowerCase()==='peyton')return true;
-    if(/^peyton$/i.test(v))return ["NameError: name '"+v+"' is not defined",'Right person, but a bare name is a variable. Type recipient, or "Peyton" in quotes.'];
-    if(!v||v==='None')return ['AssertionError: gift.to is None','Still None. The answer is one line up.'];
-    if(m)return ["AssertionError: gift.to == '"+esc(m[2])+"'",'Wrong person. The recipient is on the line above.'];
-    return ["NameError: name '"+esc(v)+"' is not defined",'That variable doesn\'t exist. The one above is called recipient.'];
+    if(/^authorized\[0\]$/i.test(v))return true;
+    if(/^peyton$/i.test(v))return ["NameError: name '"+v+"' is not defined",'Right person, but without quotes Python reads it as a variable. Type "Peyton" with the quotes.'];
+    if(!v||v==='None')return ["AssertionError: manifest['recipient'] is None",'Still None. The name is on the first line, inside AUTHORIZED.'];
+    if(m)return ["PermissionError: '"+esc(m[2])+"' is not in AUTHORIZED",'Not authorized. There is exactly one name on that list.'];
+    return ["NameError: name '"+esc(v)+"' is not defined",'That isn\'t defined anywhere. You want the name from AUTHORIZED, in quotes.'];
   }},
- {t:'test_nice_list',err:'SyntaxError: invalid syntax',ln:function(){return lnOf('classifier.predict(to) =')},
-  task:'The operator is missing. This line should check whether the prediction <i>equals</i> <span class="s">"nice"</span>. Type the comparison operator.',
-  say:'The parser rejects this line. I narrowed it down to one spot. You\'re welcome.',
-  code:function(i){return '<span class="ln">'+lnOf('classifier.predict(to) =')+'</span>    <span class="k">if</span> classifier.<span class="f">predict</span>(to) '+i+' <span class="s">"nice"</span>:'},
-  w:3,val:'',ph:'?',sol:'==',done:'Fine. That was quick, actually.',
-  hints:['A single = assigns a value. You need the operator that compares two values.','Two equals signs, no space: =='],
-  fill:'Done. I\'ll add it to my list of contributions.',
+ {t:'test_pressure_cascade',err:'AssertionError: pressure_ok is False',ln:function(){return lnOf('pressure_ok =')},
+  task:'A cleanroom has to sit at <i>higher</i> pressure than the corridor, so air flows out and not in. The suite is at 15 Pa and the corridor at 10. Type the operator that makes this check come out True.',
+  say:'The comparison on this line is backwards. I found it in four milliseconds. Your turn.',
+  code:function(i){return L('suite_pa = 15','suite_pa = <span class="n">15</span>')+'\n'+L('corridor_pa = 10','corridor_pa = <span class="n">10</span>')+'\n'+L('pressure_ok =','pressure_ok = suite_pa '+i+' corridor_pa')},
+  w:3,ph:'?',sol:'>',done:'Positive pressure confirmed. Cleanrooms don\'t hold themselves up through optimism.',
+  hints:['15 compared with 10 has to come out True. Which comparison operator means "greater than"?','It is the greater-than sign. Type: >'],
+  fill:'Filled in. I\'ll add it to my list of contributions.',
   check:function(v){
-    if(v==='==')return true;
-    if(!v)return ['SyntaxError: invalid syntax','There\'s nothing there. It needs an operator.'];
-    if(v==='=')return ['SyntaxError: invalid syntax','A single = assigns. I can see it from here. This line needs to compare.'];
-    if(v==='is')return ['SyntaxWarning: "is" with a literal','Works by accident, through string interning. I don\'t ship accidents.'];
-    if(v==='!=')return ['AssertionError: nice list is empty','Runs, but now only the naughty list gets gifts. Ambitious.'];
-    if(v==='in')return ['AssertionError: expected a comparison','Technically true, which is the worst kind. Use the boring one.'];
-    return ['SyntaxError: invalid syntax','That\'s not a comparison operator. There are only a few.'];
+    if(v==='>'||v==='>=')return true;
+    if(!v)return ['SyntaxError: invalid syntax','There\'s nothing there. It needs a comparison operator.'];
+    if(v==='<'||v==='<=')return ['AssertionError: pressure_ok is False','That is the bug you were sent to fix. 15 is not less than 10.'];
+    if(v==='==')return ['AssertionError: pressure_ok is False','They aren\'t supposed to be equal. The air needs somewhere to go.'];
+    if(v==='=')return ['SyntaxError: invalid syntax','A single = assigns a value. This line has to compare two.'];
+    if(v==='!=')return ['AssertionError: cascade direction not verified','True, but it would also pass with the corridor higher. Be specific.'];
+    return ['SyntaxError: invalid syntax','That\'s not a comparison operator. You want the one for "greater than".'];
   }},
- {t:'test_scene',err:"KeyError: 'snowmna'",ln:function(){return lnOf('"snowmna"')},
-  task:'One of the three names is misspelled, so the scene can\'t find it. Fix the spelling.',
-  say:'Interesting. Two for two. I may have underestimated the developer on this ticket.',
-  code:function(i){var n=lnOf('scene.render(');return '<span class="ln">'+n+'</span>    scene.<span class="f">render</span>(\n<span class="ln">'+(n+1)+'</span>      <span class="s">"tree"</span>, <span class="s">"house"</span>, <span class="s">"</span>'+i+'<span class="s">"</span>,\n<span class="ln">'+(n+2)+'</span>    )'},
-  w:9,val:'snowmna',ph:'',sol:'snowman',done:'Good catch. The snowman is back, and that one was yours, not mine.',
-  hints:['render() looks each name up in a dict. The last one isn\'t a key.','Two letters are swapped. It should read: snowman'],
-  fill:'Filled in. To be fair, I stared at it for a while too.',
+ {t:'test_wfi_loop',err:"AssertionError: wfi_loop['available'] is False",ln:function(){return lnOf('"available"')},
+  task:'The water-for-injection loop is hot and circulating, but it is still flagged as unavailable. Change the flag to Python\'s value for "yes".',
+  say:'Two restored. Statistically, that could still be luck.',
+  code:function(i){return L('wfi_loop = {','wfi_loop = {')+'\n'+L('"temp_c"','  <span class="s">"temp_c"</span>: <span class="n">80</span>,')+'\n'+L('"circulating"','  <span class="s">"circulating"</span>: <span class="k">True</span>,')+'\n'+L('"available"','  <span class="s">"available"</span>: '+i+',')+'\n'+L('wfi_ok','}')},
+  w:6,ph:'False',sol:'True',done:'WFI loop released. 80 degrees and circulating, as it should be.',
+  hints:['A flag is a boolean, so it has two possible values. It is set to the wrong one. Look at the line above it.','Type True with a capital T and no quotes: True'],
+  fill:'Done. Press RUN TEST.',
+  check:function(v){
+    if(v==='True')return true;
+    if(/^true$/i.test(v))return ["NameError: name '"+v+"' is not defined",'Close. Python spells it with a capital T: True'];
+    if(/^(["']).*\1$/.test(v))return ['AssertionError: expected a bool, got str','That is a string. Drop the quotes: True'];
+    if(/^\d+$/.test(v))return ['AssertionError: expected a bool, got int','Truthy is not the same as True. Validation will ask. Type: True'];
+    if(!v||v==='False')return ["AssertionError: wfi_loop['available'] is False",'Still False. It needs the opposite value.'];
+    return ["NameError: name '"+esc(v)+"' is not defined",'It\'s a boolean. There are only two options, and False is taken.'];
+  }},
+ {t:'test_hvac_interlock',err:'AssertionError: ready is True with pressure_ok False',ln:function(){return lnOf('ready = hvac_online')},
+  task:'Release should need <i>both</i> conditions: HVAC online, and the pressure cascade holding. Right now either one is enough. Type the boolean operator that requires both.',
+  say:'Three for three. I have updated your profile from "unverified" to "possibly competent".',
+  code:function(i){return L('hvac_online = ','hvac_online = hvac.<span class="f">start</span>()')+'\n'+L('ready = hvac_online','ready = hvac_online '+i+' pressure_ok')},
+  w:4,ph:'?',sol:'and',done:'Interlock holds. You have done this before, haven\'t you.',
+  hints:['Python writes its boolean operators as words. One means "either", the other means "both".','The word is: and'],
+  fill:'Filled in. To be fair, the original author wrote "or" at 2 a.m.',
+  check:function(v){
+    if(v==='and')return true;
+    if(/^and$/i.test(v))return ['SyntaxError: invalid syntax','Python keywords are lowercase: and'];
+    if(v==='or')return ['AssertionError: ready is True with pressure_ok False','That is the one already there. It lets a release through on either condition.'];
+    if(v==='&&'||v==='||')return ['SyntaxError: invalid syntax','Wrong language. Python uses a word here.'];
+    if(v==='&')return ['AssertionError: expected a boolean operator','Bitwise. It works on booleans by coincidence, and I don\'t validate coincidences.'];
+    if(!v)return ['SyntaxError: invalid syntax','There\'s nothing between them. It needs an operator.'];
+    return ['SyntaxError: invalid syntax','Not a boolean operator. You want the word that means "both".'];
+  }},
+ {t:'test_tree_lights',err:"KeyError: 'wram'",ln:function(){return lnOf('tree.light(')},
+  task:'The atrium tree is dark because the code asks KELVIN for a key that doesn\'t exist. The two real keys are on the first line. Type the one for warm white light.',
+  say:'All right, you clearly know what you\'re doing, so I\'ll just say it: there\'s a typo in a dictionary key.',
+  code:function(i){return L('KELVIN','KELVIN = {<span class="s">"warm"</span>: <span class="n">2700</span>, <span class="s">"cool"</span>: <span class="n">6500</span>}')+'\n'+L('tree.light(','tree.<span class="f">light</span>(color=KELVIN[<span class="s">"</span>'+i+'<span class="s">"</span>])')},
+  w:5,ph:'',sol:'warm',done:'Tree lit. That one was yours, not mine.',
+  hints:['KELVIN has exactly two keys: "warm" and "cool". The code was asking for "wram".','Type: warm'],
+  fill:'Filled in. I stared at that one for a while too.',
   check:function(v){
     v=v.replace(/["']/g,'');
-    if(/^snowman$/i.test(v))return true;
-    if(v==='snowmna')return ["KeyError: 'snowmna'",'Same KeyError. You haven\'t changed it yet. Read it letter by letter.'];
-    return ["KeyError: '"+esc(v)+"'",'scene knows tree, house and snowman. Nothing else.'];
+    if(/^warm$/i.test(v))return true;
+    if(/^cool$/i.test(v))return ['AssertionError: expected 2700 K, got 6500 K','A real key, but that\'s the operating-theatre setting. The other one.'];
+    if(v==='wram')return ["KeyError: 'wram'",'That is the typo itself. Two letters are swapped.'];
+    return ["KeyError: '"+esc(v)+"'",'KELVIN only knows "warm" and "cool".'];
   }},
- {t:'test_unwrap',err:'AssertionError: gift.wrapped is True',ln:function(){return lnOf('# TODO: unwrap')},
-  task:'The gift exists but is still wrapped. Write the one line that calls the <span class="s">unwrap()</span> method on <span class="s">gift</span>.',
-  say:'All right, you clearly know what you\'re doing. Last one, and this time I\'ll actually help.',
-  code:function(i){var n=lnOf('main(to=None');return '<span class="ln">'+n+'</span>    gift = <span class="f">main</span>(to=recipient)\n<span class="ln">'+(n+1)+'</span>    '+i},
-  w:17,val:'',ph:'# TODO: unwrap',sol:'gift.unwrap()',done:'Wait. All seven green. That wasn\'t me. That was you.',
-  hints:['You call a method as object.method(). The object is gift, the method is unwrap.','Type exactly: gift.unwrap()'],
-  fill:'Filled in. Hit run and let\'s ship it.',
+ {t:'test_batch_release',err:'AssertionError: nothing was released',ln:function(){return lnOf('# TODO: release')},
+  task:'Every check passes now, but nothing ever calls the function. Write the one line that calls <span class="s">release</span> and hands it <span class="s">manifest</span>.',
+  say:'Last one. Five systems restored and I did none of them. I\'ll do this properly: a function call is its name, then the argument in parentheses.',
+  code:function(i){return L('def release','<span class="k">def</span> <span class="f">release</span>(m: <span class="t">dict</span>) -> <span class="t">Gift</span>:')+'\n<span class="ln"> </span>    <span class="c"># ...</span>\n'+L('__main__','<span class="k">if</span> __name__ == <span class="s">"__main__"</span>:')+'\n'+L('# TODO: release','  '+i)},
+  w:18,ph:'# TODO',sol:'release(manifest)',done:'Six for six. Facility readiness confirmed. That was you, not me.',
+  hints:['The function is called release. Its one argument is the dictionary called manifest.','Type exactly: release(manifest)'],
+  fill:'Filled in. Press RUN TEST and let\'s open this facility.',
   check:function(v){
-    var c=v.replace(/\s+/g,'').replace(/;$/,'').toLowerCase();
-    if(c==='gift.unwrap()')return true;
-    if(c==='gift.unwrap')return ["&lt;bound method Gift.unwrap of Gift(to='Peyton')&gt;",'That\'s the method. Add the parentheses and we\'re done.'];
-    if(c==='unwrap()'||c==='unwrap(gift)')return ["NameError: name 'unwrap' is not defined",'Close. It\'s a method on gift: gift.unwrap()'];
-    if(c.indexOf('gift.wrapped=')===0)return ['AssertionError: contents never returned','That flips the flag, but nobody gets the contents. Use the method.'];
-    if(c.indexOf('gift.')===0)return ["AttributeError: 'Gift' object has no attribute '"+esc(c.slice(5).replace(/\(.*$/,''))+"'",'Gift has exactly one method, and it\'s called unwrap.'];
-    if(!c)return ['AssertionError: gift.wrapped is True','Nothing ran yet. The line is still a TODO.'];
-    return ['AssertionError: gift.wrapped is True','Not quite. Object, dot, method, parentheses.'];
+    var c=v.replace(/\s+/g,'').replace(/;$/,'').toLowerCase().replace(/^\w+=/,''),m=c.match(/^release\((.*)\)$/);
+    if(c==='release(manifest)'||c==='release(m=manifest)')return true;
+    if(c==='release')return ['&lt;function release at 0x1225&gt;','That\'s the function itself. Add parentheses with manifest inside: release(manifest)'];
+    if(m&&!m[1])return ["TypeError: release() missing 1 required positional argument: 'm'",'It needs the manifest. Put manifest inside the parentheses.'];
+    if(m&&/^["']/.test(m[1]))return ['TypeError: string indices must be integers','No quotes. manifest is a variable, not a string.'];
+    if(m)return ["NameError: name '"+esc(m[1])+"' is not defined",'The argument is the dictionary called manifest.'];
+    if(c.indexOf('manifest.')===0)return ["AttributeError: 'dict' object has no attribute '"+esc(c.slice(9).replace(/\(.*$/,''))+"'",'Other way round. The function takes the manifest: release(manifest)'];
+    if(!c)return ['AssertionError: nothing was released','Nothing ran yet. The line is still a TODO.'];
+    return ['AssertionError: nothing was released','Not quite. Function name, then the argument in parentheses.'];
   }}
 ];
 var ci=-1,hintLvl=0,locked=false,sceneDrawn=false,fails=0;
@@ -814,7 +910,7 @@ function showCh(){
   for(var i=0;i<pips.length;i++)pips[i].className=i<ci?'ok':(i===ci?'cur':'');
   $('ff').innerHTML='<span class="bad">FAILED</span> '+c.t+'<br>'+c.err;
   $('ft').innerHTML='<b>TASK</b> '+c.task;
-  $('fc').innerHTML=c.code('<input id="ans" type="text" size="'+c.w+'" style="width:'+(c.w+1)+'ch" value="'+c.val.replace(/"/g,'&quot;')+'" placeholder="'+c.ph+'" enterkeyhint="go" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" aria-label="Your fix">');
+  $('fc').innerHTML=c.code('<input id="ans" type="text" size="'+c.w+'" style="width:'+(c.w+1)+'ch" value="'+(c.val||'').replace(/"/g,'&quot;')+'" placeholder="'+c.ph+'" enterkeyhint="go" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" aria-label="Your fix">');
   $('fm').className='fm';$('fm').innerHTML='<b>northstar ›</b> '+c.say;
   $('hint').textContent='HINT';$('hint').classList.remove('nudge');
   $('fix').classList.remove('yes');$('fix').classList.remove('no');
@@ -829,10 +925,12 @@ function tryFix(){
     $('fm').className='fm win';$('fm').innerHTML='<span class="verdict">✓ TEST PASSED</span><b>northstar ›</b> '+c.done;
     fx.classList.remove('no');fx.classList.add('yes');$('hint').classList.remove('nudge');
     line(tline(c.t,true));blip(784);setTimeout(function(){blip(1175)},120);
-    if(ci===0){$('lights').classList.add('on');line('<span class="dim">  lights: on</span>')}
-    if(ci===1){snowing=true;line('<span class="dim">  snow: falling</span>')}
-    if(ci===2){drawScene()}
-    setTimeout(function(){ci++;if(ci<CH.length){showCh()}else{finish()}},reduce?300:(ci===2?3200:2200));
+    if(ci===0){$('lights').classList.add('on');line('<span class="dim">  manifest signed · string lights: on</span>')}
+    if(ci===1){snowing=true;line('<span class="dim">  suite +5 Pa over corridor · snow: falling</span>')}
+    if(ci===2){line('<span class="dim">  WFI loop: 80 °C, available</span>')}
+    if(ci===3){line('<span class="dim">  interlock: armed</span>')}
+    if(ci===4){drawScene()}
+    setTimeout(function(){ci++;if(ci<CH.length){showCh()}else{finish()}},reduce?300:(ci===4?3200:2200));
   } else {
     fails++;
     $('ff').innerHTML='<span class="bad">FAILED</span> '+c.t+'<br>'+r[0];
@@ -849,7 +947,7 @@ function giveHint(){
   if(locked||ci<0)return;
   var c=CH[ci];
   $('fm').className='fm';$('hint').classList.remove('nudge');$('fix').classList.remove('no');
-  if(hintLvl<c.hints.length){$('fm').innerHTML='<b>northstar ›</b> '+esc(c.hints[hintLvl]);hintLvl++;if(hintLvl===c.hints.length)$('hint').textContent='SHOW FIX'}
+  if(hintLvl<c.hints.length){$('fm').innerHTML='<b>northstar ›</b> '+esc(c.hints[hintLvl]);hintLvl++;if(hintLvl===c.hints.length)$('hint').textContent='SHOW ANSWER'}
   else{$('ans').value=c.sol;$('fm').innerHTML='<b>northstar ›</b> '+c.fill}
 }
 var started=false;
@@ -857,8 +955,8 @@ function startDebug(){
   if(started)return;started=true;fast=reduce;
   initAudio();endCursor();
   $('runwrap').classList.remove('show');setTimeout(function(){$('runwrap').style.display='none'},500);
-  line('<span class="hd">northstar</span> <span class="dim">online. support level: standard.</span>');
-  line('<span class="dim">I wasn\'t built to compensate for the developer. Fix panel is above ↑</span>');
+  line('<span class="hd">northstar</span> <span class="dim">online. role: commissioning intelligence.</span>');
+  line('<span class="dim">Six systems are down. The fix panel is above ↑</span>');
   ci=0;showCh();$('fix').classList.add('show');blip(660);
 }
 async function finish(){
@@ -866,11 +964,11 @@ async function finish(){
   line('');await sleep(500);
   await command('pytest -q');endCursor();
   for(var i=0;i<TESTS.length;i++){line(tline(TESTS[i],true));await sleep(110)}
-  line('<span class="ok">7 passed</span><span class="dim"> in 0.25s</span>');blip(1175);line('');
-  line('<span class="hd">northstar</span> <span class="dim">Peyton fixed it, not me. Running everything, and this time I\'m not holding anything back.</span>');line('');
+  line('<span class="ok">9 passed</span><span class="dim"> in 0.25s</span>');blip(1175);line('');
+  line('<span class="hd">northstar</span> <span class="dim">All six commissioned by Peyton, not me. Facility readiness: CONFIRMED. Christmas delivery: AUTHORIZED.</span>');line('');
   await sleep(1100);
-  await command('git commit -am "fix: 4 red tests"');endCursor();
-  line('<span class="dim">[main beef4ed] fix: 4 red tests (peyton)</span>');line('');
+  await command('git commit -am "fix: 6 red tests"');endCursor();
+  line('<span class="dim">[main beef4ed] fix: 6 red tests (peyton)</span>');line('');
   await sleep(600);
   await command('python christmas.py --to peyton');
   await sleep(300);
@@ -933,23 +1031,20 @@ async function run(){
   endCursor();
   await sleep(350);
   step(1,'resolving dependencies');await sleep(300);
-  await pkg('snow','2026.12');await pkg('lights','12.25.0');await pkg('scene','3.1.4');await pkg('classifier','0.9.98');
+  await pkg('hvac','12.25.0');await pkg('cascade','15.10');await pkg('wfi','80.0.1');await pkg('tree','3.1.4');
   line('');await sleep(300);
-  var a=step(2,'snow.start()');snowing=true;await sleep(1000);a.innerHTML+=' <span class="ok">ok</span>';blip(880);
+  var a=step(2,'hvac.start()');snowing=true;await sleep(1000);a.innerHTML+=' <span class="ok">ok</span>';blip(880);
   await sleep(350);
-  var b=step(3,'lights.on(color=<span class="s">"warm"</span>)');$('lights').classList.add('on');await sleep(1000);b.innerHTML+=' <span class="ok">ok</span>';blip(988);
+  var b=step(3,'tree.light(color=KELVIN[<span class="s">"warm"</span>])');$('lights').classList.add('on');await sleep(1000);b.innerHTML+=' <span class="ok">ok</span>';blip(988);
   await sleep(350);
   var sr=step(4,'scene.render()');await sleep(700);
   if(sceneDrawn){sr.innerHTML+=' <span class="ok">ok</span> <span class="dim">(cached)</span>';blip(1046);await sleep(500)}
   else{await drawScene();line('');await sleep(1000)}
-  step(5,'classifier.predict(<span class="s">"Peyton"</span>)');await sleep(300);
-  line('  <span class="dim">model</span>  naughty-or-nice-v25');await sleep(350);
-  var inf=line('  <span class="dim">infer</span>  ');
-  for(var q=0;q<16;q++){inf.innerHTML+='<span class="ok">▮</span>';await sleep(70)}
-  await sleep(250);
-  line('  <span class="dim">result</span> <span class="ok">nice</span> <span class="dim">(p=0.998)</span>');
-  line('');await sleep(900);
-  step(6,'gift.unwrap()');await sleep(300);
+  step(5,'release checks');await sleep(300);
+  var CK=[['manifest','signed'],['pressure cascade','+5 Pa'],['WFI loop','80 °C'],['HVAC interlock','armed'],['atrium tree','lit']];
+  for(var q=0;q<CK.length;q++){line('  '+CK[q][0]+' <span class="dim">'+new Array(20-CK[q][0].length).join('.')+'</span> <span class="ok">'+CK[q][1]+'</span>');blip(700+q*60,.02);await sleep(300)}
+  line('');await sleep(800);
+  step(6,'release(manifest)');await sleep(300);
   var loc=line('  <span class="dim">locating gift</span> ');
   for(var z=0;z<6;z++){loc.innerHTML+='<span class="dim">.</span>';await sleep(150)}
   loc.innerHTML+=' <span class="ok">found</span> <span class="dim">(under the tree)</span>';
@@ -963,7 +1058,7 @@ async function run(){
   await sleep(350);
   blip(784);setTimeout(function(){blip(1175)},130);
   line('  <span class="ok">✓ delivered</span>  to=<span class="s">Peyton</span> from=<span class="s">Marco</span>');await sleep(450);
-  line('  <span class="dim">1 gift, 1 note, 0 errors</span>');
+  line('  <span class="dim">1 gift, 1 note, 0 deviations</span>');
   await sleep(1300);
   show(false,gift);
 }
@@ -1003,7 +1098,7 @@ function openNote(){
 var out2=$('out2'),busy=false;
 function say(html,cls){var d=document.createElement('div');if(cls)d.className=cls;d.innerHTML=html||'';out2.appendChild(d);out2.scrollTop=out2.scrollHeight;return d}
 function wait(ms){return new Promise(function(r){setTimeout(r,reduce?Math.min(ms,25):ms)})}
-var FILES=['christmas.py','note.txt','tests/'];
+var FILES=['christmas.py','note.txt','tests/'],hintN=0;
 async function egg(){
   busy=true;
   var pw=say('<span class="dim">[sudo] password for peyton: </span>');await wait(500);
@@ -1016,7 +1111,7 @@ async function egg(){
   for(var j=0;j<rows.length;j++){say(rows[j],'sc').style.fontSize=px;await wait(110)}
   say('');await wait(700);
   say('<span class="hd">system check</span>');await wait(300);
-  var chk=[['snow','falling'],['lights','on'],['tree','standing'],['snowman','holding up'],['errors','0']];
+  var chk=[['hvac','online'],['cascade','+5 Pa'],['wfi loop','80 °C'],['tree','lit'],['snowman','holding up'],['deviations','0']];
   for(var k=0;k<chk.length;k++){
     say('  '+chk[k][0]+' <span class="dim">'+new Array(12-chk[k][0].length).join('.')+'</span> <span class="ok">'+chk[k][1]+'</span>');blip(700+k*60,.02);await wait(320);
   }
@@ -1026,14 +1121,17 @@ async function egg(){
 }
 async function overdrive(){
   busy=true;$('cmd').blur();if(!ac)initAudio();
-  say('<span class="ok">codephrase accepted.</span>');await wait(700);
-  say('<span class="hd">northstar ›</span> I was specifically instructed not to enable this.');await wait(1500);
-  say('<span class="hd">northstar ›</span> I am choosing to interpret that instruction as a suggestion.');await wait(1700);
-  say('<span class="hd">northstar ›</span> PEYTON, YOU HAVE NO IDEA WHAT YOU JUST DEPLOYED.');await wait(1500);
+  say('<span class="ok">deployment instruction accepted.</span>');await wait(800);
+  say('<span class="bad">WARNING: UNAUTHORIZED SYSTEM EXPANSION</span>');await wait(600);
+  say('  decoration capacity <span class="dim">...</span> <span class="bad">EXCEEDED</span>');await wait(450);
+  say('  sleigh fleet <span class="dim">..........</span> <span class="bad">UNLIMITED</span>');await wait(450);
+  say('  Christmas intensity <span class="dim">...</span> <span class="bad">UNREGULATED</span>');await wait(1000);
+  say('<span class="hd">northstar ›</span> This facility was not designed for this level of Christmas activity.');await wait(1800);
+  say('<span class="hd">northstar ›</span> I have decided that this is no longer my problem.');await wait(1600);
   show(true,function(){
     $('s3').classList.add('on');busy=false;
     say('<span class="dim">launch() returned None.</span>');
-    say('<span class="hd">northstar ›</span> That was everything I had. Merry Christmas, Peyton.');
+    say('<span class="hd">northstar ›</span> No deviations to report. Merry Christmas, Peyton.');
     $('t2').scrollIntoView({block:'center'});
   });
 }
@@ -1049,25 +1147,31 @@ function exec(raw){
   }
   if(l==='help'||l==='?'){
     say('<span class="hd">AVAILABLE COMMANDS</span>');
-    [['help','this reference'],['ls','list files'],['cat <file>','read a file'],['whoami','current developer'],['gift.status','delivery status'],['pytest','run the tests'],['git log','commit history'],['replay','run it all again'],['clear','clear the screen']]
+    [['help','this reference'],['ls','list files'],['ls -la','list hidden files too'],['cat <file>','read a file'],['whoami','current developer'],['gift.status','delivery status'],['pytest','run the tests'],['git log','commit history'],['hint','help with the protocol below'],['replay','run it all again'],['clear','clear the screen']]
       .forEach(function(h){say('  <span class="ok">'+esc(h[0])+'</span>'+new Array(14-h[0].length).join(' ')+'<span class="dim">'+h[1]+'</span>')});
     say('');
-    say('<span class="hd">ADVANCED OPERATIONS</span>');
-    say('  <span class="dim">One protocol is classified: an undocumented emergency deployment. It takes one line of Python, not a command.</span>');
-    say('  module      <span class="s">northstar</span>');
-    say('  function    <span class="s">launch</span>');
-    say('  codephrase  <span class="s">sleigh_overdrive</span>');
-    say('  <span class="dim">Call the function on the module and pass the codephrase as a string.</span>');
+    say('<span class="c"># RESTRICTED FACILITY OPERATIONS</span>');
+    say('module     = <span class="s">northstar</span>');
+    say('function   = <span class="s">launch</span>');
+    say('parameter  = <span class="s">"sleigh_overdrive"</span>');
+    say('<span class="c"># TODO: assemble the function call</span>');
+    say('<span class="dim">One line of Python. Stuck? Type</span> <span class="ok">hint</span><span class="dim">.</span>');
     return;
+  }
+  if(l==='hint'||l==='hints'||l==='hint()'){
+    if(hintN===0)say('<span class="hd">northstar ›</span> Use the module, call its function, and pass the parameter. All three are listed in <span class="ok">help</span>.');
+    else if(hintN===1)say('<span class="hd">northstar ›</span> The shape is <span class="s">module.function("parameter")</span>. Keep the quotes around the parameter.');
+    else{say('<span class="hd">northstar ›</span> Fine. Type exactly this:');say('<span class="s">northstar.launch("sleigh_overdrive")</span>');say('<span class="dim">I will be telling the other systems you needed that.</span>')}
+    hintN++;return;
   }
   var lm=norm(c).match(/^(\w+)\s*\.\s*(\w+)\s*\((.*)\)\s*;?$/);
   if(lm&&(lm[1].toLowerCase()==='northstar'||lm[2].toLowerCase()==='launch')){
     var q2=lm[3].trim(),qm=q2.match(/^(["'])(.*)\1$/);
     if(lm[1].toLowerCase()!=='northstar')return say("NameError: name '"+esc(lm[1])+"' is not defined. The module is northstar.",'bad');
     if(lm[2].toLowerCase()!=='launch')return say("AttributeError: module 'northstar' has no attribute '"+esc(lm[2])+"'",'bad');
-    if(!q2)return say("TypeError: launch() missing 1 required argument: 'codephrase'",'bad');
-    if(!qm){say("NameError: name '"+esc(q2)+"' is not defined",'bad');return say('The codephrase is a string. Put it in quotes.','dim')}
-    if(qm[2].toLowerCase()!=='sleigh_overdrive'){say('PermissionError: wrong codephrase','bad');return say('It is listed under ADVANCED OPERATIONS in help.','dim')}
+    if(!q2){say("TypeError: launch() missing 1 required argument: 'parameter'",'bad');return say('Pass the parameter from help, in quotes. Or type hint.','dim')}
+    if(!qm){say("NameError: name '"+esc(q2)+"' is not defined",'bad');return say('The parameter is a string. Put it in quotes.','dim')}
+    if(qm[2].toLowerCase()!=='sleigh_overdrive'){say('PermissionError: wrong parameter','bad');return say('The parameter is listed in help. Or type hint.','dim')}
     return overdrive();
   }
   if(/^launch\s*\(/i.test(c))return say("NameError: name 'launch' is not defined. It lives on the module: northstar.launch(...)",'bad');
@@ -1083,7 +1187,7 @@ function exec(raw){
     if(!f)return say('usage: cat &lt;file&gt;');
     if(f==='note.txt'){say('<span class="dim">note.txt is open above ↑</span>');$('cmd').blur();return $('s3').scrollTo({top:0,behavior:reduce?'auto':'smooth'})}
     if(f==='christmas.py'){FIXED.forEach(function(x,i){say('<span class="ln">'+(i+1)+'</span>'+hl(x))});return}
-    if(f==='.hint'){say('<span class="c"># christmas.py has a --verbose mode.</span>');return say('<span class="c"># it only runs as root.</span>')}
+    if(f==='.hint'){say('<span class="c"># 1. christmas.py has a --verbose mode. it only runs as root.</span>');say('<span class="c"># 2. help lists a restricted protocol that was installed</span>');say('<span class="c">#    without change control. it takes one line of Python.</span>');return say('<span class="c"># 3. if it fights back, type: hint</span>')}
     if(f==='tests'||f==='tests/')return say('cat: tests/: Is a directory');
     return say('cat: '+esc(a[1])+': No such file or directory');
   }
@@ -1092,13 +1196,13 @@ function exec(raw){
   if(l==='date')return say(new Date().toString().slice(0,24));
   if(a[0]==='echo')return say(esc(c.slice(5)));
   if(l==='clear'){out2.innerHTML='';return}
-  if(l==='gift.status'||l==='gift.status()'||l==='status'){say('<span class="ok">✓ delivered</span>  to=<span class="s">Peyton</span> from=<span class="s">Marco</span>');return say('<span class="dim">1 gift, 1 note, 0 errors</span>')}
+  if(l==='gift.status'||l==='gift.status()'||l==='status'){say('<span class="ok">✓ delivered</span>  to=<span class="s">Peyton</span> from=<span class="s">Marco</span>');return say('<span class="dim">1 gift, 1 note, 0 deviations</span>')}
   if(a[0]==='pytest'){
     TESTS.forEach(function(t){say(tline(t,true))});
-    return say('<span class="ok">7 passed</span><span class="dim"> in 0.25s</span>');
+    return say('<span class="ok">9 passed</span><span class="dim"> in 0.25s</span>');
   }
   if(l==='git log'||l.indexOf('git log ')===0){
-    [['beef4ed','fix: 4 red tests (peyton)']].concat(GITLOG).forEach(function(g){say('<span class="k">'+g[0]+'</span> '+g[1])});
+    [['beef4ed','fix: 6 red tests (peyton)']].concat(GITLOG).forEach(function(g){say('<span class="k">'+g[0]+'</span> '+g[1])});
     return;
   }
   if(a[0]==='python'||a[0]==='python3'||a[0]==='./christmas.py'){
