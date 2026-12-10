@@ -49,7 +49,7 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 .bar{flex:none;height:34px;display:flex;align-items:center;gap:6px;padding:0 12px;background:#0e2119;border-bottom:1px solid var(--line)}
 .bar b{width:10px;height:10px;border-radius:50%;background:#c9695d}
 .bar b:nth-child(2){background:#d6b45f}.bar b:nth-child(3){background:#6fae7f}
-.bar span{flex:1;text-align:center;font-size:11px;color:var(--dim);margin-right:42px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar span{flex:1;text-align:center;font-size:11px;color:var(--dim);margin-left:34px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .out{flex:1;min-height:0;overflow-y:auto;padding:12px 12px 16px;font-size:12px;line-height:1.55;scrollbar-width:none}
 .out::-webkit-scrollbar{display:none}
 .out div{white-space:pre-wrap;word-break:break-word;min-height:1.55em}
@@ -136,7 +136,20 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 .paper p.sig span{display:block;font:italic 38px/1.15 "Snell Roundhand","Savoye LET","Apple Chancery",cursive,var(--serif);color:#1d3526;margin-top:4px}
 .paper>*{opacity:0;transform:translateY(12px);transition:opacity .9s ease,transform .9s ease}
 #s3.read .paper>*{opacity:1;transform:none}
-.after{max-width:560px;margin:22px auto 30px;text-align:center}
+.after{max-width:560px;margin:22px auto 30px;text-align:center;opacity:0;transition:opacity 1.2s ease}
+#s3.read .after{opacity:1}
+.report{border:3px double #3d6650;border-radius:4px;padding:14px 16px 12px;text-align:left;font-size:12px;line-height:1.9;color:var(--text);background:rgba(8,20,15,.75)}
+.report h3{margin:0 0 8px;padding-bottom:8px;border-bottom:1px solid #2a4838;text-align:center;font:600 12px var(--mono);letter-spacing:.22em;color:var(--gold)}
+.report div{display:flex}.report dt{width:9.5em;color:var(--dim)}.report dd{margin:0}
+.report .okc{color:var(--green);font-weight:600}
+.t2{display:block;flex:none;margin:16px 0 18px;text-align:left}
+.t2 .out{max-height:44vh;max-height:44dvh;padding-bottom:8px}
+.inrow{display:flex;align-items:center;gap:8px;margin:0;padding:6px 12px 12px;font-size:16px}
+.inrow label{color:var(--green);white-space:nowrap}
+.inrow input{flex:1;min-width:0;background:none;border:0;outline:0;color:#f1f6f2;font:16px var(--mono);padding:4px 0;caret-color:var(--green);border-radius:0}
+.inrow input::placeholder{color:#3f5c4c}
+.snd{flex:none;width:42px;height:30px;margin-right:-8px;background:none;border:0;color:var(--dim);font:15px var(--mono);cursor:pointer;position:relative}
+.snd.off{opacity:.45}.snd.off:after{content:"";position:absolute;left:12px;right:12px;top:50%;height:1.5px;background:currentColor;transform:rotate(-35deg)}
 .again{background:none;border:1px solid #3d6650;color:#a9cdb6;border-radius:8px;padding:13px 20px;font:12px var(--mono);letter-spacing:.1em;cursor:pointer}
 .again:active{background:#11281c}
 .exit{margin-top:18px;font-size:11px;color:#4f6d5c}
@@ -153,7 +166,7 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 <!-- STAGE 1 -->
 <section class="stage on" id="s1">
   <div class="term">
-    <div class="bar"><b></b><b></b><b></b><span>marco@macbook: ~/peyton</span></div>
+    <div class="bar"><b></b><b></b><b></b><span>marco@macbook: ~/peyton</span><button class="snd" type="button" aria-label="Toggle sound" title="Sound">♪</button></div>
     <div class="out" id="out" aria-live="off"></div>
   </div>
   <div class="runwrap" id="runwrap">
@@ -255,9 +268,22 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
     <p>Wishing you and your family a wonderful Christmas and an amazing year ahead!</p>
     <p class="sig">Your friend,<span>Marco</span></p>
   </article>
-  <div class="after">
+  <div class="after" id="after">
+    <dl class="report">
+      <h3>BUILD COMPLETE</h3>
+      <div><dt>Recipient</dt><dd>Peyton</dd></div>
+      <div><dt>Sender</dt><dd>Marco</dd></div>
+      <div><dt>Note</dt><dd>delivered</dd></div>
+      <div><dt>Tests</dt><dd>5 passed</dd></div>
+      <div><dt>Errors</dt><dd>0</dd></div>
+      <div><dt>Build status</dt><dd class="okc">SUCCESS</dd></div>
+    </dl>
+    <div class="term t2">
+      <div class="bar"><b></b><b></b><b></b><span>peyton@christmas: ~</span><button class="snd" type="button" aria-label="Toggle sound" title="Sound">♪</button></div>
+      <div class="out" id="out2"><div>Process completed successfully.</div><div class="dim">This terminal is live. Type <span class="ok">help</span>.</div></div>
+      <form class="inrow" id="form" autocomplete="off"><label for="cmd">~ $</label><input id="cmd" type="text" inputmode="text" enterkeyhint="go" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="help" aria-label="Terminal command"></form>
+    </div>
     <button class="again" id="again" type="button">↺ run it again</button>
-    <div class="exit">Process finished with exit code 0</div>
   </div>
 </section>
 
@@ -312,10 +338,16 @@ function buildLights(){
 }
 
 /* ================= sound: a few soft bells when the box opens ================= */
-var ac=null;
+var ac=null,soundOn=true;
 function initAudio(){try{var A=window.AudioContext||window.webkitAudioContext;if(A){ac=new A();if(ac.state==='suspended')ac.resume()}}catch(e){ac=null}}
+function blip(f,v){
+  if(!ac||!soundOn)return;
+  try{var t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v||.035,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+.22);
+    o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.25)}catch(e){}
+}
 function bells(){
-  if(!ac)return;
+  if(!ac||!soundOn)return;
   try{[1046.5,1318.5,1568,2093,2637].forEach(function(f,i){
     var t=ac.currentTime+i*.085,o=ac.createOscillator(),g=ac.createGain();
     o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.07,t+.01);
@@ -460,7 +492,7 @@ async function pkg(name,ver){
     d.innerHTML='  '+name+'<span class="dim">=='+ver+'</span> '+new Array(22-name.length-ver.length).join(' ')+'<span class="ok">'+new Array(p+1).join('━')+'</span><span class="dim">'+new Array(11-p).join('━')+'</span>';
     await sleep(38);
   }
-  d.innerHTML+=' <span class="ok">✓</span>';await sleep(120);
+  d.innerHTML+=' <span class="ok">✓</span>';blip(660,.02);await sleep(120);
 }
 
 var running=false;
@@ -472,9 +504,9 @@ async function run(){
   step(1,'resolving dependencies');await sleep(300);
   await pkg('snow','2026.12');await pkg('lights','12.25.0');await pkg('scene','3.1.4');await pkg('classifier','0.9.98');
   line('');await sleep(300);
-  var a=step(2,'snow.start()');snowing=true;await sleep(1000);a.innerHTML+=' <span class="ok">ok</span>';
+  var a=step(2,'snow.start()');snowing=true;await sleep(1000);a.innerHTML+=' <span class="ok">ok</span>';blip(880);
   await sleep(350);
-  var b=step(3,'lights.on(color=<span class="s">"warm"</span>)');$('lights').classList.add('on');await sleep(1000);b.innerHTML+=' <span class="ok">ok</span>';
+  var b=step(3,'lights.on(color=<span class="s">"warm"</span>)');$('lights').classList.add('on');await sleep(1000);b.innerHTML+=' <span class="ok">ok</span>';blip(988);
   await sleep(350);
   step(4,'scene.render()');await sleep(350);
   var rows=buildScene(),fs=parseFloat(getComputedStyle(out).fontSize),fit=(out.clientWidth-26)/(40*.602);
@@ -500,6 +532,7 @@ async function run(){
     await sleep(55+(p>14?40:0));
   }
   await sleep(350);
+  blip(784);setTimeout(function(){blip(1175)},130);
   line('  <span class="ok">✓ delivered</span>  to=<span class="s">Peyton</span> from=<span class="s">Marco</span>');await sleep(450);
   line('  <span class="dim">1 gift, 1 note, 0 errors</span>');
   await sleep(1300);
@@ -533,9 +566,103 @@ function openNote(){
     $('s2').classList.remove('on');var s3=$('s3');s3.scrollTop=0;s3.classList.add('on');
     var kids=$('paper').children;
     for(var i=0;i<kids.length;i++)kids[i].style.transitionDelay=(reduce?0:.5+i*.55)+'s';
+    $('after').style.transitionDelay=(reduce?0:.5+kids.length*.55)+'s';
     requestAnimationFrame(function(){requestAnimationFrame(function(){s3.classList.add('read')})});
   },450);
 }
+
+/* ================= live terminal after the letter ================= */
+var out2=$('out2'),busy=false;
+function say(html,cls){var d=document.createElement('div');if(cls)d.className=cls;d.innerHTML=html||'';out2.appendChild(d);out2.scrollTop=out2.scrollHeight;return d}
+function wait(ms){return new Promise(function(r){setTimeout(r,reduce?Math.min(ms,25):ms)})}
+var FILES=['christmas.py','note.txt','tests/'];
+async function egg(){
+  busy=true;
+  var pw=say('<span class="dim">[sudo] password for peyton: </span>');await wait(500);
+  for(var i=0;i<8;i++){pw.innerHTML+='•';await wait(90)}
+  await wait(450);say('<span class="ok">access granted.</span> verbose mode on');say('');await wait(500);
+  if(!ac)initAudio();bells();snowing=true;intensify();
+  $('lights').classList.add('on');$('lights').classList.add('flash');setTimeout(function(){$('lights').classList.remove('flash')},1400);
+  var r=out2.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height*.6);
+  var rows=buildScene(),fs=parseFloat(getComputedStyle(out2).fontSize),fit=(out2.clientWidth-26)/(40*.602),px=Math.min(fs*1.08,fit).toFixed(2)+'px';
+  for(var j=0;j<rows.length;j++){say(rows[j],'sc').style.fontSize=px;await wait(110)}
+  say('');await wait(700);
+  say('<span class="hd">system check</span>');await wait(300);
+  var chk=[['snow','falling'],['lights','on'],['tree','standing'],['snowman','holding up'],['errors','0']];
+  for(var k=0;k<chk.length;k++){
+    say('  '+chk[k][0]+' <span class="dim">'+new Array(12-chk[k][0].length).join('.')+'</span> <span class="ok">'+chk[k][1]+'</span>');blip(700+k*60,.02);await wait(320);
+  }
+  say('<span class="ok">all systems normal</span>');say('');await wait(900);
+  say('<span class="c"># prepared on purpose, for one user.</span>');await wait(900);
+  say('<span class="c"># thanks for always picking up. - Marco</span>');
+  busy=false;
+}
+function exec(raw){
+  var c=raw.replace(/\s+/g,' ').trim();
+  say('<span class="ok">~ $</span> <span class="cmd">'+esc(c)+'</span>');
+  if(!c)return;
+  var l=c.toLowerCase(),a=l.split(' '),arg=a.slice(1).join(' ');
+  if(a[0]==='sudo'){
+    if(a.length<2)return say('usage: sudo &lt;command&gt;');
+    if(l.indexOf('christmas')>-1)return egg();
+    say('peyton is not in the sudoers file.');return say('This incident will be reported.');
+  }
+  if(l==='help'||l==='?'){
+    [['help','this list'],['ls','list files'],['cat <file>','read a file'],['whoami','who you are'],['gift.status','delivery status'],['pytest','run the tests'],['replay','run it all again'],['clear','clear the screen']]
+      .forEach(function(h){say('  <span class="ok">'+esc(h[0])+'</span>'+new Array(14-h[0].length).join(' ')+'<span class="dim">'+h[1]+'</span>')});
+    return;
+  }
+  if(a[0]==='ls'){
+    if(/-\w*a/.test(arg)){
+      [['drwxr-xr-x','.'],['-rw-------','.hint'],['-rwxr-xr-x','christmas.py'],['-rw-r--r--','note.txt'],['drwxr-xr-x','tests/']]
+        .forEach(function(f){say('<span class="dim">'+f[0]+'  marco  </span>'+f[1])});
+    } else say(FILES.join('  '));
+    return;
+  }
+  if(a[0]==='cat'){
+    var f=(a[1]||'').replace(/^\.\//,'');
+    if(!f)return say('usage: cat &lt;file&gt;');
+    if(f==='note.txt'){say('<span class="dim">note.txt is open above ↑</span>');$('cmd').blur();return $('s3').scrollTo({top:0,behavior:reduce?'auto':'smooth'})}
+    if(f==='christmas.py'){CODE.forEach(function(x,i){say('<span class="ln">'+(i+1)+'</span>'+hl(x))});return}
+    if(f==='.hint'){say('<span class="c"># christmas.py has a --verbose mode.</span>');return say('<span class="c"># it only runs as root.</span>')}
+    if(f==='tests'||f==='tests/')return say('cat: tests/: Is a directory');
+    return say('cat: '+esc(a[1])+': No such file or directory');
+  }
+  if(l==='whoami')return say('peyton');
+  if(l==='pwd')return say('/home/peyton');
+  if(l==='date')return say(new Date().toString().slice(0,24));
+  if(a[0]==='echo')return say(esc(c.slice(5)));
+  if(l==='clear'){out2.innerHTML='';return}
+  if(l==='gift.status'||l==='gift.status()'||l==='status'){say('<span class="ok">✓ delivered</span>  to=<span class="s">Peyton</span> from=<span class="s">Marco</span>');return say('<span class="dim">1 gift, 1 note, 0 errors</span>')}
+  if(a[0]==='pytest'){
+    TESTS.forEach(function(t){say(t+' <span class="dim">'+new Array(31-t.length).join('.')+'</span> <span class="ok">PASSED</span>')});
+    return say('<span class="ok">5 passed</span><span class="dim">, 0 warnings in 0.25s</span>');
+  }
+  if(l==='git log'||l.indexOf('git log ')===0){
+    [['1225abc','feat: wrap gift, attach note'],['c0ffee1','feat: add house and snowman to scene'],['7e57ed2','fix: lights flicker on mobile'],['0a1b2c3','init christmas.py']].forEach(function(g){say('<span class="k">'+g[0]+'</span> '+g[1])});
+    return;
+  }
+  if(a[0]==='python'||a[0]==='python3'||a[0]==='./christmas.py'){
+    if(l.indexOf('--verbose')>-1||l.indexOf(' -v')>-1)return say('christmas.py: --verbose: Permission denied (requires root)');
+    if(l.indexOf('christmas')>-1)return location.reload();
+    return say('python: can\'t open file: No such file or directory');
+  }
+  if(l==='replay'||l==='run'||l==='again'||l==='reboot')return location.reload();
+  if(a[0]==='rm')return say('rm: Operation not permitted');
+  if(l==='exit'||l==='quit'||l==='logout'){say('logout');return $('cmd').blur()}
+  say('command not found: '+esc(a[0]));
+}
+$('form').addEventListener('submit',function(e){
+  e.preventDefault();if(busy)return;
+  var i=$('cmd'),v=i.value;i.value='';i.placeholder='';exec(v);
+});
+out2.addEventListener('click',function(){$('cmd').focus()});
+var snds=document.querySelectorAll('.snd');
+for(var si=0;si<snds.length;si++)snds[si].addEventListener('click',function(e){
+  e.stopPropagation();soundOn=!soundOn;if(soundOn&&!ac)initAudio();
+  for(var q=0;q<snds.length;q++)snds[q].classList.toggle('off',!soundOn);
+  blip(880);
+});
 
 /* ================= wire up ================= */
 $('run').addEventListener('click',run);
