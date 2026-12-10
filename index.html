@@ -58,9 +58,22 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 .p{color:var(--dim)}.cmd{color:#f1f6f2}.ok{color:var(--green)}.dim{color:var(--dim)}
 .cur{display:inline-block;width:.6em;height:1.1em;vertical-align:-.18em;background:var(--green);animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-.tree{line-height:1.25!important;min-height:0!important}
-.tree .nd{color:#4fbf7a}.tree .st{color:var(--gold);text-shadow:0 0 8px var(--gold)}
-.tree .or{animation:twinkle 1.6s ease-in-out infinite}
+.sc{font-size:1.08em;line-height:1.22!important;min-height:1.22em!important;position:relative;overflow:hidden;white-space:pre!important}
+.sc b{display:inline-block;width:1ch;text-align:center;font-weight:400}
+.sc .nd{color:#5fd68c}.sc .or{font-weight:700}.sc .st{color:var(--gold);text-shadow:0 0 8px var(--gold)}
+.sc .or{animation:twinkle 1.6s ease-in-out infinite}
+.sc .tr{color:#a57c4c}.sc .hs{color:#d9c8a8}.sc .rf{color:#e0685c}.sc .rs{color:#fff}.sc .ch{color:#b9705f}
+.sc .wn{color:#ffd96b;text-shadow:0 0 7px #ffc93c;animation:flick 3.1s ease-in-out infinite}
+.sc .sk{color:#b5cdbf;animation:twinkle 3.4s ease-in-out infinite}
+.sc .sm{color:#9fb1a7;animation:smoke 2.7s ease-out infinite}
+.sc .sn{color:#fff}.sc .ht{color:#9fb6c9}.sc .ns{color:#ff9d4d}.sc .sf{color:#e0685c}.sc .gd{color:#b9cfc2}
+.sc .gf{color:var(--red);opacity:0;transition:opacity .4s}
+.sc .gf.on{opacity:1;text-shadow:0 0 8px var(--red);animation:twinkle 1s ease-in-out infinite}
+.sc .shoot{position:absolute;left:0;top:0;font-style:normal;color:var(--gold);text-shadow:0 0 6px var(--gold);opacity:0;animation:shoot 8s linear 2s infinite}
+@keyframes flick{0%,100%{opacity:1}42%{opacity:.7}50%{opacity:.95}58%{opacity:.75}}
+@keyframes smoke{0%{opacity:0;transform:translateY(5px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-6px)}}
+@keyframes shoot{0%{transform:translateX(-6ch);opacity:0}3%{opacity:1}22%{transform:translateX(40ch);opacity:1}25%,100%{transform:translateX(42ch);opacity:0}}
+.hd{color:var(--gold)}
 .runwrap{width:100%;max-width:620px;flex:none;height:0;overflow:hidden;transition:height .45s ease,margin .45s ease,opacity .45s;opacity:0}
 .runwrap.show{height:58px;margin-top:12px;opacity:1}
 .btn{width:100%;height:58px;border:1px solid #79b88c;border-radius:10px;cursor:pointer;
@@ -310,7 +323,7 @@ function bells(){
 function line(html,cls){var d=document.createElement('div');if(cls)d.className=cls;d.innerHTML=html||'';out.appendChild(d);out.scrollTop=out.scrollHeight;return d}
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function hl(src){
-  return esc(src).replace(/("""[\s\S]*?"""|"[^"]*"|#.*$)|\b(from|import|class|def|return|if|True|False)\b|\b(str|list|bool|Gift)\b|(@\w+)|\b(\d+)\b|(\w+)(?=\()/g,
+  return esc(src).replace(/("""[\s\S]*?"""|"[^"]*"|#.*$)|\b(from|import|class|def|return|if|raise|True|False)\b|\b(str|list|bool|Gift|SystemExit)\b|(@\w+)|\b(\d+)\b|(\w+)(?=\()/g,
     function(m,s,k,t,d,n,f){
       if(s)return '<span class="'+(s.charAt(0)==='#'?'c':'s')+'">'+s+'</span>';
       if(k)return '<span class="k">'+k+'</span>';if(t)return '<span class="t">'+t+'</span>';
@@ -322,7 +335,8 @@ var CODE=[
 '#!/usr/bin/env python3',
 '"""christmas.py: runs once a year."""',
 'from dataclasses import dataclass',
-'from holiday import snow, lights, tree',
+'from holiday import snow, lights, scene',
+'from northpole import classifier',
 '',
 '',
 '@dataclass',
@@ -340,7 +354,11 @@ var CODE=[
 'def main(to: str) -> Gift:',
 '    snow.start()',
 '    lights.on(color="warm")',
-'    tree.render(height=7)',
+'    scene.render(',
+'        "tree", "house", "snowman",',
+'    )',
+'    if classifier.predict(to) != "nice":',
+'        raise SystemExit("coal")',
 '    return Gift(',
 '        to=to,',
 '        sender="Marco",',
@@ -369,6 +387,10 @@ function endCursor(){if(cursor){cursor.remove();cursor=null}}
 
 async function intro(){
   await sleep(600);
+  await command('git log --oneline -4');endCursor();
+  [['1225abc','feat: wrap gift, attach note'],['c0ffee1','feat: add house and snowman to scene'],['7e57ed2','fix: lights flicker on mobile'],['0a1b2c3','init christmas.py']].forEach(function(g){
+    line('<span class="k">'+g[0]+'</span> '+g[1])});
+  line('');await sleep(900);
   await command('cat christmas.py');endCursor();
   for(var i=0;i<CODE.length;i++){line('<span class="ln">'+(i+1)+'</span>'+hl(CODE[i]));await sleep(CODE[i]?70:35)}
   line('');
@@ -387,19 +409,54 @@ async function intro(){
   setTimeout(function(){out.scrollTop=out.scrollHeight},500);
 }
 
-function treeRows(h){
-  var rows=[],cols=['#ec6a5c','#f6d77a','#8fb6ff','#ec6a5c','#f6d77a'],k=0;
-  rows.push(new Array(h+1).join(' ')+'<span class="st">★</span>');
-  for(var r=0;r<h;r++){
-    var s=new Array(h-r+1).join(' ');
-    for(var c=0;c<2*r+1;c++){
-      if(r>0&&(c*7+r*5)%6===1){s+='<span class="or" style="color:'+cols[k%5]+';animation-delay:-'+(k*.31).toFixed(2)+'s">o</span>';k++}
-      else s+='<span class="nd">*</span>';
-    }
-    rows.push(s);
+function buildScene(){
+  var WD=40,R=12,g=[],r,c;
+  for(r=0;r<R;r++){g.push([]);for(c=0;c<WD;c++)g[r].push(null)}
+  function put(r,c,s,cls,st){for(var i=0;i<s.length;i++){var ch=s.charAt(i);if(ch!==' ')g[r][c+i]={ch:ch,cls:cls,st:st||''}}}
+  /* sky */
+  [[0,3,'.'],[0,11,'*'],[0,29,'*'],[0,36,'.'],[1,7,'.'],[1,25,'.'],[1,33,'*'],[2,1,'*'],[2,11,'.'],[2,28,'*'],[2,38,'.'],[3,31,'.'],[4,37,'*'],[3,1,'.']]
+    .forEach(function(s,i){put(s[0],s[1],s[2],'sk','animation-delay:-'+(i*.53).toFixed(2)+'s')});
+  /* chimney smoke */
+  put(2,19,')','sm','animation-delay:0s');put(1,18,'(','sm','animation-delay:.45s');put(0,19,')','sm','animation-delay:.9s');
+  /* tree */
+  var cols=['#ec6a5c','#f6d77a','#8fb6ff','#ec6a5c','#f6d77a'],k=0;
+  var ORN={1:[1],2:[0,3],3:[2,5],4:[1,4,7],5:[0,3,6,9]};
+  put(3,6,'★','st');
+  for(r=0;r<6;r++)for(c=0;c<2*r+1;c++){
+    if(ORN[r]&&ORN[r].indexOf(c)>-1){put(4+r,6-r+c,'o','or','color:'+cols[k%5]+';animation-delay:-'+(k*.31).toFixed(2)+'s');k++}
+    else put(4+r,6-r+c,'*','nd');
   }
-  rows.push(new Array(h).join(' ')+'<span style="color:#9a7446">|_|</span>');
-  return rows;
+  put(10,5,'|_|','tr');put(10,9,'[+]','gf');
+  /* house */
+  put(3,15,'___','rs');put(3,18,'||','ch');put(3,20,'_____','rs');
+  put(4,14,'/','rf');put(4,25,'\\','rf');
+  put(5,13,'/____________\\','rf');
+  put(6,13,'|  __    __  |','hs');
+  put(7,13,'| |  |  |  | |','hs');put(7,16,'##','wn');put(7,22,'##','wn','animation-delay:-1.3s');
+  put(8,13,'| |__|  |__| |','hs');
+  put(9,13,'|    .--.    |','hs');
+  put(10,13,'|____|  |____|','hs');put(10,20,'.','wn');
+  /* snowman */
+  put(6,31,'_===_','ht');
+  put(7,31,'(o.o)','sn');put(7,33,'>','ns');
+  put(8,30,'-','tr');put(8,31,'(~:~)','sn');put(8,32,'~','sf');put(8,34,'~','sf');put(8,36,'-','tr');
+  put(9,30,'(  :  )','sn');put(10,30,'(_____)','sn');
+  /* ground */
+  for(c=0;c<WD;c++)put(11,c,(c*5)%7===3?'*':'~','gd');
+  return g.map(function(row,ri){
+    var h='';row.forEach(function(cell){h+=cell?'<b class="'+cell.cls+'"'+(cell.st?' style="'+cell.st+'"':'')+'>'+esc(cell.ch)+'</b>':' '});
+    h=h.replace(/\s+$/,'')||' ';
+    return ri===0?h+'<i class="shoot">--==*</i>':h;
+  });
+}
+function step(n,html){return line('<span class="hd">['+n+'/6]</span> '+html)}
+async function pkg(name,ver){
+  var d=line('');
+  for(var p=0;p<=10;p++){
+    d.innerHTML='  '+name+'<span class="dim">=='+ver+'</span> '+new Array(22-name.length-ver.length).join(' ')+'<span class="ok">'+new Array(p+1).join('━')+'</span><span class="dim">'+new Array(11-p).join('━')+'</span>';
+    await sleep(38);
+  }
+  d.innerHTML+=' <span class="ok">✓</span>';await sleep(120);
 }
 
 var running=false;
@@ -408,21 +465,36 @@ async function run(){
   initAudio();endCursor();
   $('runwrap').classList.remove('show');
   await sleep(350);
-  var a=line('<span class="dim">→</span> snow.start()');snowing=true;await sleep(900);a.innerHTML+=' <span class="ok">ok</span>';
+  step(1,'resolving dependencies');await sleep(300);
+  await pkg('snow','2026.12');await pkg('lights','12.25.0');await pkg('scene','3.1.4');await pkg('classifier','0.9.98');
+  line('');await sleep(300);
+  var a=step(2,'snow.start()');snowing=true;await sleep(1000);a.innerHTML+=' <span class="ok">ok</span>';
   await sleep(350);
-  var b=line('<span class="dim">→</span> lights.on(color=<span class="s">"warm"</span>)');$('lights').classList.add('on');await sleep(900);b.innerHTML+=' <span class="ok">ok</span>';
+  var b=step(3,'lights.on(color=<span class="s">"warm"</span>)');$('lights').classList.add('on');await sleep(1000);b.innerHTML+=' <span class="ok">ok</span>';
   await sleep(350);
-  line('<span class="dim">→</span> tree.render(height=<span class="n">7</span>)');await sleep(300);
-  var rows=treeRows(7);
-  for(var i=0;i<rows.length;i++){line(rows[i],'tree');await sleep(110)}
-  line('');await sleep(700);
-  line('<span class="dim">→</span> gift.unwrap()');
+  step(4,'scene.render()');await sleep(350);
+  var rows=buildScene();
+  for(var i=0;i<rows.length;i++){line(rows[i],'sc');await sleep(120)}
+  line('');await sleep(1400);
+  step(5,'classifier.predict(<span class="s">"Peyton"</span>)');await sleep(300);
+  line('  <span class="dim">model</span>  naughty-or-nice-v25');await sleep(350);
+  var inf=line('  <span class="dim">infer</span>  ');
+  for(var q=0;q<16;q++){inf.innerHTML+='<span class="ok">▮</span>';await sleep(70)}
+  await sleep(250);
+  line('  <span class="dim">result</span> <span class="ok">nice</span> <span class="dim">(p=0.998)</span>');
+  line('');await sleep(900);
+  step(6,'gift.unwrap()');await sleep(300);
+  var loc=line('  <span class="dim">locating gift</span> ');
+  for(var z=0;z<6;z++){loc.innerHTML+='<span class="dim">.</span>';await sleep(150)}
+  loc.innerHTML+=' <span class="ok">found</span> <span class="dim">(under the tree)</span>';
+  var gf=out.querySelectorAll('.gf');for(var w=0;w<gf.length;w++)gf[w].classList.add('on');
+  await sleep(1300);
   var bar=line('');
   for(var p=0;p<=20;p++){
-    bar.innerHTML='<span class="ok">'+new Array(p+1).join('█')+'</span><span class="dim">'+new Array(21-p).join('░')+'</span> '+(p*5)+'%';
+    bar.innerHTML='  <span class="ok">'+new Array(p+1).join('█')+'</span><span class="dim">'+new Array(21-p).join('░')+'</span> '+(p*5)+'%';
     await sleep(55+(p>14?40:0));
   }
-  await sleep(450);
+  await sleep(500);
   gift();
 }
 
