@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#06100c">
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:title" content="For Peyton">
@@ -84,8 +84,40 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 .btn i{font-style:normal;color:var(--gold)}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(143,240,176,.35)}50%{box-shadow:0 0 0 10px rgba(143,240,176,0)}}
 
+.bad{color:var(--red)}
+.fix{width:100%;max-width:620px;flex:none;margin:0 0 10px;padding:11px 13px 12px;border:1px solid #6b5a2e;border-radius:12px;
+  background:rgba(16,30,22,.96);box-shadow:0 14px 40px rgba(0,0,0,.45);display:none;font-size:13px;line-height:1.6}
+.fix.show{display:block;animation:fixin .5s ease both}
+@keyframes fixin{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.fh{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;font-size:11px;letter-spacing:.1em}
+.fh .fn{color:var(--gold)}.fh .fn em{font-style:normal;color:var(--dim)}
+.pips{display:flex;gap:6px}.pips i{width:16px;height:5px;border-radius:3px;background:#2a4336;transition:background .4s,box-shadow .4s}
+.pips i.ok{background:var(--green);box-shadow:0 0 8px var(--green)}.pips i.cur{background:var(--gold)}
+.ff{color:var(--dim);font-size:12px;word-break:break-word}
+.fc{margin:8px 0;padding:8px 8px;border-radius:7px;background:#07130e;border:1px solid var(--line);white-space:pre-wrap;word-break:break-word;font-size:13px;line-height:1.9}
+.fc .ln{width:1.6em;margin-right:.7em}
+.fc input{font:13px var(--mono);color:#fff;background:#12301f;border:0;border-bottom:1.5px dashed var(--gold);border-radius:3px 3px 0 0;
+  padding:2px 4px;margin:0 1px;outline:0;caret-color:var(--gold);max-width:100%}
+.fc input:focus{background:#184029}.fc input:disabled{border-bottom-color:var(--green);color:var(--green);opacity:1;-webkit-text-fill-color:var(--green)}
+.fc input::placeholder{color:#55735f}
+.fm{min-height:3.2em;font-size:12.5px;line-height:1.5;color:var(--text)}
+.fm b{font-weight:400;color:var(--gold)}
+.fb{display:flex;gap:10px;margin-top:9px}
+.fb button{height:42px;border-radius:8px;font:600 12px var(--mono);letter-spacing:.1em;cursor:pointer}
+.fb .ghost{flex:0 0 34%;background:none;border:1px solid #3d6650;color:#a9cdb6}
+.fb .go{flex:1;border:1px solid #79b88c;background:linear-gradient(100deg,#1c4a31,#123021);color:#e6ffee}
+.fb button:active{transform:scale(.98)}
+@media(max-width:340px){.fix{font-size:12px}.fc,.fc input{font-size:12px}}
+
+.fly{position:absolute;left:0;top:12%;width:230px;transform:translateX(-270px);pointer-events:none;z-index:3;filter:drop-shadow(0 0 7px rgba(246,226,162,.85))}
+.fly svg{display:block;width:100%}
+.fly.go{animation:flyx 3.9s linear forwards}
+.fly.go svg{animation:flyy 3.9s ease-in-out forwards}
+@keyframes flyx{from{transform:translateX(-270px)}to{transform:translateX(calc(100vw + 50px))}}
+@keyframes flyy{0%{transform:translateY(46px) rotate(-11deg)}50%{transform:translateY(-12px) rotate(0deg)}100%{transform:translateY(34px) rotate(10deg)}}
+
 /* ---------- stage 2: gift ---------- */
-#s2{justify-content:center}
+#s2{justify-content:center;overflow:hidden}
 #scene{width:100%;max-width:400px;flex:0 1 auto;min-height:0;max-height:62vh;max-height:62dvh;display:block}
 .cap{flex:none;text-align:center;height:150px;width:100%;max-width:400px}
 .cap>*{opacity:0;transform:translateY(10px);transition:opacity .7s,transform .7s}
@@ -165,17 +197,37 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 
 <!-- STAGE 1 -->
 <section class="stage on" id="s1">
+  <form class="fix" id="fix" autocomplete="off">
+    <div class="fh"><span class="fn">★ northstar <em>· pair assistant</em></span><span class="pips" id="pips"><i></i><i></i><i></i><i></i></span></div>
+    <div class="ff" id="ff"></div>
+    <div class="fc" id="fc"></div>
+    <div class="fm" id="fm"></div>
+    <div class="fb"><button type="button" class="ghost" id="hint">HINT</button><button type="submit" class="go">▶ RUN TEST</button></div>
+  </form>
   <div class="term">
     <div class="bar"><b></b><b></b><b></b><span>marco@macbook: ~/peyton</span><button class="snd" type="button" aria-label="Toggle sound" title="Sound">♪</button></div>
     <div class="out" id="out" aria-live="off"></div>
   </div>
   <div class="runwrap" id="runwrap">
-    <button class="btn" id="run" type="button"><i>▶</i> RUN</button>
+    <button class="btn" id="run" type="button"><i>▶</i> START DEBUGGING</button>
   </div>
 </section>
 
 <!-- STAGE 2 -->
 <section class="stage" id="s2">
+  <div class="fly" id="fly" aria-hidden="true"><svg viewBox="0 0 260 80" fill="#f6e2a2" stroke="#f6e2a2" stroke-linecap="round" stroke-linejoin="round">
+    <g id="deer" transform="translate(0,0)"><ellipse cx="0" cy="40" rx="15" ry="6.500" stroke="none"/><ellipse cx="22" cy="22" rx="6" ry="3.500" stroke="none"/>
+      <path fill="none" stroke-width="4" d="M11 37 L19 25"/>
+      <path fill="none" stroke-width="2.400" d="M9 44 L18 56 M6 44 L2 58 M-10 44 L-20 54 M-7 44 L-9 58 M-14 38 L-18 35"/>
+      <path fill="none" stroke-width="1.600" d="M20 19 L18 9 M19 14 L24 10 M23 19 L25 11"/></g>
+    <use href="#deer" x="118"/><use href="#deer" x="163"/><use href="#deer" x="208"/>
+    <use href="#deer" x="-200" y="-200" opacity="0"/>
+    <path fill="none" stroke-width="1" d="M64 34 L232 30"/>
+    <path stroke="none" d="M18 30 q0 22 22 22 h30 q10 0 10 -12 v-6 h-16 q-4 10 -14 10 h-12 q-8 0 -8 -14 z"/>
+    <path fill="none" stroke-width="2.600" d="M12 62 h58 q9 0 11 -9 M12 62 q-6 0 -6 -6 M34 52 v10 M60 52 v10"/>
+    <circle cx="27" cy="27" r="10" stroke="none"/><ellipse cx="47" cy="31" rx="8" ry="9" stroke="none"/><circle cx="49" cy="19" r="5" stroke="none"/>
+    <path stroke="none" d="M44 17 l5 -10 l6 9 z"/><circle cx="49" cy="6.500" r="2" stroke="none"/>
+  </svg></div>
   <svg id="scene" viewBox="0 0 320 400" role="img" aria-label="A gift box opens and a pair of AirPods Pro rises out, followed by a note">
     <defs>
       <linearGradient id="gBeam" x1="0" y1="1" x2="0" y2="0">
@@ -274,7 +326,8 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
       <div><dt>Recipient</dt><dd>Peyton</dd></div>
       <div><dt>Sender</dt><dd>Marco</dd></div>
       <div><dt>Note</dt><dd>delivered</dd></div>
-      <div><dt>Tests</dt><dd>5 passed</dd></div>
+      <div><dt>Tests</dt><dd>7 passed</dd></div>
+      <div><dt>Debugged by</dt><dd>Peyton</dd></div>
       <div><dt>Errors</dt><dd>0</dd></div>
       <div><dt>Build status</dt><dd class="okc">SUCCESS</dd></div>
     </dl>
@@ -326,6 +379,8 @@ function frame(){
     if(s.l<=0){sparks.splice(j,1);continue}
     cx.globalAlpha=Math.min(1,s.l*1.4);cx.fillStyle=s.c;cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.283);cx.fill();
   }
+  if(flying){var fr=$('fly').getBoundingClientRect(),cols2=['#f6e2a2','#ffffff','#e8c77b'];
+    for(var q=0;q<3;q++)sparks.push({x:fr.left+12+Math.random()*20,y:fr.top+fr.height*(.45+Math.random()*.35),vx:-.6-Math.random()*1.2,vy:(Math.random()-.6)*1.2,l:1,d:.012+Math.random()*.02,r:.8+Math.random()*1.8,c:cols2[q]})}
   cx.globalAlpha=1;requestAnimationFrame(frame);
 }
 addEventListener('resize',function(){resize();buildLights()});
@@ -339,7 +394,7 @@ function buildLights(){
 
 /* ================= sound: a few soft bells when the box opens ================= */
 var ac=null,soundOn=true;
-function initAudio(){try{var A=window.AudioContext||window.webkitAudioContext;if(A){ac=new A();if(ac.state==='suspended')ac.resume()}}catch(e){ac=null}}
+function initAudio(){if(ac){try{ac.resume()}catch(e){}return}try{var A=window.AudioContext||window.webkitAudioContext;if(A){ac=new A();if(ac.state==='suspended')ac.resume()}}catch(e){ac=null}}
 function blip(f,v){
   if(!ac||!soundOn)return;
   try{var t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;
@@ -353,6 +408,22 @@ function bells(){
     o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.07,t+.01);
     g.gain.exponentialRampToValueAtTime(.0001,t+1.3);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+1.4);
   })}catch(e){}
+}
+
+function tune(){
+  if(!ac||!soundOn)return;
+  var E=659.25,G=783.99,C=523.25,D=587.33,seq=[[E,1],[E,1],[E,2],[E,1],[E,1],[E,2],[E,1],[G,1],[C,1.5],[D,.5],[E,4]],t=ac.currentTime+.05,u=.17;
+  try{seq.forEach(function(n){
+    [1,2].forEach(function(h){var o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=n[0]*h;
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(h===1?.06:.018,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+Math.max(.5,n[1]*u*1.8));
+      o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+Math.max(.55,n[1]*u*1.9))});
+    t+=n[1]*u;
+  })}catch(e){}
+}
+var flying=false;
+function sleigh(){
+  var f=$('fly');f.classList.add('go');flying=true;tune();
+  setTimeout(function(){flying=false},reduce?200:3900);
 }
 
 /* ================= terminal ================= */
@@ -391,25 +462,31 @@ var CODE=[
 '    snow.start()',
 '    lights.on(color="warm")',
 '    scene.render(',
-'        "tree", "house", "snowman",',
+'        "tree", "house", "snowmna",',
 '    )',
-'    if classifier.predict(to) != "nice":',
-'        raise SystemExit("coal")',
-'    return Gift(',
-'        to=to,',
-'        sender="Marco",',
-'        contents=[',
-'            "AirPods Pro",',
-'            "note.txt",',
-'        ],',
-'    )',
+'    if classifier.predict(to) = "nice":',
+'        return Gift(',
+'            to=to,',
+'            sender="Marco",',
+'            contents=[',
+'                "AirPods Pro",',
+'                "note.txt",',
+'            ],',
+'        )',
+'    raise SystemExit("coal")',
 '',
 '',
 'if __name__ == "__main__":',
-'    gift = main(to="Peyton")',
-'    gift.unwrap()'
+'    gift = main(to=None)',
+'    # TODO: unwrap'
 ];
-var TESTS=['test_fits_in_ears','test_blocks_road_noise','test_calls_while_driving','test_battery_outlasts_commute','test_arrives_by_christmas'];
+var FIXED=CODE.map(function(l){return l.replace('snowmna','snowman').replace(') = "nice"',') == "nice"').replace('to=None','to="Peyton"').replace('# TODO: unwrap','gift.unwrap()')});
+function lnOf(sub){for(var i=0;i<CODE.length;i++)if(CODE[i].indexOf(sub)>-1)return i+1;return 0}
+var TESTS_OK=['test_fits_in_ears','test_blocks_road_noise','test_calls_while_driving'];
+var TESTS_BAD=['test_recipient','test_nice_list','test_scene','test_unwrap'];
+var TESTS=TESTS_OK.concat(TESTS_BAD);
+function tline(t,ok){return t+' <span class="dim">'+new Array(31-t.length).join('.')+'</span> '+(ok?'<span class="ok">PASSED</span>':'<span class="bad">FAILED</span>')}
+var GITLOG=[['1225abc','wip: 4 tests red, out of time'],['c0ffee1','feat: add house and snowman to scene'],['7e57ed2','fix: lights flicker on mobile'],['0a1b2c3','init christmas.py']];
 var cursor=null;
 async function command(text){
   if(cursor){cursor.remove();cursor=null}
@@ -424,25 +501,148 @@ function endCursor(){if(cursor){cursor.remove();cursor=null}}
 async function intro(){
   await sleep(600);
   await command('git log --oneline -4');endCursor();
-  [['1225abc','feat: wrap gift, attach note'],['c0ffee1','feat: add house and snowman to scene'],['7e57ed2','fix: lights flicker on mobile'],['0a1b2c3','init christmas.py']].forEach(function(g){
-    line('<span class="k">'+g[0]+'</span> '+g[1])});
+  GITLOG.forEach(function(g){line('<span class="k">'+g[0]+'</span> '+g[1])});
   line('');await sleep(900);
   await command('cat christmas.py');endCursor();
   for(var i=0;i<CODE.length;i++){line('<span class="ln">'+(i+1)+'</span>'+hl(CODE[i]));await sleep(CODE[i]?70:35)}
   line('');
   await sleep(500);
   await command('pytest -q');endCursor();
-  for(var j=0;j<TESTS.length;j++){
-    var pad=new Array(31-TESTS[j].length).join('.');
-    line(TESTS[j]+' <span class="dim">'+pad+'</span> <span class="ok">PASSED</span>');await sleep(260);
-  }
-  line('<span class="ok">5 passed</span><span class="dim">, 0 warnings in 0.25s</span>');line('');
-  await sleep(500);
-  await command('python christmas.py --to peyton');
+  for(var j=0;j<TESTS_OK.length;j++){line(tline(TESTS_OK[j],true));await sleep(240)}
+  for(var k=0;k<TESTS_BAD.length;k++){line(tline(TESTS_BAD[k],false));await sleep(340)}
+  line('<span class="bad">4 failed</span><span class="dim">, 3 passed in 0.25s</span>');line('');
+  await sleep(700);
+  await command('cat TODO');endCursor();
+  line('Peyton, 4 tests are still red and I\'m out of time. Mind taking it from here? northstar will pair with you.');
+  line('<span class="dim">- Marco</span>');line('');
+  await sleep(400);
   fast=reduce;
-  if(running)return;
+  if(started)return;
   $('runwrap').classList.add('show');
   setTimeout(function(){out.scrollTop=out.scrollHeight},500);
+}
+
+/* ================= the four fixes ================= */
+function norm(v){return v.replace(/[“”]/g,'"').replace(/[‘’]/g,"'").trim()}
+var CH=[
+ {t:'test_recipient',err:'AssertionError: gift.to is None',
+  say:'One failing assertion. I already did the hard part by finding it.',
+  code:function(i){return '<span class="ln">'+lnOf('main(to=None')+'</span>    gift = <span class="f">main</span>(to='+i+')'},
+  w:10,val:'',ph:'None',sol:'"Peyton"',done:'Correct. I\'m sure that was difficult.',
+  hints:['Have you considered reading the error message?','It\'s a name, in a string. This is not advanced computer science.'],
+  fill:'Fine. I typed it for you. Try to keep up.',
+  check:function(v){
+    var m=v.match(/^(["'])(.*)\1$/);
+    if(m&&m[2].toLowerCase()==='peyton')return true;
+    if(/^peyton$/i.test(v))return ["NameError: name '"+v+"' is not defined",'A bare name is a variable. You wanted a string. Quotes.'];
+    if(!v||v==='None')return ['AssertionError: gift.to is None','Still None. Bold strategy.'];
+    if(m)return ["AssertionError: gift.to == '"+esc(m[2])+"'",'Wrong person. Check who is holding the phone.'];
+    return ['SyntaxError: invalid syntax','That isn\'t Python. I checked.'];
+  }},
+ {t:'test_nice_list',err:'SyntaxError: invalid syntax',
+  say:'The parser rejects this line. I narrowed it down to one character. You\'re welcome.',
+  code:function(i){return '<span class="ln">'+lnOf('classifier.predict(to) =')+'</span>    <span class="k">if</span> classifier.<span class="f">predict</span>(to) '+i+' <span class="s">"nice"</span>:'},
+  w:3,val:'=',ph:'',sol:'==',done:'Fine. That was quick, actually.',
+  hints:['Look at the operator. I won\'t say it twice.','One = assigns. Two compares. You have one.'],
+  fill:'Done. I\'ll add it to my list of contributions.',
+  check:function(v){
+    if(v==='==')return true;
+    if(v==='=')return ['SyntaxError: invalid syntax','That\'s the same character. I can see it from here.'];
+    if(v==='is')return ['SyntaxWarning: "is" with a literal','Works by accident, through string interning. I don\'t ship accidents.'];
+    if(v==='!=')return ['AssertionError: nice list is empty','Runs, but now only the naughty list gets gifts. Ambitious.'];
+    if(v==='in')return ['AssertionError: expected a comparison','Technically true, which is the worst kind. Use the boring one.'];
+    return ['SyntaxError: invalid syntax','It needs a comparison operator. There are only a few.'];
+  }},
+ {t:'test_scene',err:"KeyError: 'snowmna'",
+  say:'Interesting. Two for two. I may have underestimated the developer on this ticket. Next: render() can\'t find one of these keys.',
+  code:function(i){var n=lnOf('scene.render(');return '<span class="ln">'+n+'</span>    scene.<span class="f">render</span>(\n<span class="ln">'+(n+1)+'</span>      <span class="s">"tree"</span>, <span class="s">"house"</span>, <span class="s">"</span>'+i+'<span class="s">"</span>,\n<span class="ln">'+(n+2)+'</span>    )'},
+  w:9,val:'snowmna',ph:'',sol:'snowman',done:'Good catch. The snowman is back, and that one was yours, not mine.',
+  hints:['render() looks each name up in a dict. One of the three isn\'t a key.','It\'s the last one. Two letters are swapped.'],
+  fill:'Filled in. To be fair, I stared at it for a while too.',
+  check:function(v){
+    v=v.replace(/["']/g,'');
+    if(/^snowman$/i.test(v))return true;
+    if(v==='snowmna')return ["KeyError: 'snowmna'",'Same KeyError. Read it letter by letter. I\'ll wait.'];
+    return ["KeyError: '"+esc(v)+"'",'scene knows tree, house and snowman. Nothing else.'];
+  }},
+ {t:'test_unwrap',err:'AssertionError: gift.wrapped is True',
+  say:'All right, you clearly know what you\'re doing. Last one, and I\'ll actually help: the gift exists but it\'s still wrapped. The Gift class has a method for that.',
+  code:function(i){var n=lnOf('main(to=None');return '<span class="ln">'+n+'</span>    gift = <span class="f">main</span>(to=<span class="s">"Peyton"</span>)\n<span class="ln">'+(n+1)+'</span>    '+i},
+  w:17,val:'',ph:'# TODO: unwrap',sol:'gift.unwrap()',done:'Wait. All seven green. That wasn\'t me. That was you.',
+  hints:['Line 15: unwrap(). It flips wrapped to False and returns the contents.','Call it on the object: gift.unwrap()'],
+  fill:'Filled in. Hit run and let\'s ship it.',
+  check:function(v){
+    var c=v.replace(/\s+/g,'').replace(/;$/,'').toLowerCase();
+    if(c==='gift.unwrap()')return true;
+    if(c==='gift.unwrap')return ["&lt;bound method Gift.unwrap of Gift(to='Peyton')&gt;",'That\'s the method. Add the parentheses and we\'re done.'];
+    if(c==='unwrap()'||c==='unwrap(gift)')return ["NameError: name 'unwrap' is not defined",'Close. It\'s a method on gift.'];
+    if(c.indexOf('gift.wrapped=')===0)return ['AssertionError: contents never returned','That flips the flag, but nobody gets the contents. Use the method.'];
+    if(c.indexOf('gift.')===0)return ["AttributeError: 'Gift' object has no attribute '"+esc(c.slice(5).replace(/\(.*$/,''))+"'",'Gift has exactly one method. Line 15.'];
+    if(!c)return ['AssertionError: gift.wrapped is True','Nothing ran yet. The line is still a TODO.'];
+    return ['AssertionError: gift.wrapped is True','Not quite. Line 15 has what you need.'];
+  }}
+];
+var ci=-1,hintLvl=0,locked=false,sceneDrawn=false;
+async function drawScene(){
+  sceneDrawn=true;
+  var rows=buildScene(),fs=parseFloat(getComputedStyle(out).fontSize),fit=(out.clientWidth-26)/(40*.602),px=Math.min(fs*1.08,fit).toFixed(2)+'px';
+  for(var i=0;i<rows.length;i++){line(rows[i],'sc').style.fontSize=px;await new Promise(function(r){setTimeout(r,reduce?10:90)})}
+}
+function showCh(){
+  var c=CH[ci],pips=$('pips').children;hintLvl=0;locked=false;
+  for(var i=0;i<pips.length;i++)pips[i].className=i<ci?'ok':(i===ci?'cur':'');
+  $('ff').innerHTML='<span class="bad">FAILED</span> '+c.t+'<br>'+c.err;
+  $('fc').innerHTML=c.code('<input id="ans" type="text" size="'+c.w+'" style="width:'+(c.w+1)+'ch" value="'+c.val.replace(/"/g,'&quot;')+'" placeholder="'+c.ph+'" enterkeyhint="go" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" aria-label="Your fix">');
+  $('fm').innerHTML='<b>northstar ›</b> '+c.say;
+  $('hint').textContent='HINT';
+}
+function tryFix(){
+  if(locked||ci<0)return;
+  var c=CH[ci],inp=$('ans'),r=c.check(norm(inp.value));
+  if(r===true){
+    locked=true;inp.value=c.sol;inp.disabled=true;inp.blur();
+    $('pips').children[ci].className='ok';
+    $('ff').innerHTML='<span class="ok">PASSED</span> '+c.t;
+    $('fm').innerHTML='<b>northstar ›</b> '+c.done;
+    line(tline(c.t,true));blip(784);setTimeout(function(){blip(1175)},120);
+    if(ci===0){$('lights').classList.add('on');line('<span class="dim">  lights: on</span>')}
+    if(ci===1){snowing=true;line('<span class="dim">  snow: falling</span>')}
+    if(ci===2){drawScene()}
+    setTimeout(function(){ci++;if(ci<CH.length){showCh()}else{finish()}},reduce?300:(ci===2?3200:2200));
+  } else {
+    $('ff').innerHTML='<span class="bad">FAILED</span> '+c.t+'<br>'+r[0];
+    $('fm').innerHTML='<b>northstar ›</b> '+r[1];blip(220,.03);
+  }
+}
+function giveHint(){
+  if(locked||ci<0)return;
+  var c=CH[ci];
+  if(hintLvl<c.hints.length){$('fm').innerHTML='<b>northstar ›</b> '+esc(c.hints[hintLvl]);hintLvl++;if(hintLvl===c.hints.length)$('hint').textContent='SHOW FIX'}
+  else{$('ans').value=c.sol;$('fm').innerHTML='<b>northstar ›</b> '+c.fill}
+}
+var started=false;
+function startDebug(){
+  if(started)return;started=true;fast=reduce;
+  initAudio();endCursor();
+  $('runwrap').classList.remove('show');
+  line('<span class="hd">northstar</span> <span class="dim">online. support level: standard.</span>');
+  line('<span class="dim">I wasn\'t built to compensate for the developer. Fix panel is above ↑</span>');
+  ci=0;showCh();$('fix').classList.add('show');blip(660);
+}
+async function finish(){
+  $('fix').classList.remove('show');
+  line('');await sleep(500);
+  await command('pytest -q');endCursor();
+  for(var i=0;i<TESTS.length;i++){line(tline(TESTS[i],true));await sleep(110)}
+  line('<span class="ok">7 passed</span><span class="dim"> in 0.25s</span>');blip(1175);line('');
+  line('<span class="hd">northstar</span> <span class="dim">Peyton fixed it, not me. Running everything, and this time I\'m not holding anything back.</span>');line('');
+  await sleep(1100);
+  await command('git commit -am "fix: 4 red tests"');endCursor();
+  line('<span class="dim">[main beef4ed] fix: 4 red tests (peyton)</span>');line('');
+  await sleep(600);
+  await command('python christmas.py --to peyton');
+  await sleep(300);
+  run();
 }
 
 function buildScene(){
@@ -498,8 +698,7 @@ async function pkg(name,ver){
 var running=false;
 async function run(){
   if(running)return;running=true;fast=reduce;
-  initAudio();endCursor();
-  $('runwrap').classList.remove('show');
+  endCursor();
   await sleep(350);
   step(1,'resolving dependencies');await sleep(300);
   await pkg('snow','2026.12');await pkg('lights','12.25.0');await pkg('scene','3.1.4');await pkg('classifier','0.9.98');
@@ -508,11 +707,9 @@ async function run(){
   await sleep(350);
   var b=step(3,'lights.on(color=<span class="s">"warm"</span>)');$('lights').classList.add('on');await sleep(1000);b.innerHTML+=' <span class="ok">ok</span>';blip(988);
   await sleep(350);
-  step(4,'scene.render()');await sleep(350);
-  var rows=buildScene(),fs=parseFloat(getComputedStyle(out).fontSize),fit=(out.clientWidth-26)/(40*.602);
-  var scFs=Math.min(fs*1.08,fit).toFixed(2)+'px';
-  for(var i=0;i<rows.length;i++){line(rows[i],'sc').style.fontSize=scFs;await sleep(120)}
-  line('');await sleep(1400);
+  var sr=step(4,'scene.render()');await sleep(700);
+  if(sceneDrawn){sr.innerHTML+=' <span class="ok">ok</span> <span class="dim">(cached)</span>';blip(1046);await sleep(500)}
+  else{await drawScene();line('');await sleep(1000)}
   step(5,'classifier.predict(<span class="s">"Peyton"</span>)');await sleep(300);
   line('  <span class="dim">model</span>  naughty-or-nice-v25');await sleep(350);
   var inf=line('  <span class="dim">infer</span>  ');
@@ -546,17 +743,18 @@ function gift(){
   function at(ms,fn){setTimeout(fn,ms*T)}
   $('lights').classList.add('flash');intensify();
   at(1300,function(){$('lights').classList.remove('flash')});
-  at(1500,function(){sc.classList.add('a1')});
-  at(3000,function(){sc.classList.add('a2')});
-  at(3900,function(){
+  at(700,sleigh);
+  at(2700,function(){sc.classList.add('a1')});
+  at(4200,function(){sc.classList.add('a2')});
+  at(5100,function(){
     sc.classList.add('a3');bells();
     var r=sc.getBoundingClientRect(),k=Math.min(r.width/320,r.height/400);
     burst(r.left+r.width/2,r.top+r.height/2+(258-200)*k);
   });
-  at(5000,function(){sc.classList.add('a4')});
-  at(7000,function(){sc.classList.add('a5')});
-  at(8700,function(){sc.classList.add('a6')});
-  at(9900,function(){$('cap').classList.add('show')});
+  at(6200,function(){sc.classList.add('a4')});
+  at(8200,function(){sc.classList.add('a5')});
+  at(9900,function(){sc.classList.add('a6')});
+  at(11100,function(){$('cap').classList.add('show')});
 }
 var opened=false;
 function openNote(){
@@ -592,9 +790,8 @@ async function egg(){
   for(var k=0;k<chk.length;k++){
     say('  '+chk[k][0]+' <span class="dim">'+new Array(12-chk[k][0].length).join('.')+'</span> <span class="ok">'+chk[k][1]+'</span>');blip(700+k*60,.02);await wait(320);
   }
-  say('<span class="ok">all systems normal</span>');say('');await wait(900);
-  say('<span class="c"># prepared on purpose, for one user.</span>');await wait(900);
-  say('<span class="c"># thanks for always picking up. - Marco</span>');
+  say('<span class="ok">all systems normal</span>');await wait(500);
+  say('<span class="dim">verbose output ends.</span>');
   busy=false;
 }
 function exec(raw){
@@ -623,7 +820,7 @@ function exec(raw){
     var f=(a[1]||'').replace(/^\.\//,'');
     if(!f)return say('usage: cat &lt;file&gt;');
     if(f==='note.txt'){say('<span class="dim">note.txt is open above ↑</span>');$('cmd').blur();return $('s3').scrollTo({top:0,behavior:reduce?'auto':'smooth'})}
-    if(f==='christmas.py'){CODE.forEach(function(x,i){say('<span class="ln">'+(i+1)+'</span>'+hl(x))});return}
+    if(f==='christmas.py'){FIXED.forEach(function(x,i){say('<span class="ln">'+(i+1)+'</span>'+hl(x))});return}
     if(f==='.hint'){say('<span class="c"># christmas.py has a --verbose mode.</span>');return say('<span class="c"># it only runs as root.</span>')}
     if(f==='tests'||f==='tests/')return say('cat: tests/: Is a directory');
     return say('cat: '+esc(a[1])+': No such file or directory');
@@ -635,11 +832,11 @@ function exec(raw){
   if(l==='clear'){out2.innerHTML='';return}
   if(l==='gift.status'||l==='gift.status()'||l==='status'){say('<span class="ok">✓ delivered</span>  to=<span class="s">Peyton</span> from=<span class="s">Marco</span>');return say('<span class="dim">1 gift, 1 note, 0 errors</span>')}
   if(a[0]==='pytest'){
-    TESTS.forEach(function(t){say(t+' <span class="dim">'+new Array(31-t.length).join('.')+'</span> <span class="ok">PASSED</span>')});
-    return say('<span class="ok">5 passed</span><span class="dim">, 0 warnings in 0.25s</span>');
+    TESTS.forEach(function(t){say(tline(t,true))});
+    return say('<span class="ok">7 passed</span><span class="dim"> in 0.25s</span>');
   }
   if(l==='git log'||l.indexOf('git log ')===0){
-    [['1225abc','feat: wrap gift, attach note'],['c0ffee1','feat: add house and snowman to scene'],['7e57ed2','fix: lights flicker on mobile'],['0a1b2c3','init christmas.py']].forEach(function(g){say('<span class="k">'+g[0]+'</span> '+g[1])});
+    [['beef4ed','fix: 4 red tests (peyton)']].concat(GITLOG).forEach(function(g){say('<span class="k">'+g[0]+'</span> '+g[1])});
     return;
   }
   if(a[0]==='python'||a[0]==='python3'||a[0]==='./christmas.py'){
@@ -665,11 +862,13 @@ for(var si=0;si<snds.length;si++)snds[si].addEventListener('click',function(e){
 });
 
 /* ================= wire up ================= */
-$('run').addEventListener('click',run);
+$('run').addEventListener('click',startDebug);
+$('fix').addEventListener('submit',function(e){e.preventDefault();tryFix()});
+$('hint').addEventListener('click',giveHint);
 $('open').addEventListener('click',openNote);
 $('env').addEventListener('click',openNote);
 $('again').addEventListener('click',function(){location.reload()});
-out.addEventListener('click',function(){if(!running)fast=true});   /* tap the terminal to skip the typing */
+out.addEventListener('click',function(){if(!started)fast=true});   /* tap the terminal to skip the typing */
 resize();buildLights();requestAnimationFrame(frame);intro();
 })();
 </script>
